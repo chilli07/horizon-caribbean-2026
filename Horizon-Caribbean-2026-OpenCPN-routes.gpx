@@ -3,96 +3,96 @@
   <metadata>
     <name>M/Y Horizon Eastern Caribbean 2026 - all legs</name>
     <desc>M/Y Horizon (60.50 m, draft 3.15 m actual / 3.2 m planning) Eastern Caribbean itinerary, original dates 19-31 Dec 2026 (postponed about 5-7 days, new start TBC). Built 17 Dec 2026 by Horizon Yacht Bot. Waypoints are approximate shore pins, not anchor positions; route turning points are illustrative. Advisory only - official ENC charts, ECDIS/OpenCPN and the Master's judgement prevail.</desc>
-    <time>2026-12-17T14:01:46Z</time>
+    <time>2026-12-17T16:04:26Z</time>
   </metadata>
   <wpt lat="17.006950" lon="-61.764290">
     <name>HZ Nelsons Dockyard</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Nelson's Dockyard (berth). Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 4.3 m alongside, only between the Paymaster's Office and the Galley Bar; from the Galley Bar west it shoals from 14 ft to 8 ft (2.4 m). Under keel at 3.2 m: About 1.1 m at 3.2 m draft (1.15 m at 3.15 m) in that section only. West end: -0.8 m, no-go. VERIFY on OpenCPN / official ENC: Berth assignment and depth alongside with Nelson's Dockyard Marina; Stern-to on own anchor: depth and holding where the anchor goes down; English Harbour entrance: controlling depth on ENC; Height of tide at arrival and departure. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Nelson's Dockyard (berth). Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 4.3 m alongside, only between the Paymaster's Office and the Galley Bar; from the Galley Bar west it shoals from 14 ft to 8 ft (2.4 m). Under keel at 3.2 m: About 1.1 m at 3.2 m draft (1.15 m at 3.15 m) in that section only. West end: -0.8 m, no-go. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Below the 6.15 m anchoring minimum: about 4.3 m alongside gives about 1.15 m under keel at 3.15 m draft. Berth; anchoring UKC rule shown for comparison. Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Berth assignment and depth alongside with Nelson's Dockyard Marina; Stern-to on own anchor: depth and holding where the anchor goes down; English Harbour entrance: controlling depth on ENC; Height of tide at arrival and departure. Advisory only.</desc>
     <sym>marina</sym>
   </wpt>
   <wpt lat="17.017920" lon="-61.772510">
     <name>HZ Falmouth Hbr</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Falmouth Harbour. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Depth in a permitted anchoring area, outside the channels and the exclusion zone off the marinas; Swinging circle for 60.5 m plus scope, clear of moored yachts; Entrance depth on ENC. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Falmouth Harbour. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m where Horizon anchors. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Depth in a permitted anchoring area, outside the channels and the exclusion zone off the marinas; Swinging circle for 60.5 m plus scope, clear of moored yachts; Entrance depth on ENC. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.012180" lon="-61.805640">
     <name>HZ Rendezvous Bay ANU</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Rendezvous Bay, Antigua. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files (no source gives depth, swing room or holding). Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Charted depth where Horizon would lie; Reef and coral heads at the bay mouth; Swing room for 60.5 m; South-facing: SE swell exposure. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Rendezvous Bay, Antigua. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files (no source gives depth, swing room or holding). Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m where Horizon anchors. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth where Horizon would lie; Reef and coral heads at the bay mouth; Swing room for 60.5 m; South-facing: SE swell exposure. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.015560" lon="-61.832330">
     <name>HZ Carlisle Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Carlisle Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 6 m in one guide; other guides say 6-12 m. Sand and seagrass. Guide depths, not charted. Under keel at 3.2 m: About 2.8 m at 6 m; about 8.8 m at 12 m (guide depths). VERIFY on OpenCPN / official ENC: Charted depth at a spot on sand, clear of seagrass; Swing room for 60.5 m; Coral heads; Lie deeper or to the west if SE swell builds. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Carlisle Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 6 m in one guide; other guides say 6-12 m. Sand and seagrass. Guide depths, not charted. Under keel at 3.2 m: About 2.8 m at 6 m; about 8.8 m at 12 m (guide depths). Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Marginal: the shallow end of the guide range (about 6 m) gives about 2.85 m under keel, just under 3.0 m. Meets 6.15 m only in the deeper part of the 6-12 m range. Guide depths, not charted. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth at a spot on sand, clear of seagrass; Swing room for 60.5 m; Coral heads; Lie deeper or to the west if SE swell builds. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.086400" lon="-61.895330">
     <name>HZ Hermitage Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Hermitage Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Inside the bay 3-4.5 m (itinerary note). Under keel at 3.2 m: -0.2 to +1.3 m inside: no-go inside. Horizon anchors off in deeper water. VERIFY on OpenCPN / official ENC: Charted depth for the anchor spot off the bay; Swing room for 60.5 m; N-NW ground swell. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Hermitage Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Inside the bay 3-4.5 m (itinerary note). Under keel at 3.2 m: -0.2 to +1.3 m inside: no-go inside. Horizon anchors off in deeper water. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Inside the bay 3-4.5 m is below 6.15 m: no-go inside. The anchor spot off the bay has no depth in Horizon files. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth for the anchor spot off the bay; Swing room for 60.5 m; N-NW ground swell. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.126430" lon="-61.886410">
     <name>HZ Deep Bay (tender)</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Deep Bay. Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 2.4 m almost to the beach. Under keel at 3.2 m: -0.8 m: no-go. Tender only, from the Hermitage anchorage. VERIFY on OpenCPN / official ENC: Tender route and landing only. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Deep Bay. Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 2.4 m almost to the beach. Under keel at 3.2 m: -0.8 m: no-go. Tender only, from the Hermitage anchorage. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: About 2.4 m: below 6.15 m. Tender only. Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Tender route and landing only. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.166690" lon="-62.628630">
     <name>HZ Pinneys Beach</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Pinney's Beach, Nevis. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Moorings are for boats up to 90 ft; the Nevis Air &amp; Sea Ports Authority designates the anchoring area. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: NASPA-assigned anchoring area and its charted depth; Swing room for 60.5 m. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Pinney's Beach, Nevis. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Moorings are for boats up to 90 ft; the Nevis Air &amp; Sea Ports Authority designates the anchoring area. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m in the NASPA anchoring area. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: NASPA-assigned anchoring area and its charted depth; Swing room for 60.5 m. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.249340" lon="-62.658210">
     <name>HZ White House Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). White House Bay, St Kitts. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. A shallow tug wreck is reported at the south end. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Charted depth and swing room for 60.5 m; Position of the tug wreck on ENC; The Narrows: charted depths for 3.2 m if routing through them. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). White House Bay, St Kitts. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. A shallow tug wreck is reported at the south end. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m where Horizon anchors. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth and swing room for 60.5 m; Position of the tug wreck on ENC; The Narrows: charted depths for 3.2 m if routing through them. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.230110" lon="-62.634240">
     <name>HZ Cockleshell Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Cockleshell Beach, St Kitts. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. More swell on the beach here than at Major's Bay. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Charted depth and swing room for 60.5 m; The Narrows: charted depths for 3.2 m. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Cockleshell Beach, St Kitts. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. More swell on the beach here than at Major's Bay. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m where Horizon anchors. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth and swing room for 60.5 m; The Narrows: charted depths for 3.2 m. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="18.019722" lon="-63.043012">
     <name>HZ Philipsburg dock</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Philipsburg harbour, Great Bay (likely Dock Maarten) [VERIFY]. Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Dock Maarten (Battery Point, Great Bay) lists a 5 m draft on its website (opened 9 Dec 2026). Alongside depth, dock name and berth not confirmed. Under keel at 3.2 m: About 1.8 m if 5 m is the depth or maximum draft at Horizon's berth [VERIFY with the dock]. VERIFY on OpenCPN / official ENC: Dock name and berth allocation [VERIFY]; Depth alongside at Horizon's berth; Approach in Great Bay clear of the cruise piers; Horizon does NOT go through the Simpson Bay bridge. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Philipsburg harbour, Great Bay (likely Dock Maarten) [VERIFY]. Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Dock Maarten (Battery Point, Great Bay) lists a 5 m draft on its website (opened 9 Dec 2026). Alongside depth, dock name and berth not confirmed. Under keel at 3.2 m: About 1.8 m if 5 m is the depth or maximum draft at Horizon's berth [VERIFY with the dock]. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Depth alongside not confirmed. The dock's listed 5 m draft is not a sounded depth; if it were the depth it would be below 6.15 m. [VERIFY with the dock] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Dock name and berth allocation [VERIFY]; Depth alongside at Horizon's berth; Approach in Great Bay clear of the cruise piers; Horizon does NOT go through the Simpson Bay bridge. Advisory only.</desc>
     <sym>marina</sym>
   </wpt>
   <wpt lat="18.033930" lon="-63.104240">
     <name>HZ Simpson Bay (not planned)</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Simpson Bay (not planned). Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: none Under keel at 3.2 m: unknown VERIFY on OpenCPN / official ENC: . Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Simpson Bay (not planned). Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: none Under keel at 3.2 m: unknown Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: no depth data Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: . Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="18.066510" lon="-63.090330">
     <name>HZ Marigot Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Marigot Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. The ZMEL mooring zone is for craft up to 20 m only, so Horizon anchors outside it. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Charted depth outside the ZMEL zone; Swing room for 60.5 m; Open to N swell; Position to confirm with the Port de Marigot. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Marigot Bay. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. The ZMEL mooring zone is for craft up to 20 m only, so Horizon anchors outside it. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m outside the ZMEL zone. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth outside the ZMEL zone; Swing room for 60.5 m; Open to N swell; Position to confirm with the Port de Marigot. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="18.172480" lon="-63.113150">
     <name>HZ Rendezvous Bay AXA</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Rendezvous Bay, Anguilla. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 3 m in the usual anchorage. Under keel at 3.2 m: About -0.2 m at 3.2 m draft: the usual anchorage is no-go. VERIFY on OpenCPN / official ENC: A permitted spot on sand further out, with charted depth (agent to confirm); Buoy-controlled seagrass area; Overnight permission; Swell in E-NE winds. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Rendezvous Bay, Anguilla. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 3 m in the usual anchorage. Under keel at 3.2 m: About -0.2 m at 3.2 m draft: the usual anchorage is no-go. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: About 3 m in the usual anchorage: below 6.15 m, no-go there. A spot further out needs at least 6.15 m. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: A permitted spot on sand further out, with charted depth (agent to confirm); Buoy-controlled seagrass area; Overnight permission; Swell in E-NE winds. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.552610" lon="-61.767810">
     <name>HZ Princess Diana Bch</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Princess Diana Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No reliable depth: charts are unreliable here. A guide says a 7-8 ft draft boat can come quite close to shore (Horizon draws about 10.5 ft). Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Anchor only in a designated zone; Arrive in good overhead light; Sound the spot with the tender first; Open to S swell. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Princess Diana Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No reliable depth: charts are unreliable here. A guide says a 7-8 ft draft boat can come quite close to shore (Horizon draws about 10.5 ft). Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No reliable depth in Horizon files. Needs at least 6.15 m in the designated zone. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Anchor only in a designated zone; Arrive in good overhead light; Sound the spot with the tender first; Open to S swell. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.545030" lon="-61.733150">
     <name>HZ Spanish Point (tender)</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Spanish Point, Barbuda. Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Only 1.5-3 m inside. Under keel at 3.2 m: -1.7 to -0.2 m: no-go. Tenders only, in good light. VERIFY on OpenCPN / official ENC: Tender route only. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Spanish Point, Barbuda. Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Only 1.5-3 m inside. Under keel at 3.2 m: -1.7 to -0.2 m: no-go. Tenders only, in good light. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: 1.5-3 m inside: below 6.15 m. Tender only. Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Tender route only. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.623600" lon="-61.849500">
     <name>HZ Low Bay</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Low Bay &amp; Pink Sand Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Designated anchoring zone; Nine Feet Bank nearby is too shallow for Horizon. Under keel at 3.2 m: Unknown. VERIFY on OpenCPN / official ENC: Charted depth in the zone; Nine Feet Bank clearance; Long tender run from Coco Point is the default. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Low Bay &amp; Pink Sand Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Designated anchoring zone; Nine Feet Bank nearby is too shallow for Horizon. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m in the designated zone. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth in the zone; Nine Feet Bank clearance; Long tender run from Coco Point is the default. Advisory only.</desc>
     <sym>anchorage</sym>
   </wpt>
   <wpt lat="17.010930" lon="-61.770260">
     <name>HZ Antigua Yacht Club</name>
-    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Antigua Yacht Club Marina. Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Marina lists up to 330 ft stern-to and 25 ft (7.6 m) maximum draft. Under keel at 3.2 m: Maximum draft 7.6 m against Horizon's 3.2 m. VERIFY on OpenCPN / official ENC: Booking 30 Dec - 4 Jan (not yet confirmed); Berth allocation and depth alongside. Advisory only.</desc>
+    <desc>APPROXIMATE PIN (shore feature, not an anchor position). Antigua Yacht Club Marina. Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Marina lists up to 330 ft stern-to and 25 ft (7.6 m) maximum draft. Under keel at 3.2 m: Maximum draft 7.6 m against Horizon's 3.2 m. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Depth alongside not in Horizon files. The marina's 7.6 m maximum draft is a limit, not a sounded depth. [VERIFY with the marina] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Booking 30 Dec - 4 Jan (not yet confirmed); Berth allocation and depth alongside. Advisory only.</desc>
     <sym>marina</sym>
   </wpt>
   <rte>
     <name>2026-12-20 Nelson's Dockyard (berth) to Falmouth Harbour</name>
-    <desc>Short hop out of English Harbour and into Falmouth Harbour. 2.7 NM, about 0.2 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Short hop out of English Harbour and into Falmouth Harbour. 2.7 NM, about 0 h 16 min at 10.0 kn eco cruise (0 h 14 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.006950" lon="-61.764290"><name>HZ Nelsons Dockyard</name><sym>circle</sym></rtept>
     <rtept lat="17.000500" lon="-61.762200"><name>D20a-01</name><sym>diamond</sym></rtept>
     <rtept lat="16.997000" lon="-61.770000"><name>D20a-02</name><sym>diamond</sym></rtept>
@@ -102,7 +102,7 @@
   </rte>
   <rte>
     <name>2026-12-21 Falmouth Harbour to Rendezvous Bay, Antigua</name>
-    <desc>Morning: day stop at Rendezvous Bay. 3.1 NM, about 0.3 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Morning: day stop at Rendezvous Bay. 3.1 NM, about 0 h 19 min at 10.0 kn eco cruise (0 h 16 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.017920" lon="-61.772510"><name>HZ Falmouth Hbr</name><sym>circle</sym></rtept>
     <rtept lat="17.008000" lon="-61.779000"><name>D21a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.003000" lon="-61.781500"><name>D21a-02</name><sym>diamond</sym></rtept>
@@ -111,7 +111,7 @@
   </rte>
   <rte>
     <name>2026-12-21 Rendezvous Bay, Antigua to Carlisle Bay</name>
-    <desc>Afternoon: on to Carlisle Bay for the night. 3.7 NM, about 0.3 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Afternoon: on to Carlisle Bay for the night. 3.7 NM, about 0 h 22 min at 10.0 kn eco cruise (0 h 19 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.012180" lon="-61.805640"><name>HZ Rendezvous Bay ANU</name><sym>circle</sym></rtept>
     <rtept lat="17.000000" lon="-61.806000"><name>D21b-01</name><sym>diamond</sym></rtept>
     <rtept lat="16.998000" lon="-61.838000"><name>D21b-02</name><sym>diamond</sym></rtept>
@@ -120,7 +120,7 @@
   </rte>
   <rte>
     <name>2026-12-22 Carlisle Bay to Hermitage Bay</name>
-    <desc>Outside Cades Reef, then north along the west coast. 14.5 NM, about 1.2 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Outside Cades Reef, then north along the west coast. 14.5 NM, about 1 h 27 min at 10.0 kn eco cruise (1 h 16 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.015560" lon="-61.832330"><name>HZ Carlisle Bay</name><sym>circle</sym></rtept>
     <rtept lat="16.998000" lon="-61.838000"><name>D22a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.008000" lon="-61.836000"><name>D22a-02</name><sym>diamond</sym></rtept>
@@ -132,7 +132,7 @@
   </rte>
   <rte>
     <name>2026-12-23 Hermitage Bay to Pinney's Beach, Nevis</name>
-    <desc>Antigua to Nevis, shown round the south of Nevis (The Narrows is an alternative to check on ENC). 49.0 NM, about 3.9 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Antigua to Nevis, shown round the south of Nevis (The Narrows is an alternative to check on ENC). 49.0 NM, about 4 h 54 min at 10.0 kn eco cruise (4 h 16 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.086400" lon="-61.895330"><name>HZ Hermitage Bay</name><sym>circle</sym></rtept>
     <rtept lat="17.085000" lon="-61.910000"><name>D23a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.070000" lon="-62.570000"><name>D23a-02</name><sym>diamond</sym></rtept>
@@ -143,7 +143,7 @@
   </rte>
   <rte>
     <name>2026-12-25 Pinney's Beach, Nevis to White House Bay, St Kitts</name>
-    <desc>Nevis to the St Kitts south-east peninsula, west side. 6.9 NM, about 0.5 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Nevis to the St Kitts south-east peninsula, west side. 6.9 NM, about 0 h 41 min at 10.0 kn eco cruise (0 h 36 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.166690" lon="-62.628630"><name>HZ Pinneys Beach</name><sym>circle</sym></rtept>
     <rtept lat="17.165000" lon="-62.645000"><name>D25a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.205000" lon="-62.670000"><name>D25a-02</name><sym>diamond</sym></rtept>
@@ -152,7 +152,7 @@
   </rte>
   <rte>
     <name>2026-12-25 White House Bay, St Kitts to Cockleshell Beach, St Kitts</name>
-    <desc>Short hop round Nags Head to Cockleshell Bay (The Narrows area: check depths on ENC). 6.5 NM, about 0.5 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Short hop round Nags Head to Cockleshell Bay (The Narrows area: check depths on ENC). 6.5 NM, about 0 h 39 min at 10.0 kn eco cruise (0 h 34 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.249340" lon="-62.658210"><name>HZ White House Bay</name><sym>circle</sym></rtept>
     <rtept lat="17.245000" lon="-62.670000"><name>D25b-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.205000" lon="-62.672000"><name>D25b-02</name><sym>diamond</sym></rtept>
@@ -161,7 +161,7 @@
   </rte>
   <rte>
     <name>2026-12-26 Cockleshell Beach, St Kitts to Philipsburg harbour, Great Bay (likely Dock Maarten) [VERIFY]</name>
-    <desc>St Kitts to St Martin (itinerary day 26 Dec; the brief's Option B leaves 07:00 on 27 Dec): St Kitts west coast, east of Statia, into Great Bay. Philipsburg dock - Horizon does NOT go through the Simpson Bay bridge. 59.9 NM, about 4.8 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>St Kitts to St Martin (itinerary day 26 Dec; the brief's Option B leaves 07:00 on 27 Dec): St Kitts west coast, east of Statia, into Great Bay. Philipsburg dock - Horizon does NOT go through the Simpson Bay bridge. 59.9 NM, about 6 h 00 min at 10.0 kn eco cruise (5 h 13 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.230110" lon="-62.634240"><name>HZ Cockleshell Bay</name><sym>circle</sym></rtept>
     <rtept lat="17.205000" lon="-62.640000"><name>D26a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.205000" lon="-62.672000"><name>D26a-02</name><sym>diamond</sym></rtept>
@@ -174,7 +174,7 @@
   </rte>
   <rte>
     <name>2026-12-28 Philipsburg harbour, Great Bay (likely Dock Maarten) [VERIFY] to Marigot Bay</name>
-    <desc>Day stop at Marigot Bay (anchor outside the ZMEL mooring zone). 16.0 NM, about 1.3 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Day stop at Marigot Bay (anchor outside the ZMEL mooring zone). 16.0 NM, about 1 h 36 min at 10.0 kn eco cruise (1 h 23 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="18.019722" lon="-63.043012"><name>HZ Philipsburg dock</name><sym>circle</sym></rtept>
     <rtept lat="18.016000" lon="-63.047800"><name>D28a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.998000" lon="-63.047000"><name>D28a-02</name><sym>diamond</sym></rtept>
@@ -187,7 +187,7 @@
   </rte>
   <rte>
     <name>2026-12-28 Marigot Bay to Rendezvous Bay, Anguilla</name>
-    <desc>Across the Anguilla Channel to Rendezvous Bay for the night. 6.9 NM, about 0.5 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Across the Anguilla Channel to Rendezvous Bay for the night. 6.9 NM, about 0 h 41 min at 10.0 kn eco cruise (0 h 36 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="18.066510" lon="-63.090330"><name>HZ Marigot Bay</name><sym>circle</sym></rtept>
     <rtept lat="18.075000" lon="-63.105000"><name>D28b-01</name><sym>diamond</sym></rtept>
     <rtept lat="18.150000" lon="-63.112000"><name>D28b-02</name><sym>diamond</sym></rtept>
@@ -195,7 +195,7 @@
   </rte>
   <rte>
     <name>2026-12-29 Rendezvous Bay, Anguilla to Princess Diana Beach</name>
-    <desc>Anguilla to Barbuda, north of Tintamarre and St Barths; arrive in good overhead light. 88.1 NM, about 7.0 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Anguilla to Barbuda, north of Tintamarre and St Barths; arrive in good overhead light. 88.1 NM, about 8 h 49 min at 10.0 kn eco cruise (7 h 40 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="18.172480" lon="-63.113150"><name>HZ Rendezvous Bay AXA</name><sym>circle</sym></rtept>
     <rtept lat="18.150000" lon="-63.115000"><name>D29a-01</name><sym>diamond</sym></rtept>
     <rtept lat="18.160000" lon="-62.950000"><name>D29a-02</name><sym>diamond</sym></rtept>
@@ -204,7 +204,7 @@
   </rte>
   <rte>
     <name>2026-12-30 Princess Diana Beach to Antigua Yacht Club Marina</name>
-    <desc>Barbuda to Falmouth round the west of Antigua and outside Cades Reef. 44.6 NM, about 3.6 h at 12.5 kn. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
+    <desc>Barbuda to Falmouth round the west of Antigua and outside Cades Reef. 44.6 NM, about 4 h 28 min at 10.0 kn eco cruise (3 h 53 min at 11.5 kn, derated maximum). Underway: min 7.0 m UKC, 10 m safety contour. Illustrative straight-line legs between approximate turning points chosen clear of OpenStreetMap coastline/reef data (Overpass, 17 Dec 2026); end points are approximate shore pins. NOT a passage plan: check every leg on official ENC for 3.2 m draft plus UKC. Advisory only.</desc>
     <rtept lat="17.552610" lon="-61.767810"><name>HZ Princess Diana Bch</name><sym>circle</sym></rtept>
     <rtept lat="17.530000" lon="-61.800000"><name>D30a-01</name><sym>diamond</sym></rtept>
     <rtept lat="17.200000" lon="-61.940000"><name>D30a-02</name><sym>diamond</sym></rtept>
