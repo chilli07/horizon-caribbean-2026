@@ -3496,7 +3496,7 @@ function charts4(){document.body.classList.remove("is-home","is-clr","is-wx","is
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
-<\/script>
+</script>
 <script>/* gh-pages: load the boat song from a text asset */
 (function(){var a=document.getElementById('hzaudio');if(!a||!a.dataset.b64)return;var p=null;function ld(){if(!p)p=Promise.all(a.dataset.b64.split('|').map(function(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text()})})).then(function(t){if(!a.getAttribute('src'))a.src='data:audio/mpeg;base64,'+t.join('').replace(/\s+/g,'')});return p}window.addEventListener('load',function(){setTimeout(ld,2500)});var o=window.hzMusic;window.hzMusic=function(){if(a.getAttribute('src'))return o();var b=document.querySelector('#hzmbtn span');if(b)b.textContent='Loading';ld().then(function(){o()}).catch(function(){if(b)b.textContent="Can't play"})}})();</script>
 </body>
