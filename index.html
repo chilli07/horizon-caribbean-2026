@@ -1094,6 +1094,48 @@ header.top button:active{transform:scale(.97)}
 .hzinst .ic{width:56px;height:56px;border-radius:12px;float:left;margin:0 12px 6px 0}
 @media (max-width:600px){header.top .hnav button{min-height:38px}}
 @media (display-mode:standalone){#hzinstall{display:none!important}}
+<style>/* ===== Saved itineraries folder (18 Dec 2026) ===== */
+.plsbar{background:linear-gradient(155deg,#0b2540,#07303f);color:#eef5f7;border:1px solid rgba(217,184,114,.45);border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.plsbar h3,.plsfolder h3{margin:0;font-size:17px}
+.plshead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.plsstat{font-size:13px;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.plsstat b{color:#f0dcae}
+.plsdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3fd0d4}
+.plsdot.dirty{background:#f2b33d}
+.plsfields{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 0 10px}
+.plsfields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#d6e2e8}
+.plsfields input{font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#12283a;min-width:0;width:100%;box-sizing:border-box}
+.plsbtns{display:flex;flex-wrap:wrap;gap:8px}
+.plsbtns button,.plsacts button,.plsren button,.plsconf button,.plsutil button{font:inherit;font-size:14px;border-radius:10px;padding:9px 13px;cursor:pointer;border:1px solid #9fb3bf;background:#fff;color:#12283a;min-height:40px}
+.plsbtns .plsprimary{background:linear-gradient(135deg,#f0dcae,#d2ad62);color:#0b2233;border-color:transparent;font-weight:700}
+.plsbtns .plsghost{background:transparent;color:#eef5f7;border-color:rgba(255,255,255,.4)}
+.plsmsg{font-size:13px;margin:8px 0 0;color:#f0dcae;min-height:0}
+.plsmsg:empty{display:none}
+.plsnote{font-size:12px;color:#b9c9d1;margin:8px 0 0}
+.plsfolder{margin:14px 0}
+.plsfolder .plshead h3{color:var(--ink)}
+.plsutil{display:flex;gap:6px;flex-wrap:wrap}
+.plsutil button{font-size:13px;padding:7px 11px;min-height:36px}
+.plslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.plsitem{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.plsitem.cur{border-color:#c9a24f;box-shadow:0 0 0 2px rgba(217,184,114,.45)}
+.plsname{font-weight:700;font-size:15.5px;color:#0b2540;overflow-wrap:anywhere;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.plsday{display:inline-block;font-size:12px;font-weight:650;background:#0b2540;color:#f0dcae;border-radius:999px;padding:2px 9px}
+.plscur{font-size:11.5px;font-weight:650;color:#0a5f7a;border:1px solid #0a5f7a;border-radius:999px;padding:1px 7px}
+.plsroute{font-size:13.5px;color:#1d2733;overflow-wrap:anywhere}
+.plsmeta{font-size:12px;color:#5b6672}
+.plsacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.plsacts button{font-size:13px;padding:7px 11px;min-height:38px}
+.plsacts .plsopen{background:#0a5f7a;color:#fff;border-color:#0a5f7a;font-weight:650}
+.plsacts .plsdel{color:#9b2c2c;border-color:#d9a3a3}
+.plsren,.plsconf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.plsren input{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #9fb3bf;flex:1 1 160px;min-width:0}
+.plsconf{background:#fdf1f1;border:1px solid #e3b5b5;border-radius:10px;padding:8px}
+.plsconf span{font-size:13px;flex:1 1 100%}
+.plsconf .plsyes{background:#9b2c2c;color:#fff;border-color:#9b2c2c}
+.plsempty{font-size:13.5px;color:#5b6672;border:1px dashed #9fb3bf;border-radius:12px;padding:14px;text-align:center}
+@media (max-width:640px){.plsfields{grid-template-columns:1fr}.plslist{grid-template-columns:1fr}.plsbtns button{flex:1 1 auto}}
+</style>
 </style>
 <style>/* Leaflet 1.9.4 (BSD-2-Clause) */
 /* required styles */
@@ -2078,7 +2120,7 @@ const WXF_W={v:"wind_speed_10m_max",g:"wind_gusts_10m_max",d:"wind_direction_10m
 const WXF_S={h:"swell_wave_height_max",p:"swell_wave_period_max",d:"swell_wave_direction_dominant"};
 const WXF_H={h:"wave_height_max",p:"wave_period_max",d:"wave_direction_dominant"};
 const WX={t:null,fc:null,cur:null,mar:null,mcur:null,ocur:null,meta:{},st:{},promise:null,area:null,ovl:"wind"};
-/*BUOY_SNAPSHOT_START*/const BUOYSNAP={"fetched_utc":"2026-12-18T10:13:57Z","api":"api.thebuoy.app/v2/buoys/nearest","max_age_h":6,"buoys":[{"id":70,"name":"Côte Caraïbes","source":"Candhis","source_identifier":"97106","lat":16.1725006,"lng":-61.7966003,"virtual":false,"reading":{"significient_height":11.3,"maximum_height":null,"period":26.9,"time":"2024-12-11T12:50:00.000Z","water_temperature":0.0,"peak_direction":0,"peak_direction_compass":"N","direction":0}},{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","lat":16.5166666,"lng":-61.4166666,"virtual":false,"reading":{"significient_height":2.9,"maximum_height":4.9,"period":9.4,"time":"2026-12-17T16:20:00.000Z","water_temperature":28.8,"peak_direction":38,"peak_direction_compass":"NE","direction":38}},{"id":72,"name":"Basse Pointe","source":"Candhis","source_identifier":"97202","lat":14.8904829,"lng":-61.1146164,"virtual":false,"reading":{"significient_height":3.0,"maximum_height":5.1,"period":12.6,"time":"2026-12-18T09:20:00.000Z","water_temperature":28.2,"peak_direction":44,"peak_direction_compass":"NE","direction":44}},{"id":73,"name":"Fort de France","source":"Candhis","source_identifier":"97204","lat":14.5481663,"lng":-61.097168,"virtual":false,"reading":{"significient_height":0.3,"maximum_height":0.5,"period":6.3,"time":"2026-12-18T09:20:00.000Z","water_temperature":28.3,"peak_direction":268,"peak_direction_compass":"W","direction":268}},{"id":74,"name":"Sainte Lucie","source":"Candhis","source_identifier":"97205","lat":14.1763163,"lng":-60.9345169,"virtual":false,"reading":{"significient_height":2.3,"maximum_height":3.6,"period":11.6,"time":"2026-12-18T09:20:00.000Z","water_temperature":28.3,"peak_direction":41,"peak_direction_compass":"NE","direction":41}},{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","lat":18.136975,"lng":-62.99103,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":2.5,"period":6.7,"time":"2025-06-24T16:30:00.000Z","water_temperature":0.0,"peak_direction":97,"peak_direction_compass":"E","direction":97}},{"id":355,"name":"South of St. John, VI","source":"noaa-ndbc","source_identifier":"41052","lat":18.249,"lng":-64.763,"virtual":false,"reading":{"significient_height":1.1,"maximum_height":null,"period":7.0,"time":"2026-07-02T17:00:00.000Z","water_temperature":28.8,"peak_direction":149,"peak_direction_compass":"SE","direction":149}},{"id":356,"name":"San Juan, PR","source":"noaa-ndbc","source_identifier":"41053","lat":18.474,"lng":-66.099,"virtual":false,"reading":{"significient_height":1.9,"maximum_height":null,"period":13.0,"time":"2026-12-18T08:10:00.000Z","water_temperature":null,"peak_direction":42,"peak_direction_compass":"NE","direction":42,"wind":{"speed_m_s":3.0,"gust_speed_m_s":5.0,"direction_deg":210}}},{"id":357,"name":"Vieques Island, PR","source":"noaa-ndbc","source_identifier":"41056","lat":18.261,"lng":-65.464,"virtual":false,"reading":{"significient_height":1.5,"maximum_height":null,"period":14.0,"time":"2026-12-18T08:10:00.000Z","water_temperature":null,"peak_direction":28,"peak_direction_compass":"NE","direction":28,"wind":{"speed_m_s":2.0,"gust_speed_m_s":3.0,"direction_deg":60}}},{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","lat":16.428,"lng":-63.21,"virtual":false,"reading":{"significient_height":1.4,"maximum_height":null,"period":12.9,"time":"2026-12-18T09:40:00.000Z","water_temperature":null,"peak_direction":47,"peak_direction_compass":"NE","direction":47,"wind":{"speed_m_s":4.0,"gust_speed_m_s":6.0,"direction_deg":80}}},{"id":388,"name":"Southeast of Ponce, PR","source":"noaa-ndbc","source_identifier":"42085","lat":17.87,"lng":-66.537,"virtual":false,"reading":{"significient_height":0.8,"maximum_height":null,"period":7.0,"time":"2026-12-18T08:10:00.000Z","water_temperature":null,"peak_direction":124,"peak_direction_compass":"SE","direction":124,"wind":{"speed_m_s":3.0,"gust_speed_m_s":4.0,"direction_deg":10}}},{"id":1051,"name":"Arecibo, Puerto Rico (249)","source":"noaa-ndbc","source_identifier":"41121","lat":18.491,"lng":-66.701,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":null,"period":12.5,"time":"2026-12-18T09:30:00.000Z","water_temperature":null,"peak_direction":36,"peak_direction_compass":"NE","direction":36}},{"id":2259698,"name":"Antilles","source":"Météo France","source_identifier":"4100230","lat":16.18,"lng":-59.15,"virtual":false,"reading":{"significient_height":4.0,"maximum_height":null,"period":10.0,"time":"2026-12-18T10:00:00.000Z","water_temperature":28.0,"peak_direction":null,"peak_direction_compass":null,"direction":74,"wind":{"speed_m_s":2.3,"gust_speed_m_s":null,"direction_deg":130}}}],"nearest":{"ANT-E":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":36.0},"ANT-S":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":37.8},"ANT-W":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":43.9},"NEV":{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","virtual":false,"lat":16.428,"lng":-63.21,"time":"2026-12-18T09:40:00.000Z","nm":55.5},"SKB":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":57.4},"SXM":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":8.0},"AXA":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":7.3},"BBQ":{"id":2977793,"name":"CFOSAT Copernicus Cell 18.50, -61.00","source":"copernicus-marine","source_identifier":"satellite_cell_cfosat_spc_18.50_-61.00","virtual":true,"lat":18.41,"lng":-61.09,"time":"2026-12-13T09:50:20.000Z","nm":64.4}},"scan":{"points_ok":260,"points":260}};/*BUOY_SNAPSHOT_END*/
+/*BUOY_SNAPSHOT_START*/const BUOYSNAP={"fetched_utc":"2026-12-18T10:59:13Z","api":"api.thebuoy.app/v2/buoys/nearest","max_age_h":6,"buoys":[{"id":70,"name":"Côte Caraïbes","source":"Candhis","source_identifier":"97106","lat":16.1725006,"lng":-61.7966003,"virtual":false,"reading":{"significient_height":11.3,"maximum_height":null,"period":26.9,"time":"2024-12-11T12:50:00.000Z","water_temperature":0.0,"peak_direction":0,"peak_direction_compass":"N","direction":0}},{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","lat":16.5166666,"lng":-61.4166666,"virtual":false,"reading":{"significient_height":2.9,"maximum_height":4.9,"period":9.4,"time":"2026-12-17T16:20:00.000Z","water_temperature":28.8,"peak_direction":38,"peak_direction_compass":"NE","direction":38}},{"id":72,"name":"Basse Pointe","source":"Candhis","source_identifier":"97202","lat":14.8904829,"lng":-61.1146164,"virtual":false,"reading":{"significient_height":3.2,"maximum_height":4.8,"period":12.0,"time":"2026-12-18T09:50:00.000Z","water_temperature":28.2,"peak_direction":46,"peak_direction_compass":"NE","direction":46}},{"id":73,"name":"Fort de France","source":"Candhis","source_identifier":"97204","lat":14.5481663,"lng":-61.097168,"virtual":false,"reading":{"significient_height":0.3,"maximum_height":0.6,"period":5.0,"time":"2026-12-18T09:50:00.000Z","water_temperature":28.3,"peak_direction":219,"peak_direction_compass":"SW","direction":219}},{"id":74,"name":"Sainte Lucie","source":"Candhis","source_identifier":"97205","lat":14.1763163,"lng":-60.9345169,"virtual":false,"reading":{"significient_height":2.3,"maximum_height":3.4,"period":11.8,"time":"2026-12-18T09:50:00.000Z","water_temperature":28.3,"peak_direction":48,"peak_direction_compass":"NE","direction":48}},{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","lat":18.136975,"lng":-62.99103,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":2.5,"period":6.7,"time":"2025-06-24T16:30:00.000Z","water_temperature":0.0,"peak_direction":97,"peak_direction_compass":"E","direction":97}},{"id":355,"name":"South of St. John, VI","source":"noaa-ndbc","source_identifier":"41052","lat":18.249,"lng":-64.763,"virtual":false,"reading":{"significient_height":1.1,"maximum_height":null,"period":7.0,"time":"2026-07-02T17:00:00.000Z","water_temperature":28.8,"peak_direction":149,"peak_direction_compass":"SE","direction":149}},{"id":356,"name":"San Juan, PR","source":"noaa-ndbc","source_identifier":"41053","lat":18.474,"lng":-66.099,"virtual":false,"reading":{"significient_height":1.9,"maximum_height":null,"period":13.0,"time":"2026-12-18T09:10:00.000Z","water_temperature":null,"peak_direction":42,"peak_direction_compass":"NE","direction":42,"wind":{"speed_m_s":3.0,"gust_speed_m_s":5.0,"direction_deg":200}}},{"id":357,"name":"Vieques Island, PR","source":"noaa-ndbc","source_identifier":"41056","lat":18.261,"lng":-65.464,"virtual":false,"reading":{"significient_height":1.4,"maximum_height":null,"period":13.0,"time":"2026-12-18T09:10:00.000Z","water_temperature":null,"peak_direction":26,"peak_direction_compass":"NE","direction":26,"wind":{"speed_m_s":2.0,"gust_speed_m_s":3.0,"direction_deg":20}}},{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","lat":16.428,"lng":-63.21,"virtual":false,"reading":{"significient_height":1.4,"maximum_height":null,"period":13.0,"time":"2026-12-18T09:50:00.000Z","water_temperature":null,"peak_direction":47,"peak_direction_compass":"NE","direction":47,"wind":{"speed_m_s":4.0,"gust_speed_m_s":5.0,"direction_deg":80}}},{"id":388,"name":"Southeast of Ponce, PR","source":"noaa-ndbc","source_identifier":"42085","lat":17.87,"lng":-66.537,"virtual":false,"reading":{"significient_height":0.7,"maximum_height":null,"period":9.0,"time":"2026-12-18T09:10:00.000Z","water_temperature":null,"peak_direction":124,"peak_direction_compass":"SE","direction":124,"wind":{"speed_m_s":3.0,"gust_speed_m_s":4.0,"direction_deg":360}}},{"id":1051,"name":"Arecibo, Puerto Rico (249)","source":"noaa-ndbc","source_identifier":"41121","lat":18.491,"lng":-66.701,"virtual":false,"reading":{"significient_height":1.5,"maximum_height":null,"period":11.8,"time":"2026-12-18T10:00:00.000Z","water_temperature":null,"peak_direction":39,"peak_direction_compass":"NE","direction":39}},{"id":2259698,"name":"Antilles","source":"Météo France","source_identifier":"4100230","lat":16.18,"lng":-59.15,"virtual":false,"reading":{"significient_height":4.0,"maximum_height":null,"period":10.0,"time":"2026-12-18T10:00:00.000Z","water_temperature":28.0,"peak_direction":null,"peak_direction_compass":null,"direction":74,"wind":{"speed_m_s":2.3,"gust_speed_m_s":null,"direction_deg":130}}}],"nearest":{"ANT-E":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":36.0},"ANT-S":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":37.8},"ANT-W":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":43.9},"NEV":{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","virtual":false,"lat":16.428,"lng":-63.21,"time":"2026-12-18T09:50:00.000Z","nm":55.5},"SKB":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":57.4},"SXM":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":8.0},"AXA":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":7.3},"BBQ":{"id":2977793,"name":"CFOSAT Copernicus Cell 18.50, -61.00","source":"copernicus-marine","source_identifier":"satellite_cell_cfosat_spc_18.50_-61.00","virtual":true,"lat":18.41,"lng":-61.09,"time":"2026-12-13T09:50:20.000Z","nm":64.4}},"scan":{"points_ok":260,"points":260}};/*BUOY_SNAPSHOT_END*/
 /* La Bouee / The Buoy: measured waves. The public nearest-buoy API sends no CORS header, so the browser
    cannot fetch it; BUOYSNAP is refreshed by the daily build. Only readings <= 6 h old are shown as live. */
 const buoyNM=(a,b,c,d)=>{const R=3440.065,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=p2-p1,dl=(d-b)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
@@ -3495,6 +3537,119 @@ function charts4(){document.body.classList.remove("is-home","is-clr","is-wx","is
     if(isIOS) show(true);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<script>
+/* ===== Saved itineraries folder (18 Dec 2026): save, load, rename, duplicate, reuse, export/import. Stored on this device only (localStorage). ===== */
+(function(){
+const PLSV_KEY="horizon_saved_itineraries_v1", PLSV_CUR="horizon_saved_itineraries_current_v1";
+const PLSV_FIELDS=["start","rows","built","th","basis","prev","prefs","leg","legNM","legov","pace","days","islands","nodate","auto"];
+let PLSV_UI={ren:null,del:null,msg:""};
+const PLSV_DEF={prefs:"",leg:"any",legNM:60,days:"",nodate:false,islands:[],pace:"auto",legov:{},auto:null};
+const plsvClone=o=>JSON.parse(JSON.stringify(o==null?null:o));
+function plsvRead(){try{const d=JSON.parse(localStorage.getItem(PLSV_KEY)||"null");if(d&&Array.isArray(d.items))return d.items.filter(x=>x&&x.id&&x.state&&Array.isArray(x.state.rows))}catch(e){}return []}
+function plsvWrite(items){try{localStorage.setItem(PLSV_KEY,JSON.stringify({v:1,items}));return true}catch(e){PLSV_UI.msg="Could not save on this device (storage full or blocked).";return false}}
+function plsvCur(){try{return JSON.parse(localStorage.getItem(PLSV_CUR)||"null")}catch(e){return null}}
+function plsvSetCur(c){try{if(c)localStorage.setItem(PLSV_CUR,JSON.stringify(c));else localStorage.removeItem(PLSV_CUR)}catch(e){}}
+function plsvState(){const s={};PLSV_FIELDS.forEach(k=>{if(PLS[k]!==undefined)s[k]=plsvClone(PLS[k])});s.rows=(PLS.rows||[]).map(r=>({q:String(r.q||""),n:+r.n||0}));return s}
+function plsvSig(state,name,day){const s={};PLSV_FIELDS.forEach(k=>{if(state[k]!==undefined&&state[k]!==null)s[k]=state[k]});return JSON.stringify([s,String(name||"").trim(),String(day||"").trim()])}
+function plsvNameOf(q){try{const r=plResolve(q);return (r&&r.name)||q||""}catch(e){return q||""}}
+function plsvAutoName(){const r=PLS.rows||[];if(!r.length)return "New itinerary";const a=plsvNameOf(r[0].q)||"Start",b=plsvNameOf(r[r.length-1].q)||"End";return a+" → "+b+(r.length>2?" ("+(r.length-2)+" stop"+(r.length>3?"s":"")+")":"")}
+function plsvSummary(state){const rows=state.rows||[];let nm=0,unknown=false;
+  try{const items=plModel(rows,state.start||"2026-12-19");items.forEach(it=>{if(it.leg){if(it.leg.unknown)unknown=true;else if(it.leg.nm)nm+=it.leg.nm}})}catch(e){}
+  const nights=rows.reduce((t,r)=>t+(+r.n||0),0);
+  return {stops:rows.length,nm,unknown,nights,route:rows.map(r=>plsvNameOf(r.q)||"(empty)").join(" → ")}}
+function plsvWhen(iso){try{const d=new Date(iso);return d.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" AST"}catch(e){return iso||""}}
+function plsvId(){return "it"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function plsvInputs(){const n=document.getElementById("plsvname"),d=document.getElementById("plsvday");const cur=plsvCur()||{};
+  return {name:n?n.value:String(cur.name||""),day:d?d.value:String(cur.day||"")}}
+function plsvDirty(){const cur=plsvCur();if(!cur||!cur.id)return true;const it=plsvRead().find(x=>x.id===cur.id);if(!it)return true;const inp=plsvInputs();return plsvSig(plsvState(),inp.name,inp.day)!==plsvSig(it.state,it.name,it.day)}
+function plsvStatusHtml(){const cur=plsvCur(),items=plsvRead(),it=cur&&cur.id?items.find(x=>x.id===cur.id):null,dirty=plsvDirty();
+  if(it)return `<span class="plsdot ${dirty?"dirty":""}" aria-hidden="true"></span>Editing: <b>${esc(it.name)}</b>${it.day?` <span class="plsday">${esc(it.day)}</span>`:""} · ${dirty?"unsaved changes":"all changes saved"}`;
+  return `<span class="plsdot dirty" aria-hidden="true"></span>Not saved yet · suggested name <b>${esc(plsvAutoName())}</b>`}
+function plsvRefreshStatus(){const e=document.getElementById("plsvstatus");if(e)e.innerHTML=plsvStatusHtml();const m=document.getElementById("plsvmsg");if(m)m.textContent=PLSV_UI.msg||""}
+function plsvItemHtml(it,curId){const s=it.summary||plsvSummary(it.state);const isCur=it.id===curId;
+  let mid="";
+  if(PLSV_UI.ren===it.id)mid=`<div class="plsren"><input id="plsrenin" value="${esc(it.name)}" aria-label="New name for ${esc(it.name)}" maxlength="120" onkeydown="if(event.key==='Enter'){plsvRenameSave('${it.id}')}if(event.key==='Escape'){plsvRenameCancel()}"><button class="plsopen" onclick="plsvRenameSave('${it.id}')">Save name</button><button onclick="plsvRenameCancel()">Cancel</button></div>`;
+  else if(PLSV_UI.del===it.id)mid=`<div class="plsconf"><span>Delete “${esc(it.name)}” from the saved itineraries? This cannot be undone.</span><button class="plsyes" onclick="plsvDeleteYes('${it.id}')">Yes, delete</button><button onclick="plsvDeleteNo()">Keep it</button></div>`;
+  return `<article class="plsitem ${isCur?"cur":""}" data-id="${it.id}"><div class="plsname">${esc(it.name)}${it.day?`<span class="plsday">${esc(it.day)}</span>`:""}${isCur?`<span class="plscur">Loaded</span>`:""}</div>
+   <div class="plsroute">${esc(s.route)}</div>
+   <div class="plsmeta">${s.stops} stops · ${s.nights} night${s.nights===1?"":"s"} · ${s.nm?wxN(s.nm,0)+" NM straight line"+(s.unknown?" (part unknown)":""):"distance n/a"}${it.state.built?"":" · not built"} · saved ${esc(plsvWhen(it.savedAt))}</div>
+   ${mid||`<div class="plsacts"><button class="plsopen" onclick="plsvOpen('${it.id}')">📂 Open / Load</button><button onclick="plsvRename('${it.id}')">✏️ Rename</button><button onclick="plsvDup('${it.id}')">⧉ Duplicate</button><button class="plsdel" onclick="plsvDelete('${it.id}')">🗑 Delete</button></div>`}</article>`}
+function plsvFolderHtml(){const items=plsvRead().slice().sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt))),cur=plsvCur();
+  return `<section class="plcard plsfolder" id="plsfolder"><div class="plshead"><h3>📁 Saved Itineraries (${items.length})</h3>
+   <div class="plsutil"><button onclick="plsvExport()" ${items.length?"":"disabled"} title="Download all saved itineraries as a .json file">⬇ Export folder (.json)</button><button onclick="document.getElementById('plsvimp').click()" title="Add saved itineraries from a .json file">⬆ Import (.json)</button><input type="file" id="plsvimp" accept=".json,application/json" hidden onchange="plsvImport(this)"></div></div>
+   ${items.length?`<div class="plslist">${items.map(it=>plsvItemHtml(it,cur&&cur.id)).join("")}</div>`:`<div class="plsempty">No saved itineraries yet. Build a route above, give it a name, then press <b>Save</b>. Saved itineraries stay on this device and in the installed app.</div>`}
+   <p class="plnote2" style="margin-top:8px">Saved itineraries are kept on this device only (browser storage). Use <b>Export folder</b> to keep a copy or move them to another iPad, iPhone or computer, then <b>Import</b> there.</p></section>`}
+function plsvBarHtml(){const cur=plsvCur()||{};const nm=cur.name!=null?cur.name:"",dy=cur.day!=null?cur.day:"";
+  return `<section class="plsbar" id="plsbar"><div class="plshead"><h3>💾 Save this itinerary</h3><div class="plsstat" id="plsvstatus" aria-live="polite">${plsvStatusHtml()}</div></div>
+   <div class="plsfields"><label>Itinerary name<input id="plsvname" maxlength="120" value="${esc(nm)}" placeholder="${esc(plsvAutoName())}" oninput="plsvNameInput()" autocomplete="off"></label>
+   <label>Day / date label (optional)<input id="plsvday" maxlength="40" value="${esc(dy)}" placeholder="e.g. Day 2 or 21 Dec" oninput="plsvNameInput()" autocomplete="off"></label></div>
+   <div class="plsbtns"><button class="plsprimary" onclick="plsvSave()">💾 Save</button><button onclick="plsvSaveNew()">＋ Save as New</button><button class="plsghost" onclick="plsvNewBlank()">✧ New blank</button></div>
+   <div class="plsmsg" id="plsvmsg" role="status">${esc(PLSV_UI.msg||"")}</div>
+   <p class="plsnote"><b>Save</b> updates the loaded itinerary (or saves a new one if none is loaded). <b>Save as New</b> keeps a separate copy, e.g. for a different day. A blank name uses the suggested “Start → End” name.</p></section>`}
+function plsvMount(){const body=document.getElementById("plbody");if(!body||!/^#\/planner/.test(location.hash))return;
+  const old1=document.getElementById("plsbar"),old2=document.getElementById("plsfolder");if(old1)old1.remove();if(old2)old2.remove();
+  body.insertAdjacentHTML("beforebegin",plsvBarHtml());body.insertAdjacentHTML("afterend",plsvFolderHtml())}
+function plsvRefreshFolder(){const f=document.getElementById("plsfolder");if(f)f.outerHTML=plsvFolderHtml();plsvRefreshStatus()}
+window.plsvNameInput=function(){const c=plsvCur()||{};const i=plsvInputs();c.name=i.name;c.day=i.day;plsvSetCur(c);plsvRefreshStatus()};
+window.plsvSave=function(){const items=plsvRead(),c=plsvCur()||{},inp=plsvInputs();const name=inp.name.trim()||plsvAutoName(),day=inp.day.trim();
+  if(!(PLS.rows||[]).some(r=>String(r.q||"").trim())){PLSV_UI.msg="Enter at least A and B before saving.";plsvRefreshStatus();return}
+  let it=c.id?items.find(x=>x.id===c.id):null;const now=new Date().toISOString();const state=plsvState();
+  if(it){it.name=name;it.day=day;it.state=state;it.summary=plsvSummary(state);it.savedAt=now;PLSV_UI.msg=`Saved “${name}”${day?" ("+day+")":""}.`}
+  else{it={id:plsvId(),name,day,state,summary:plsvSummary(state),createdAt:now,savedAt:now};items.push(it);PLSV_UI.msg=`Saved “${name}”${day?" ("+day+")":""} to the folder.`}
+  if(!plsvWrite(items)){plsvRefreshStatus();return}
+  plsvSetCur({id:it.id,name,day});const n=document.getElementById("plsvname");if(n)n.value=name;plsvRefreshFolder()};
+window.plsvSaveNew=function(){const items=plsvRead(),inp=plsvInputs();let name=inp.name.trim()||plsvAutoName();const day=inp.day.trim();const c=plsvCur()||{};
+  if(!(PLS.rows||[]).some(r=>String(r.q||"").trim())){PLSV_UI.msg="Enter at least A and B before saving.";plsvRefreshStatus();return}
+  const loaded=c.id?items.find(x=>x.id===c.id):null;
+  if(loaded&&name===loaded.name){let k=2;const base=name.replace(/ \(copy( \d+)?\)$/,"");name=base+" (copy)";while(items.some(x=>x.name===name))name=base+" (copy "+(k++)+")"}
+  const now=new Date().toISOString(),state=plsvState();const it={id:plsvId(),name,day,state,summary:plsvSummary(state),createdAt:now,savedAt:now};items.push(it);
+  if(!plsvWrite(items)){plsvRefreshStatus();return}
+  plsvSetCur({id:it.id,name,day});PLSV_UI.msg=`Saved as new: “${name}”${day?" ("+day+")":""}.`;const n=document.getElementById("plsvname");if(n)n.value=name;plsvRefreshFolder()};
+window.plsvNewBlank=function(){if(plsvDirty()&&plsvCur()&&plsvCur().id&&!confirm("Start a new blank itinerary? Unsaved changes to the loaded itinerary will be lost."))return;
+  const th=PLS.th;PLS=Object.assign({},plsvClone(PLSV_DEF),{start:"2026-12-19",rows:[{q:"",n:1},{q:"",n:1}],built:false,th:th||{...PL_TH0},basis:"fc",prev:null});
+  try{plSave()}catch(e){}plsvSetCur(null);PLSV_UI={ren:null,del:null,msg:"New blank itinerary. Enter A and B, then save it under a new name."};if(location.hash!=="#/planner")location.hash="#/planner";planner("");};
+window.plsvOpen=function(id){const it=plsvRead().find(x=>x.id===id);if(!it)return;if(plsvDirty()&&plsvCur()&&plsvCur().id&&plsvCur().id!==id&&!confirm("Load “"+it.name+"”? Unsaved changes to the itinerary now open will be lost."))return;
+  const st=plsvClone(it.state);const keepTh=st.th?st.th:PLS.th;PLS=Object.assign({th:{...PL_TH0},basis:"fc",prev:null},plsvClone(PLSV_DEF),st,{th:Object.assign({...PL_TH0},keepTh||{})});if(!Array.isArray(PLS.rows)||PLS.rows.length<2)PLS.rows=[{q:"",n:1},{q:"",n:1}];if(!PLS.legov||typeof PLS.legov!=="object")PLS.legov={};
+  try{plSave()}catch(e){}try{PL_RR=null}catch(e){}
+  plsvSetCur({id:it.id,name:it.name,day:it.day||""});PLSV_UI={ren:null,del:null,msg:`Loaded “${it.name}”. Edit it, then press Save to update it, or Save as New to keep a separate copy.`};
+  if(PLS.built){if(location.hash==="#/planner/itinerary")planner("itinerary");else location.hash="#/planner/itinerary"}else{if(location.hash==="#/planner")planner("");else location.hash="#/planner"}
+  window.scrollTo(0,0)};
+window.plsvRename=function(id){PLSV_UI.ren=id;PLSV_UI.del=null;plsvRefreshFolder();const i=document.getElementById("plsrenin");if(i){i.focus();i.select()}};
+window.plsvRenameCancel=function(){PLSV_UI.ren=null;plsvRefreshFolder()};
+window.plsvRenameSave=function(id){const i=document.getElementById("plsrenin");const v=i?i.value.trim():"";const items=plsvRead(),it=items.find(x=>x.id===id);if(!it)return;
+  if(!v){PLSV_UI.msg="Enter a name.";plsvRefreshStatus();return}
+  it.name=v;plsvWrite(items);const c=plsvCur();if(c&&c.id===id){c.name=v;plsvSetCur(c);const n=document.getElementById("plsvname");if(n)n.value=v}
+  PLSV_UI.ren=null;PLSV_UI.msg=`Renamed to “${v}”.`;plsvRefreshFolder()};
+window.plsvDup=function(id){const items=plsvRead(),it=items.find(x=>x.id===id);if(!it)return;const base=it.name.replace(/ \(copy( \d+)?\)$/,"");let name=base+" (copy)",k=2;while(items.some(x=>x.name===name))name=base+" (copy "+(k++)+")";
+  const now=new Date().toISOString();items.push({id:plsvId(),name,day:it.day||"",state:plsvClone(it.state),summary:plsvClone(it.summary||plsvSummary(it.state)),createdAt:now,savedAt:now});plsvWrite(items);
+  PLSV_UI.msg=`Duplicated as “${name}”. Open it to change its day or route; the original stays as it is.`;plsvRefreshFolder()};
+window.plsvDelete=function(id){PLSV_UI.del=id;PLSV_UI.ren=null;plsvRefreshFolder()};
+window.plsvDeleteNo=function(){PLSV_UI.del=null;plsvRefreshFolder()};
+window.plsvDeleteYes=function(id){let items=plsvRead();const it=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);plsvWrite(items);const c=plsvCur();if(c&&c.id===id){plsvSetCur({id:null,name:c.name,day:c.day})}
+  PLSV_UI.del=null;PLSV_UI.msg=it?`Deleted “${it.name}”.`:"";plsvRefreshFolder()};
+window.plsvExport=function(){const items=plsvRead();if(!items.length)return;const d=new Date();const stamp=d.toISOString().slice(0,10);
+  const txt=JSON.stringify({format:"horizon-saved-itineraries",v:1,exportedAt:d.toISOString(),count:items.length,items},null,1);
+  const b=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="Horizon-saved-itineraries-"+stamp+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);
+  PLSV_UI.msg=`Exported ${items.length} saved itinerar${items.length===1?"y":"ies"} as ${a.download}.`;plsvRefreshStatus()};
+window.plsvImport=function(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{let arr=null;try{const d=JSON.parse(String(rd.result));arr=Array.isArray(d)?d:(d&&Array.isArray(d.items)?d.items:null)}catch(e){}
+    if(!arr){PLSV_UI.msg="That file is not a saved-itineraries .json export. Nothing was imported.";inp.value="";plsvRefreshStatus();return}
+    const items=plsvRead();let added=0,same=0,skip=0;
+    arr.forEach(x=>{if(!x||typeof x!=="object"||!x.state||!Array.isArray(x.state.rows)||x.state.rows.length<2){skip++;return}
+      const name=String(x.name||"").trim()||"Imported itinerary",day=String(x.day||"").trim();
+      const state={};PLSV_FIELDS.forEach(k=>{if(x.state[k]!==undefined)state[k]=plsvClone(x.state[k])});state.rows=x.state.rows.map(r=>({q:String((r&&r.q)||""),n:+(r&&r.n)||0}));
+      const sig=plsvSig(state,name,day);if(items.some(y=>plsvSig(y.state,y.name,y.day)===sig)){same++;return}
+      const now=new Date().toISOString();let id=typeof x.id==="string"&&/^[\w-]{1,40}$/.test(x.id)&&!items.some(y=>y.id===x.id)?x.id:plsvId();
+      items.push({id,name,day,state,summary:plsvSummary(state),createdAt:x.createdAt||now,savedAt:x.savedAt||now});added++});
+    plsvWrite(items);PLSV_UI.msg=`Imported ${added} itinerar${added===1?"y":"ies"}${same?`, ${same} already in the folder (unchanged)`:""}${skip?`, ${skip} skipped (not an itinerary)`:""}. Existing saves were kept.`;inp.value="";plsvRefreshFolder()};
+  rd.readAsText(f)};
+/* hooks: mount after each planner render; refresh the unsaved indicator after each planner save */
+const _planner=planner;planner=function(sub){const r=_planner.apply(this,arguments);try{plsvMount()}catch(e){console.warn("saved itineraries",e)}return r};
+const _plSave=plSave;plSave=function(){const r=_plSave.apply(this,arguments);try{plsvRefreshStatus()}catch(e){}return r};
+const _plForm=plForm;plForm=function(){const r=_plForm.apply(this,arguments);try{plsvRefreshStatus()}catch(e){}return r};
+if(/^#\/planner/.test(location.hash))try{plsvMount()}catch(e){}
 })();
 </script>
 <script>/* gh-pages: load the boat song from a text asset */
