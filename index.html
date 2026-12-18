@@ -1808,6 +1808,47 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mappop .mp-act{display:flex;flex-wrap:wrap;gap:.4rem}
 @media (max-width:600px){.u4map{height:360px}.u4map.expanded{height:70vh}.u4zbtn,.u4exp{padding:.34rem .64rem;font-size:.78rem}}
 
+
+/* live multi-model compare + Windy embed (added 17 Dec 2026) */
+.mmcard,.wecard{background:#fff;border:1px solid rgba(15,111,134,.28);border-radius:16px;padding:12px 12px 10px;margin:12px 0;box-shadow:0 2px 10px rgba(11,37,64,.06)}
+.mmh h5{margin:0;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}
+.mmh .mmsub{display:block;font-size:12.5px;color:#46596a;margin:2px 0 6px}
+.mmgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.mmday{border:1px solid #d6e4ea;border-radius:12px;padding:6px 8px;background:#fbfdfe;min-width:0}
+.mmday.disagree{border-color:#e0a526;background:#fffaf0}
+.mmdh{font-weight:700;color:#0b2540;font-size:14px;margin:2px 0 4px}
+.mmtoday{font-size:11px;background:#0a7ea4;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.mmtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.mmtbl th,.mmtbl td{padding:4px 5px;border-bottom:1px solid #e3edf1;text-align:left;vertical-align:top;white-space:nowrap}
+.mmtbl thead th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#46596a}
+.mmtbl tbody th{font-weight:700;color:#0b2540}
+.mmtbl th small,.mmtbl td small{display:block;font-weight:400;font-size:10.5px;color:#5b6b78;white-space:normal}
+.mmtbl td.mmbig b{font-size:16px;color:#0b2233}
+.mmtbl td.mmbig{background:rgba(10,126,164,.06)}
+.mmnp{font-size:11px;color:#6b7780;font-style:italic}
+.mmflag{margin-top:5px;font-size:12.5px;font-weight:600;color:#7a4b00;background:#ffefc7;border:1px solid #e0a526;border-radius:8px;padding:4px 7px}
+.mmok{margin-top:5px;font-size:12px;color:#2d6a4f}
+.mmwn{margin-top:3px;font-size:12px;color:#46596a}
+.mmfail{font-size:13px;color:#7a1712;background:#fdecea;border-radius:8px;padding:6px 8px;margin:4px 0}
+.mmfail button,.weph button{margin-left:6px}
+.mmfoot{font-size:11.5px;color:#5b6b78;margin-top:8px;line-height:1.4}
+.webtns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.webtns button{border:1px solid #0a7ea4;background:#fff;color:#0a5f7a;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
+.webtns button.on{background:#0a7ea4;color:#fff}
+.weframe{position:relative;width:100%;height:460px;border-radius:12px;overflow:hidden;background:#0b2233}
+.weframe iframe{width:100%;height:100%;border:0;display:block}
+.weph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#dcecf3;font-size:13.5px;padding:12px;text-align:center}
+.wecredit{font-size:12px;color:#5b6b78;margin-top:6px}
+.wecredit .wepro{margin-left:6px;font-weight:600}
+@media (max-width:700px){.weframe{height:380px}.mmgrid{grid-template-columns:1fr}
+.mmcard{padding:10px 8px 8px}
+.mmtbl{font-size:11.5px}
+.mmtbl th,.mmtbl td{padding:4px 3px;white-space:normal}
+.mmtbl tbody th small{font-size:9.5px}
+.mmtbl td.mmbig b{font-size:14.5px}
+.mmtbl td small{font-size:9.5px}
+.mmday{padding:6px 5px}}
+.mmcard .wxtblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -1880,7 +1921,7 @@ function stop(n,tab){
     <div class="legend">${Object.entries(D.cats).filter(([k])=>s.places.some(p=>p.cat===k)).map(([k,v])=>`<span style="--c:${v.c}">${esc(v.l)}</span>`).join("")}</div>
     <p class="note">Every place named in the itinerary for this stop is pinned. Tap a pin or a name to see its card. Yellow rings mark approximate anchor areas (not for navigation). The boat icons show where Horizon would be, labelled with the days (approximate, not for navigation).${s.n===3?" The yellow ring at Simpson Bay (pin 1) is from the earlier plan: Horizon will not go through the Simpson Bay bridge and will not be in Simpson Bay. She will be on the dock in Philipsburg harbour, Great Bay (likely Dock Maarten) [VERIFY], which is east of this map (listed as no. "+(s.places.find(p=>p.id==="philipsburg_gb")||{}).n+").":""}</p>
     <div class="list">${s.places.map(p=>`<button onclick="jump('${p.id}')"><span class="n" style="background:${p.color}">${p.n}</span>${esc(p.name)}${p.approx?' <span class="chip ap">approx.</span>':""}${p.offMap?' <span class="chip">off this map</span>':""}</button>`).join("")}</div>`;
-  } else if(tab==="water"){body=xToWeather(n)+waterStop(n);} else if(tab==="clr"){body=clrStop(n);} else if(tab==="act"){body=actStop(n);} else if(tab==="shore"){body=shStop(n);} else if(tab==="info"){body=infoStop(n);} else if(tab==="sum"){body=sumStop(n);} else if(tab==="gal"){body=galStop(n);} else if(tab==="anch"){
+  } else if(tab==="water"){body=xToWeather(n)+mmStop(n)+waterStop(n);} else if(tab==="clr"){body=clrStop(n);} else if(tab==="act"){body=actStop(n);} else if(tab==="shore"){body=shStop(n);} else if(tab==="info"){body=infoStop(n);} else if(tab==="sum"){body=sumStop(n);} else if(tab==="gal"){body=galStop(n);} else if(tab==="anch"){
     body=`<p class="note">Where Horizon may anchor or berth, seen from different viewpoints: real photos where a free-licence one exists, then a wide satellite view, a close satellite view with Horizon drawn to scale, and an earlier satellite capture of the same spot. Satellite views look straight down.</p>`+
     s.anch.map(a=>`<section class="anch" id="a-${a.id}"><h4>${esc(a.name)}</h4><div><span class="chip">${esc(a.days)}</span> <span class="chip">${esc(a.kindtxt)}</span></div>
      <div class="warn"><b>Approximate, not for navigation.</b> ${esc(a.caveat)}</div>
@@ -1978,7 +2019,7 @@ function day(iso){
    <div class="dtx"><p class="eyebrow">Day ${i+1} of ${DAYV.length} · ${stopChips}</p><h2>${esc(d.where)}</h2><p class="plan">${esc(d.plan)}</p></div></section>
    ${dayNav(i,"top")}
    <div id="nav4slot"></div>
-   ${wxDayStrip(iso)}${clrDayNote(iso)}
+   ${wxDayStrip(iso)}${mmDay(iso)}${clrDayNote(iso)}
    ${maps}
    <h3 class="sec">Where Horizon is</h3>${where}
    <h3 class="sec">From the itinerary</h3><ul class="inotes">${d.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
@@ -2002,7 +2043,7 @@ const WXF_W={v:"wind_speed_10m_max",g:"wind_gusts_10m_max",d:"wind_direction_10m
 const WXF_S={h:"swell_wave_height_max",p:"swell_wave_period_max",d:"swell_wave_direction_dominant"};
 const WXF_H={h:"wave_height_max",p:"wave_period_max",d:"wave_direction_dominant"};
 const WX={t:null,fc:null,cur:null,mar:null,mcur:null,ocur:null,meta:{},st:{},promise:null,area:null,ovl:"wind"};
-/*BUOY_SNAPSHOT_START*/const BUOYSNAP={"fetched_utc":"2026-12-18T00:23:32Z","api":"api.thebuoy.app/v2/buoys/nearest","max_age_h":6,"buoys":[{"id":70,"name":"Côte Caraïbes","source":"Candhis","source_identifier":"97106","lat":16.1725006,"lng":-61.7966003,"virtual":false,"reading":{"significient_height":11.3,"maximum_height":null,"period":26.9,"time":"2024-12-11T12:50:00.000Z","water_temperature":0.0,"peak_direction":0,"peak_direction_compass":"N","direction":0}},{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","lat":16.5166666,"lng":-61.4166666,"virtual":false,"reading":{"significient_height":2.9,"maximum_height":4.9,"period":9.4,"time":"2026-12-17T16:20:00.000Z","water_temperature":28.8,"peak_direction":38,"peak_direction_compass":"NE","direction":38}},{"id":72,"name":"Basse Pointe","source":"Candhis","source_identifier":"97202","lat":14.8904829,"lng":-61.1146164,"virtual":false,"reading":{"significient_height":3.0,"maximum_height":4.6,"period":11.1,"time":"2026-12-17T23:20:00.000Z","water_temperature":28.4,"peak_direction":37,"peak_direction_compass":"NE","direction":37}},{"id":73,"name":"Fort de France","source":"Candhis","source_identifier":"97204","lat":14.5481663,"lng":-61.097168,"virtual":false,"reading":{"significient_height":0.3,"maximum_height":0.6,"period":5.2,"time":"2026-12-17T23:20:00.000Z","water_temperature":28.4,"peak_direction":252,"peak_direction_compass":"W","direction":252}},{"id":74,"name":"Sainte Lucie","source":"Candhis","source_identifier":"97205","lat":14.1763163,"lng":-60.9345169,"virtual":false,"reading":{"significient_height":2.1,"maximum_height":3.3,"period":10.2,"time":"2026-12-17T23:20:00.000Z","water_temperature":28.4,"peak_direction":45,"peak_direction_compass":"NE","direction":45}},{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","lat":18.136975,"lng":-62.99103,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":2.5,"period":6.7,"time":"2025-06-24T16:30:00.000Z","water_temperature":0.0,"peak_direction":97,"peak_direction_compass":"E","direction":97}},{"id":355,"name":"South of St. John, VI","source":"noaa-ndbc","source_identifier":"41052","lat":18.249,"lng":-64.763,"virtual":false,"reading":{"significient_height":1.1,"maximum_height":null,"period":7.0,"time":"2026-07-02T17:00:00.000Z","water_temperature":28.8,"peak_direction":149,"peak_direction_compass":"SE","direction":149}},{"id":356,"name":"San Juan, PR","source":"noaa-ndbc","source_identifier":"41053","lat":18.474,"lng":-66.099,"virtual":false,"reading":{"significient_height":1.9,"maximum_height":null,"period":11.0,"time":"2026-12-17T22:10:00.000Z","water_temperature":null,"peak_direction":46,"peak_direction_compass":"NE","direction":46,"wind":{"speed_m_s":5.0,"gust_speed_m_s":7.0,"direction_deg":60}}},{"id":357,"name":"Vieques Island, PR","source":"noaa-ndbc","source_identifier":"41056","lat":18.261,"lng":-65.464,"virtual":false,"reading":{"significient_height":1.5,"maximum_height":null,"period":11.0,"time":"2026-12-17T22:10:00.000Z","water_temperature":null,"peak_direction":38,"peak_direction_compass":"NE","direction":38,"wind":{"speed_m_s":6.0,"gust_speed_m_s":8.0,"direction_deg":60}}},{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","lat":16.428,"lng":-63.21,"virtual":false,"reading":{"significient_height":1.4,"maximum_height":null,"period":12.0,"time":"2026-12-17T23:20:00.000Z","water_temperature":null,"peak_direction":64,"peak_direction_compass":"NE","direction":64,"wind":{"speed_m_s":5.0,"gust_speed_m_s":6.0,"direction_deg":40}}},{"id":388,"name":"Southeast of Ponce, PR","source":"noaa-ndbc","source_identifier":"42085","lat":17.87,"lng":-66.537,"virtual":false,"reading":{"significient_height":1.2,"maximum_height":null,"period":7.0,"time":"2026-12-17T22:10:00.000Z","water_temperature":null,"peak_direction":118,"peak_direction_compass":"SE","direction":118,"wind":{"speed_m_s":8.0,"gust_speed_m_s":9.0,"direction_deg":90}}},{"id":1051,"name":"Arecibo, Puerto Rico (249)","source":"noaa-ndbc","source_identifier":"41121","lat":18.491,"lng":-66.701,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":null,"period":10.0,"time":"2026-12-17T23:00:00.000Z","water_temperature":null,"peak_direction":43,"peak_direction_compass":"NE","direction":43}},{"id":2259698,"name":"Antilles","source":"Météo France","source_identifier":"4100230","lat":16.18,"lng":-59.16,"virtual":false,"reading":{"significient_height":3.3,"maximum_height":null,"period":9.0,"time":"2026-12-17T22:00:00.000Z","water_temperature":28.3,"peak_direction":null,"peak_direction_compass":null,"direction":75,"wind":{"speed_m_s":1.2,"gust_speed_m_s":null,"direction_deg":360}}}],"nearest":{"ANT-E":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":36.0},"ANT-S":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":37.8},"ANT-W":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":43.9},"NEV":{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","virtual":false,"lat":16.428,"lng":-63.21,"time":"2026-12-17T23:20:00.000Z","nm":55.5},"SKB":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":57.4},"SXM":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":8.0},"AXA":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":7.3},"BBQ":{"id":2977793,"name":"CFOSAT Copernicus Cell 18.50, -61.00","source":"copernicus-marine","source_identifier":"satellite_cell_cfosat_spc_18.50_-61.00","virtual":true,"lat":18.41,"lng":-61.09,"time":"2026-12-13T09:50:20.000Z","nm":64.4}},"scan":{"points_ok":260,"points":260}};/*BUOY_SNAPSHOT_END*/
+/*BUOY_SNAPSHOT_START*/const BUOYSNAP={"fetched_utc":"2026-12-18T01:24:40Z","api":"api.thebuoy.app/v2/buoys/nearest","max_age_h":6,"buoys":[{"id":70,"name":"Côte Caraïbes","source":"Candhis","source_identifier":"97106","lat":16.1725006,"lng":-61.7966003,"virtual":false,"reading":{"significient_height":11.3,"maximum_height":null,"period":26.9,"time":"2024-12-11T12:50:00.000Z","water_temperature":0.0,"peak_direction":0,"peak_direction_compass":"N","direction":0}},{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","lat":16.5166666,"lng":-61.4166666,"virtual":false,"reading":{"significient_height":2.9,"maximum_height":4.9,"period":9.4,"time":"2026-12-17T16:20:00.000Z","water_temperature":28.8,"peak_direction":38,"peak_direction_compass":"NE","direction":38}},{"id":72,"name":"Basse Pointe","source":"Candhis","source_identifier":"97202","lat":14.8904829,"lng":-61.1146164,"virtual":false,"reading":{"significient_height":2.7,"maximum_height":5.0,"period":10.7,"time":"2026-12-18T00:20:00.000Z","water_temperature":28.4,"peak_direction":36,"peak_direction_compass":"NE","direction":36}},{"id":73,"name":"Fort de France","source":"Candhis","source_identifier":"97204","lat":14.5481663,"lng":-61.097168,"virtual":false,"reading":{"significient_height":0.3,"maximum_height":0.4,"period":4.6,"time":"2026-12-18T00:20:00.000Z","water_temperature":28.4,"peak_direction":274,"peak_direction_compass":"W","direction":274}},{"id":74,"name":"Sainte Lucie","source":"Candhis","source_identifier":"97205","lat":14.1763163,"lng":-60.9345169,"virtual":false,"reading":{"significient_height":2.1,"maximum_height":2.9,"period":9.8,"time":"2026-12-18T00:20:00.000Z","water_temperature":28.4,"peak_direction":43,"peak_direction_compass":"NE","direction":43}},{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","lat":18.136975,"lng":-62.99103,"virtual":false,"reading":{"significient_height":1.6,"maximum_height":2.5,"period":6.7,"time":"2025-06-24T16:30:00.000Z","water_temperature":0.0,"peak_direction":97,"peak_direction_compass":"E","direction":97}},{"id":355,"name":"South of St. John, VI","source":"noaa-ndbc","source_identifier":"41052","lat":18.249,"lng":-64.763,"virtual":false,"reading":{"significient_height":1.1,"maximum_height":null,"period":7.0,"time":"2026-07-02T17:00:00.000Z","water_temperature":28.8,"peak_direction":149,"peak_direction_compass":"SE","direction":149}},{"id":356,"name":"San Juan, PR","source":"noaa-ndbc","source_identifier":"41053","lat":18.474,"lng":-66.099,"virtual":false,"reading":{"significient_height":2.0,"maximum_height":null,"period":11.0,"time":"2026-12-17T23:10:00.000Z","water_temperature":null,"peak_direction":44,"peak_direction_compass":"NE","direction":44,"wind":{"speed_m_s":7.0,"gust_speed_m_s":8.0,"direction_deg":90}}},{"id":357,"name":"Vieques Island, PR","source":"noaa-ndbc","source_identifier":"41056","lat":18.261,"lng":-65.464,"virtual":false,"reading":{"significient_height":1.4,"maximum_height":null,"period":12.0,"time":"2026-12-17T23:10:00.000Z","water_temperature":null,"peak_direction":36,"peak_direction_compass":"NE","direction":36,"wind":{"speed_m_s":6.0,"gust_speed_m_s":8.0,"direction_deg":60}}},{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","lat":16.428,"lng":-63.21,"virtual":false,"reading":{"significient_height":1.3,"maximum_height":null,"period":11.4,"time":"2026-12-18T00:40:00.000Z","water_temperature":null,"peak_direction":58,"peak_direction_compass":"NE","direction":58,"wind":{"speed_m_s":5.0,"gust_speed_m_s":6.0,"direction_deg":60}}},{"id":388,"name":"Southeast of Ponce, PR","source":"noaa-ndbc","source_identifier":"42085","lat":17.87,"lng":-66.537,"virtual":false,"reading":{"significient_height":1.0,"maximum_height":null,"period":6.0,"time":"2026-12-17T23:10:00.000Z","water_temperature":null,"peak_direction":118,"peak_direction_compass":"SE","direction":118,"wind":{"speed_m_s":6.0,"gust_speed_m_s":7.0,"direction_deg":60}}},{"id":1051,"name":"Arecibo, Puerto Rico (249)","source":"noaa-ndbc","source_identifier":"41121","lat":18.491,"lng":-66.701,"virtual":false,"reading":{"significient_height":1.7,"maximum_height":null,"period":10.0,"time":"2026-12-18T01:00:00.000Z","water_temperature":null,"peak_direction":42,"peak_direction_compass":"NE","direction":42}},{"id":2259698,"name":"Antilles","source":"Météo France","source_identifier":"4100230","lat":16.18,"lng":-59.16,"virtual":false,"reading":{"significient_height":3.3,"maximum_height":null,"period":9.0,"time":"2026-12-17T22:00:00.000Z","water_temperature":28.3,"peak_direction":null,"peak_direction_compass":null,"direction":75,"wind":{"speed_m_s":1.2,"gust_speed_m_s":null,"direction_deg":360}}}],"nearest":{"ANT-E":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":36.0},"ANT-S":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":37.8},"ANT-W":{"id":71,"name":"La Vigie","source":"Candhis","source_identifier":"97107","virtual":false,"lat":16.5166666,"lng":-61.4166666,"time":"2026-12-17T16:20:00.000Z","nm":43.9},"NEV":{"id":385,"name":"Caribbean Valley - 63 NM WSW of Montserrat","source":"noaa-ndbc","source_identifier":"42060","virtual":false,"lat":16.428,"lng":-63.21,"time":"2026-12-18T00:40:00.000Z","nm":55.5},"SKB":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":57.4},"SXM":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":8.0},"AXA":{"id":79,"name":"Saint-Martin","source":"Candhis","source_identifier":"97801","virtual":false,"lat":18.136975,"lng":-62.99103,"time":"2025-06-24T16:30:00.000Z","nm":7.3},"BBQ":{"id":2977793,"name":"CFOSAT Copernicus Cell 18.50, -61.00","source":"copernicus-marine","source_identifier":"satellite_cell_cfosat_spc_18.50_-61.00","virtual":true,"lat":18.41,"lng":-61.09,"time":"2026-12-13T09:50:20.000Z","nm":64.4}},"scan":{"points_ok":260,"points":260}};/*BUOY_SNAPSHOT_END*/
 /* La Bouee / The Buoy: measured waves. The public nearest-buoy API sends no CORS header, so the browser
    cannot fetch it; BUOYSNAP is refreshed by the daily build. Only readings <= 6 h old are shown as live. */
 const buoyNM=(a,b,c,d)=>{const R=3440.065,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=p2-p1,dl=(d-b)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
@@ -2125,7 +2166,7 @@ function wxTiles(ai,iso){
   return `<div class="wxgrid">${swell}${wind}</div><div class="wxgrid small">${waves}${rain}${temp}</div>${flag}${tbl}`}
 function wxLinkRow(ai){const a=WXA[ai],L=wxLinks(a);return `<div class="wxlinks"><a href="${L.wind}" target="_blank" rel="noopener">Wind map (Windy) ↗</a><a href="${L.swell}" target="_blank" rel="noopener">Swell map ↗</a><a href="${L.waves}" target="_blank" rel="noopener">Waves ↗</a><a href="${L.rain}" target="_blank" rel="noopener">Rain ↗</a><a class="sat" href="${L.sat}" target="_blank" rel="noopener">Satellite (Windy) ↗</a></div>`}
 function wxAreaCard(ai,iso,role,place,col){const a=WXA[ai];
-  return `<section class="wxcard" style="--acc:${col||"var(--turq)"}"><h4>${esc(place)}</h4><div class="wxsub"><span class="wxrole hz">${esc(role)}</span><span class="wxrole">${esc(a.name)}</span> ${esc(wxDM(iso))}</div>${wxTiles(ai,iso)}${wxObsRow(ai)}${wxLinkRow(ai)}</section>`}
+  return `<section class="wxcard" style="--acc:${col||"var(--turq)"}"><h4>${esc(place)}</h4><div class="wxsub"><span class="wxrole hz">${esc(role)}</span><span class="wxrole">${esc(a.name)}</span> ${esc(wxDM(iso))}</div>${wxTiles(ai,iso)}${wxObsRow(ai)}${mmSlot(ai)}${weCard(ai)}${wxLinkRow(ai)}</section>`}
 /* ---------- current conditions ---------- */
 function wxNowCard(ai){const a=WXA[ai],c=WX.cur&&WX.cur[ai]&&WX.cur[ai].current,m=WX.mcur&&WX.mcur[ai]&&WX.mcur[ai].current;
   const dd=WX.fc&&WX.fc[ai]&&WX.fc[ai].daily,today=dd&&dd.time[0];
@@ -2136,12 +2177,12 @@ function wxNowCard(ai){const a=WXA[ai],c=WX.cur&&WX.cur[ai]&&WX.cur[ai].current,
   const wv=m&&m.wave_height!=null?`<div class="wxv">${wxN(m.wave_height)}<small> m</small></div><div class="wxs">${wxN(m.wave_period)} s · from ${wxDir(m.wave_direction)}</div><div class="wxm">MFWAM, ${wxStampL(m.time)}</div>`:na("mcur","Waves not available");
   const rn=c?`<div class="wxv">${wxN(c.precipitation)}<small> mm</small></div><div class="wxs">${tr&&tr.r!=null?`today ${wxN(tr.r)} mm${tr.p!=null?`, ${Math.round(tr.p)}% chance`:""}`:"today n/a"}</div><div class="wxm">now = latest 15-min step · today = ECMWF IFS forecast</div>`:na("cur","Rain not available");
   const tp=c?`<div class="wxv">${wxN(c.temperature_2m,0)}<small> °C</small></div>`:na("cur","n/a");
-  return `<section class="wxcard"><h4>${esc(a.short)}</h4><div class="wxsub">${esc(a.name)} · model grid, not a point observation</div><div class="wxgrid"><div class="wxt big"><h5>Swell now</h5>${sw}</div><div class="wxt big"><h5>Wind now</h5>${wi}</div></div><div class="wxgrid small"><div class="wxt"><h5>Waves now</h5>${wv}</div><div class="wxt"><h5>Rain</h5>${rn}</div><div class="wxt"><h5>Air temp</h5>${tp}</div></div>${wxObsRow(ai)}${wxLinkRow(ai)}</section>`}
+  return `<section class="wxcard"><h4>${esc(a.short)}</h4><div class="wxsub">${esc(a.name)} · model grid, not a point observation</div><div class="wxgrid"><div class="wxt big"><h5>Swell now</h5>${sw}</div><div class="wxt big"><h5>Wind now</h5>${wi}</div></div><div class="wxgrid small"><div class="wxt"><h5>Waves now</h5>${wv}</div><div class="wxt"><h5>Rain</h5>${rn}</div><div class="wxt"><h5>Air temp</h5>${tp}</div></div>${wxObsRow(ai)}${mmSlot(ai)}${weCard(ai)}${wxLinkRow(ai)}</section>`}
 /* ---------- bar, map, satellite ---------- */
 function wxBar(){const st=Object.values(WX.st),n=st.length;
   const chips=["cur","fc","mcur","mar","ocur"].map(k=>{const s=WX.st[k];return `<span class="src ${s?(s.ok?"ok":"bad"):""}">${s?(s.ok?"✓ ":"✕ "):"… "}${esc(s?s.label:{cur:"Wind now",fc:"Wind & rain forecast",mcur:"Sea state now",mar:"Swell & wave forecast",ocur:"Surface current"}[k])}</span>`}).join("");
   return `<div class="wxbar"><span>${WX.t&&n?`Fetched ${wxStamp(WX.t)}`:"Fetching live data…"}</span>${chips}<button onclick="wxRefresh()">Refresh now</button></div>`}
-function wxRefresh(){WX.promise=null;wxLoad(true).then(()=>{if(/^#\/weather/.test(location.hash))wxRender()});wxRender()}
+function wxRefresh(){MM.p=null;WX.promise=null;wxLoad(true).then(()=>{if(/^#\/weather/.test(location.hash))wxRender()});wxRender()}
 function wxSatCard(){return `<section class="wxcard wxsat"><h4>Live satellite · Caribbean</h4><div class="wxsub">NOAA GOES-19 (GOES-East), GeoColor. At night it shows an infrared view with city lights. The time of the image is printed along its bottom edge (UTC).</div>
   <img id="wxgoes" alt="Latest NOAA GOES-19 GeoColor satellite image of the Caribbean" src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/car/GEOCOLOR/1000x1000.jpg?t=${Date.now()}" onerror="this.outerHTML='<div class=wxna>The satellite image could not be loaded. Use the buttons below.</div>'">
   <div class="wxlinks"><button onclick="wxGoes('GEOCOLOR')">GeoColor</button><button onclick="wxGoes('13')">Clean infrared (clouds, day and night)</button><a href="${WXNOAA}" target="_blank" rel="noopener">NOAA animated loop ↗</a><a class="sat" href="https://www.windy.com/?satellite,17.4,-62.6,6" target="_blank" rel="noopener">Windy satellite, Leeward Islands ↗</a><a href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc" target="_blank" rel="noopener">NHC tropical outlook ↗</a></div>
@@ -2159,6 +2200,108 @@ function wxSources(){return `<section class="wxcard"><h4>Sources and limits</h4>
 <li><b>Swell models differ.</b> MFWAM and GFS Wave split swell from wind waves in different ways, and a long northerly swell can show in one and not the other. When they differ the page says so.</li>
 <li><b>Credits.</b> Weather and sea-state data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), using ECMWF, NOAA and Météo-France model output and Copernicus ERA5 history. Satellite imagery: NOAA/NESDIS GOES-19. Live maps: Windy.com.</li></ul>
 <div class="wxadv" style="margin-bottom:0"><b>Advisory only.</b> This page is a guide for guests. The captain's judgement and the official forecasts (Antigua Met Service, NHC, Météo-France) always prevail. Plans change with the weather.</div></section>`}
+
+/* ===== Live multi-model compare + Windy animated map (added 17 Dec 2026) =====
+   Open-Meteo forecast + marine APIs, fetched in the browser, no key, CORS open.
+   Wind/gusts/rain: ECMWF IFS 0.25°, NOAA GFS, Météo-France ARPEGE World.
+   Waves: ECMWF WAM 0.25°, NOAA GFS Wave 0.16°, Météo-France MFWAM 0.08°.
+   Swell partition: GFS Wave and MFWAM only (Open-Meteo does not publish ECMWF WAM swell). */
+const MM_META={atm_ecmwf:"ecmwf_ifs025",atm_gfs:"ncep_gfs025",atm_mf:"meteofrance_arpege_world025",mar_ecmwf:"ecmwf_wam025",mar_gfs:"ncep_gfswave016",mar_mf:"meteofrance_wave"};
+const MM={p:null,t:null,atm:null,mar:null,err:{},meta:{}};
+const MM_DAYS=5;
+function mmLoad(force){
+  if(MM.p&&!force)return MM.p;
+  MM.err={};
+  const la=WXA.map(a=>a.lat).join(","),lo=WXA.map(a=>a.lon).join(","),q=`latitude=${la}&longitude=${lo}&timezone=America%2FAntigua&forecast_days=${MM_DAYS}`;
+  const arr=j=>Array.isArray(j)?j:[j];
+  const jobs=[
+    wxJson(`https://api.open-meteo.com/v1/forecast?${q}&wind_speed_unit=kn&models=ecmwf_ifs025,gfs_seamless,meteofrance_arpege_world&daily=wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_sum`).then(j=>{MM.atm=arr(j)}).catch(e=>{MM.atm=null;MM.err.atm=String(e&&e.message||e)}),
+    wxJson(`https://marine-api.open-meteo.com/v1/marine?${q}&models=ecmwf_wam025,ncep_gfswave016,meteofrance_wave&daily=wave_height_max,wave_period_max,wave_direction_dominant,swell_wave_height_max,swell_wave_period_max,swell_wave_direction_dominant`).then(j=>{MM.mar=arr(j)}).catch(e=>{MM.mar=null;MM.err.mar=String(e&&e.message||e)})
+  ];
+  Object.entries(MM_META).forEach(([k,id])=>jobs.push(wxJson(`https://api.open-meteo.com/data/${id}/static/meta.json`,1).then(j=>{MM.meta[k]=j.last_run_initialisation_time}).catch(()=>{})));
+  MM.p=Promise.all(jobs).then(()=>{MM.t=new Date();mmFillAll();return MM});
+  return MM.p}
+function mmRun(k){const t=MM.meta[k];if(!t)return"";const d=new Date(t*1000);const s=d.toISOString();return `${wxHM(d)} UTC ${s.slice(8,10)}/${s.slice(5,7)}`}
+function mmVal(src,ai,iso,suffix,field){const r=MM[src]&&MM[src][ai];if(!r||!r.daily)return null;const i=r.daily.time.indexOf(iso);if(i<0)return null;const a=r.daily[`${field}_${suffix}`];return a&&a[i]!=null?a[i]:null}
+const MM_ASUF={ecmwf:"ecmwf_ifs025",gfs:"gfs_seamless",mf:"meteofrance_arpege_world"};
+const MM_MSUF={ecmwf:"ecmwf_wam025",gfs:"ncep_gfswave016",mf:"meteofrance_wave"};
+function mmRow(ai,iso,k){
+  const A=MM_ASUF[k],M=MM_MSUF[k];
+  return {k,
+    wv:mmVal("atm",ai,iso,A,"wind_speed_10m_max"),wg:mmVal("atm",ai,iso,A,"wind_gusts_10m_max"),wd:mmVal("atm",ai,iso,A,"wind_direction_10m_dominant"),rn:mmVal("atm",ai,iso,A,"precipitation_sum"),
+    wh:mmVal("mar",ai,iso,M,"wave_height_max"),
+    sh:k==="ecmwf"?null:mmVal("mar",ai,iso,M,"swell_wave_height_max"),sp:k==="ecmwf"?null:mmVal("mar",ai,iso,M,"swell_wave_period_max"),sd:k==="ecmwf"?null:mmVal("mar",ai,iso,M,"swell_wave_direction_dominant")}}
+function mmSpread(vals){const v=vals.filter(x=>x!=null);return v.length>1?Math.max(...v)-Math.min(...v):null}
+function mmCard(ai,note){
+  const a=WXA[ai];
+  const head=`<div class="mmh"><h5>Live Multi-Model Compare (ECMWF · GFS · Météo-France)</h5><span class="mmsub">${esc(a.name)}${note?" · "+esc(note):""}</span></div>`;
+  const open=`<section class="mmcard" data-mm="${ai}" data-note="${esc(note||"")}">`;
+  if(!MM.t)return `${open}${head}<div class="wxna">Loading live model comparison…</div></section>`;
+  if(!MM.atm&&!MM.mar)return `${open}${head}<div class="mmfail">Live model comparison unavailable just now: Open-Meteo could not be reached (offline or rate limit). The forecast tiles, buoy and current cards are unaffected. <button onclick="mmRetry(this)">Try again</button></div></section>`;
+  const days=(MM.atm&&MM.atm[ai]&&MM.atm[ai].daily.time)||(MM.mar&&MM.mar[ai]&&MM.mar[ai].daily.time)||[];
+  const today=days[0];
+  const blocks=days.slice(0,MM_DAYS).map(iso=>{
+    const rows=["ecmwf","gfs","mf"].map(k=>mmRow(ai,iso,k));
+    const dw=mmSpread(rows.map(r=>r.wv)),ds=mmSpread(rows.map(r=>r.sh)),dh=mmSpread(rows.map(r=>r.wh));
+    const bad=(dw!=null&&dw>=5)||(ds!=null&&ds>=0.4);
+    const parts=[];if(dw!=null&&dw>=5)parts.push(`±${Math.round(dw)} kn wind`);if(ds!=null&&ds>=0.4)parts.push(`±${wxN(ds)} m swell`);
+    const agree=[];if(dw!=null&&dw<5)agree.push(`wind within ${Math.round(dw)} kn`);if(ds!=null&&ds<0.4)agree.push(`swell within ${wxN(ds)} m`);
+    const flag=bad?`<div class="mmflag">⚠ Models disagree: ${parts.join(" / ")} — check closer to arrival</div>`:(agree.length?`<div class="mmok">Models agree: ${agree.join(", ")}</div>`:`<div class="mmok">Not enough model data to compare this day</div>`);
+    const waveNote=(dh!=null&&dh>=0.4)?`<div class="mmwn">Total wave height differs by ${wxN(dh)} m between wave models.</div>`:"";
+    const trs=rows.map(r=>{
+      const lab=r.k==="ecmwf"?["ECMWF","wind: IFS 0.25° · waves: WAM 0.25°"]:r.k==="gfs"?["NOAA GFS","wind: GFS · waves: GFS Wave 0.16°"]:["Météo-France","wind: ARPEGE World · waves: MFWAM 0.08°"];
+      const swell=r.k==="ecmwf"?`<span class="mmnp" title="Open-Meteo does not publish the ECMWF WAM swell partition">not published</span>`:(r.sh!=null?`<b>${wxN(r.sh)} m</b><small>${r.sp!=null?wxN(r.sp,0)+" s":""}${r.sd!=null?" · "+wxDir(r.sd):""}</small>`:"–");
+      return `<tr data-model="${r.k}"><th scope="row">${lab[0]}<small>${lab[1]}</small></th>
+        <td class="mmbig" data-f="swell">${swell}</td>
+        <td class="mmbig" data-f="wind">${r.wv!=null?`<b>${wxN(r.wv,0)} kn</b><small>${r.wd!=null?"from "+wxDir(r.wd):""}</small>`:"–"}</td>
+        <td data-f="gust">${r.wg!=null?wxN(r.wg,0)+" kn":"–"}</td>
+        <td data-f="wave">${r.wh!=null?wxN(r.wh)+" m":"–"}</td>
+        <td data-f="rain">${r.rn!=null?wxN(r.rn)+" mm":"–"}</td></tr>`}).join("");
+    return `<div class="mmday${bad?" disagree":""}" data-day="${iso}"><div class="mmdh">${wxDM(iso)}${iso===today?' <span class="mmtoday">today</span>':""}</div>
+      <div class="wxtblwrap"><table class="mmtbl"><thead><tr><th>Model</th><th>Swell</th><th>Wind</th><th>Gusts</th><th>Waves</th><th>Rain</th></tr></thead><tbody>${trs}</tbody></table></div>${flag}${waveNote}</div>`}).join("");
+  const miss=[];if(!MM.atm)miss.push("wind, gusts and rain");if(!MM.mar)miss.push("swell and waves");
+  const NM={atm_ecmwf:"ECMWF IFS",atm_gfs:"GFS",atm_mf:"ARPEGE",mar_ecmwf:"ECMWF WAM",mar_gfs:"GFS Wave",mar_mf:"MFWAM"};
+  const runs=Object.keys(NM).map(k=>MM.meta[k]?`${NM[k]} ${mmRun(k)}`:null).filter(Boolean).join(" · ");
+  return `${open}${head}
+    ${miss.length?`<div class="mmfail">Live ${miss.join(" and ")} could not be loaded just now (Open-Meteo unreachable or rate limit). <button onclick="mmRetry(this)">Try again</button></div>`:""}
+    <div class="mmgrid">${blocks}</div>
+    <div class="mmfoot">Source: Open-Meteo (forecast and marine APIs). Daily peaks: highest hourly wind and gusts; highest swell and wave height, with swell period and direction; daily rain total. Directions are where the wind, swell and waves come <i>from</i> (°T).
+      Models: wind, gusts and rain from ECMWF IFS 0.25°, NOAA GFS and Météo-France ARPEGE World (ARPEGE reaches about 4 days); waves from ECMWF WAM 0.25°, NOAA GFS Wave 0.16° and Météo-France MFWAM 0.08°; swell from GFS Wave and MFWAM (Open-Meteo does not publish ECMWF WAM swell).
+      Amber flag when models differ by 5 kn or more of wind, or 0.4 m or more of swell, on a day. Model grid cells are open-water values near the area, not the exact anchorage.
+      Fetched ${wxStamp(MM.t)}.${runs?` Model runs: ${runs}.`:""}</div></section>`}
+function mmFillAll(){document.querySelectorAll(".mmslot").forEach(s=>{const ai=+s.dataset.ai;s.innerHTML=mmCard(ai,s.dataset.note||"")})}
+function mmRetry(btn){const s=btn.closest(".mmcard");if(s)s.innerHTML='<div class="wxna">Loading live model comparison…</div>';mmLoad(true)}
+function mmSlot(ai,note){return `<div class="mmslot" data-ai="${ai}" data-note="${esc(note||"")}">${mmCard(ai,note)}</div>`}
+/* Stop -> weather areas */
+const MM_STOPAREAS={1:["ANT-E","ANT-S","ANT-W"],2:["NEV","SKB"],3:["SXM","AXA"],4:["BBQ"],5:["ANT-E"]};
+function mmStop(n){const ids=MM_STOPAREAS[n]||[];if(!ids.length)return"";
+  return `<h3 class="sec wxsec">Weather &amp; sea state for this stop</h3>${ids.map(id=>mmSlot(WXAI[id])).join("")}${ids.map(id=>weCard(WXAI[id])).join("")}`}
+function mmDay(iso){const ar=WXDAYS[iso]||[];const seen=new Set();
+  return ar.filter(([id])=>!seen.has(id)&&seen.add(id)).map(([id,role,place])=>mmSlot(WXAI[id],`${role}: ${place}`)+weCard(WXAI[id])).join("")}
+
+/* Windy animated map embed (official free embed, embed.windy.com). Loaded only when the card scrolls near the screen. */
+const WE_OVL=[["wind","Wind"],["waves","Waves"],["swell1","Swell"],["rain","Rain"]];
+function weUrl(a,ov){return `https://embed.windy.com/embed2.html?lat=${a.lat}&lon=${a.lon}&detailLat=${a.lat}&detailLon=${a.lon}&width=650&height=450&zoom=9&level=surface&overlay=${ov}&product=ecmwf&menu=&message=false&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1`}
+function weCard(ai){const a=WXA[ai],L=wxLinks(a);
+  return `<section class="wecard" data-we="${ai}" data-ov="wind"><div class="mmh"><h5>Windy animated map · ${esc(a.short)}</h5><span class="mmsub">Centred on ${a.lat.toFixed(3)}, ${a.lon.toFixed(3)} · zoom 9 · wind in kn</span></div>
+   <div class="webtns" role="group" aria-label="Windy overlay">${WE_OVL.map(([ov,lab],i)=>`<button type="button" class="${i===0?"on":""}" data-ov="${ov}" onclick="weSet(${ai},'${ov}',this)">${lab}</button>`).join("")}</div>
+   <div class="weframe"><div class="weph">Animated Windy map loads when you scroll here. <button type="button" onclick="weLoad(this.closest('.wecard'))">Load map now</button></div></div>
+   <div class="wecredit">Map: <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy.com</a> embedded forecast map (the Windy logo on the map links to Windy). <a class="wepro" href="${L.wind}" target="_blank" rel="noopener">Open in Windy Pro ↗</a></div></section>`}
+function weLoad(card){if(!card||card.dataset.loaded)return;card.dataset.loaded="1";const ai=+card.dataset.we,a=WXA[ai],ov=card.dataset.ov||"wind";
+  card.querySelector(".weframe").innerHTML=`<iframe src="${weUrl(a,ov)}" title="Windy animated ${ov} map for ${esc(a.short)}" loading="lazy" allowfullscreen frameborder="0" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
+function weSet(ai,ov,btn){const card=btn.closest(".wecard");if(!card)return;
+  card.dataset.ov=ov;card.querySelectorAll(".webtns button").forEach(b=>b.classList.toggle("on",b===btn));
+  const f=card.querySelector("iframe");
+  if(f){f.src=weUrl(WXA[ai],ov);f.title=`Windy animated ${ov} map for ${WXA[ai].short}`}else weLoad(card)}
+let weIO=null;
+function weObserve(){
+  const cards=[...document.querySelectorAll(".wecard:not([data-loaded])")];
+  if(!("IntersectionObserver" in window)){cards.forEach(weLoad);return}
+  if(!weIO)weIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){weLoad(e.target);weIO.unobserve(e.target)}})},{rootMargin:"300px 0px"});
+  cards.forEach(c=>weIO.observe(c))}
+new MutationObserver(()=>{clearTimeout(window.__mmT);window.__mmT=setTimeout(mmMount,30)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+function mmMount(){if(document.querySelector(".mmslot")){if(MM.t)mmFillAll();mmLoad()}weObserve()}
+
 /* ---------- the page ---------- */
 function weather(iso){
   LB=[];document.body.classList.add("is-stop","is-wx");document.body.classList.remove("is-home","is-day");$("#home").hidden=false;
