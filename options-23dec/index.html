@@ -336,7 +336,7 @@ function draw(keys){
     ["rb","dk"].forEach(bk=>{
       const s=S[bk];
       L.circleMarker(s.ll,{radius:6,color:"#fff",weight:2,fillColor:"#5ec8e5",fillOpacity:0.95})
-        .bindPopup('<b>St. John's Bay Choice: '+s.n+'</b><br><i>'+s.hi+'</i><br>Leeward NW Antigua option (verify ≥ 6.15 m depth [VERIFY]).')
+        .bindPopup('<b>St. John’s Bay Choice: '+s.n+'</b><br><i>'+s.hi+'</i><br>Leeward NW Antigua option (verify ≥ 6.15 m depth [VERIFY]).')
         .addTo(layer);
     });
     // In Option 2, also show Rendezvous Bay as optional pin for reference
@@ -353,7 +353,7 @@ function draw(keys){
   document.getElementById('legend').innerHTML = single
     ? '<span class="lg-i"><span class="lg-line" style="background:'+O[keys[0]].col+'"></span>Primary water route</span>'
       +'<span class="lg-i"><span class="lg-dash"></span>Optional / weather-dependent leg</span>'
-      +'<span class="lg-i"><span style="width:10px;height:10px;border-radius:50%;background:#5ec8e5;border:1.5px solid #fff;display:inline-block"></span>St. John's NW bay choices (Runaway / Dickenson)</span>'
+      +'<span class="lg-i"><span style="width:10px;height:10px;border-radius:50%;background:#5ec8e5;border:1.5px solid #fff;display:inline-block"></span>St. John’s NW bay choices (Runaway / Dickenson)</span>'
     : '<span class="lg-i"><span class="lg-line" style="background:#d8b45a"></span>Option 1 (A) · Original + Antigua NYE</span>'
       +'<span class="lg-i"><span class="lg-line" style="background:#5ec8e5"></span>Option 2 (B) · Opt. St. Barths + Long Bay</span>'
       +'<span class="lg-i"><span class="lg-line" style="background:#9be29b"></span>Option 3 (C) · Dog & Sandy Islands</span>'
@@ -361,7 +361,7 @@ function draw(keys){
 }
 
 function stjBox(){
-  return '<div class="bays"><h3>Antigua · St. John's Leeward NW Bay Choices (All 3 Options)</h3>'
+  return '<div class="bays"><h3>Antigua · St. John’s Leeward NW Bay Choices (All 3 Options)</h3>'
     +'<ul>'
     +'<li><b>Deep Bay</b> (primary pin, approx. 17.131°N 61.896°W): Well sheltered from ENE–E trades by Fort Barrington headland; Andes wreck snorkelling. Anchor outside in ≥ 6.15 m [VERIFY].</li>'
     +'<li><b>Runaway Bay</b> (approx. 17.149°N 61.869°W): Long calm west-facing beach with easy tender access; anchor offshore in ≥ 6.15 m [VERIFY].</li>'
@@ -382,7 +382,7 @@ function dayCards(k){
       +'<div class="date">Day '+(i+1)+' · '+d[0]+(d[6]?' · Optional / Weather-Dependent':'')+'</div>'
       +'<h3>'+s.n+'</h3>'+legHtml
       +'<p>'+d[4]+'</p>'
-      +'<div class="cap"><b>Captain's notes:</b> '+d[5]+'</div>'
+      +'<div class="cap"><b>Captain’s notes:</b> '+d[5]+'</div>'
       +credTag(s.ph)+'</div></article>';
   }).join('')+'</div>';
 }
