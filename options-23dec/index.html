@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Horizon East Caribbean Cruise 26/27 · 23 Dec – 4 Jan Options</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--deep:#0b2436;--gold:#d8b45a;--ink:#e8f1f4;--card:#12324a;--mut:#9fb8c6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--gold)}
+.top{position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:rgba(11,36,54,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,180,90,.3)}
+.top a{text-decoration:none;font-weight:600;font-size:14px}
+.btn{background:var(--gold);color:#0b2436;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.hero{position:relative;min-height:300px;display:flex;align-items:flex-end;background:#0b2436 url("../assets/img-a4763b1679a1.svg") center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,36,54,.1),rgba(11,36,54,.9))}
+.hero div{position:relative;z-index:1;padding:22px 18px;max-width:1100px;margin:0 auto;width:100%}
+.hero h1{margin:0;font-family:Palatino,Georgia,serif;font-size:clamp(24px,5vw,40px);line-height:1.15}
+.hero p{margin:6px 0 0;color:#d7e6ee}.cr{font-size:11px;color:var(--mut)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tab{flex:1 1 200px;background:var(--card);color:var(--ink);border:1px solid rgba(216,180,90,.35);border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-align:left}
+.tab small{display:block;font-weight:400;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,#d8b45a,#b8923c);color:#0b2436}.tab.on small{color:#24384a}
+#map{height:420px;border-radius:14px;border:1px solid rgba(216,180,90,.35)}
+.note{background:rgba(216,180,90,.1);border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}th{color:var(--gold)}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .b{padding:12px 14px}.card h3{margin:0 0 4px;font-size:17px}.date{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.leg{display:inline-block;background:#0b2436;border-radius:8px;padding:2px 8px;font-size:13px;margin:4px 0}
+.cap{font-size:13px;color:var(--mut);border-top:1px solid rgba(255,255,255,.08);margin-top:8px;padding-top:8px}
+.rec{border:2px solid var(--gold)}
+h2{font-family:Palatino,Georgia,serif;margin:18px 0 6px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b2436;padding:8px 16px;border-radius:999px;font-weight:700;display:none;z-index:2000}
+</style></head><body>
+<div class="top"><a href="../">← Full Guide & Weather</a><button class="btn" id="share">Share / Copy Link</button></div>
+<header class="hero"><div><h1>Horizon East Caribbean Cruise 26/27 · 23 Dec – 4 Jan Options</h1><p>Antigua · Nevis · St Kitts · St Martin · Anguilla · Barbuda. Three ways to cruise 23 December – 4 January (12 nights). Compare them, then pick your favourite.</p><div class="cr">Photo: Horizon underway, seen from the air, 2026 sea trial · Horizon media, sea-trial video</div></div></header>
+<main class="wrap">
+<nav class="tabs" id="tabs"></nav>
+<div id="map" role="region" aria-label="Route map"></div>
+<div class="note">Distances are approximate straight-line anchorage-to-anchorage figures. Add about 10% for the coastal route and 10–15% more on the upwind Barbuda leg. Times use Horizon's 10.0 kn eco cruise and 11.5 kn max. Official charts, ECDIS, the weather and swell forecast, and the captain's judgement come first. Items marked [VERIFY] are still to be confirmed.</div>
+<section id="view"></section>
+</main><div id="toast">Link copied</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const P={"hz":["a4763b1679a1","Horizon underway, seen from the air, 2026 sea trial","Horizon media, sea-trial video",""],"eh":["338054d35c97","English Harbour and Nelson's Dockyard from the air","Photo: xiquinhosilva · CC BY 4.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:English_Harbour_-_55377625167.jpg"],"fh":["41eb92aea021","English & Falmouth Harbours from Shirley Heights","Photo: giggel · CC BY 3.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Antigua_-_View_from_Shirley_Heights_-_English_Harbor_-_Falmouth_Harbor_-_Galleon_Beach.jpg"],"pg":["c2274ff3b187","Pigeon Beach, Falmouth","Antigua Nice (antiguanice.com)","https://antiguanice.com/client.php?id=465"],"hb":["0fea3da2232c","Hermitage Bay panorama","Photo: Fraser Hart · CC BY-SA 3.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Beach_pano.jpg"],"pn":["8f2c3d09d725","Pinney's Beach, Nevis","Photo: Gruepig · CC BY-SA 4.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Nevis_Pinneys_Beach_2010.jpg"],"wh":["a80688b82613","White House Bay looking at Basseterre","Photo: SV Zanshin · CC BY-SA 3.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:White_House_Bay_looking_at_Basseterre_-_panoramio.jpg"],"ck":["64e13c91de20","St Kitts Southeast Peninsula","Caribbean Warehouse / St Kitts Tourism","https://caribbeanwarehouse.co.uk/holidays/saint-kitts"],"sb":["d8558fe8f387","Simpson Bay from Cole Bay Hill","Photo: Pabernosmatao · CC0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Simpson_Bay_seen_from_Cole_Hill_Bay,_St._Maarten._(_OC_).jpg"],"bl":["ecb609889beb","Baie Longue, Les Terres Basses","Remy Gumbs / Wikimedia Commons (CC BY-SA 3.0)","https://commons.wikimedia.org/wiki/File:Les_Terres_Basses,_Collectivity_of_Saint_Martin_-_panoramio.jpg"],"mg":["c609b8dfa0de","Marigot Bay and Fort Louis","Richie Diesterheft / Wikimedia Commons (CC BY-SA 2.0)","https://commons.wikimedia.org/wiki/File:Naturally_Colorful_Marigot_Bay_(6546064093).jpg"],"ra":["c1dba2fa5291","Rendezvous Bay, Anguilla","Aurora Anguilla Resort","https://www.auroraanguilla.com/pools-and-beaches/"],"pd":["4eb9ca1b9aa5","Princess Diana Beach, Barbuda","Antigua & Barbuda Digital Collection","https://antiguabarbuda.digital/collections/princess-diana-beach/"],"lb":["0fe2b9339db7","Low Bay, Barbuda","Photo: CROIX · CC BY-SA 4.0 · Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Low_Bay_1.jpg"]};
+const S={
+eh:{n:"English Harbour / Nelson's Dockyard",ll:[17.000,-61.763],ph:"eh",hi:"UNESCO Nelson's Dockyard, Shirley Heights views"},
+fa:{n:"Falmouth Harbour (anchored off)",ll:[17.010,-61.780],ph:"pg",hi:"Pigeon Beach swim, Falmouth restaurants"},
+hb:{n:"Hermitage Bay, Antigua (anchored off)",ll:[17.098,-61.895],ph:"hb",hi:"Quiet west-coast beach and Hermitage Bay resort"},
+pn:{n:"Pinney's Beach, Nevis",ll:[17.160,-62.630],ph:"pn",hi:"Long palm beach, beach bars, Charlestown"},
+wh:{n:"White House Bay, St Kitts",ll:[17.243,-62.662],ph:"wh",hi:"SALT Plage, Cockleshell Beach, snorkelling"},
+sb:{n:"Simpson Bay, St Martin",ll:[18.025,-63.095],ph:"sb",hi:"Baie Longue, Mullet Bay, Marigot by tender"},
+ra:{n:"Rendezvous Bay, Anguilla",ll:[18.168,-63.125],ph:"ra",hi:"Powder-white sand, beach dining"},
+bl:{n:"Baie Longue / Marigot, St Martin",ll:[18.065,-63.125],ph:"mg",hi:"Marigot market, Fort Louis, Baie Longue"},
+lb:{n:"Low Bay, Barbuda",ll:[17.650,-61.860],ph:"pd",hi:"Princess Diana Beach, Nobu Barbuda, frigate birds"},
+gi:{n:"Green Island, Antigua",ll:[17.065,-61.668],ph:"fh",hi:"Calm lee, snorkelling, kitesurf beach"},
+cp:{n:"Coco Point, Barbuda",ll:[17.555,-61.765],ph:"lb",hi:"Quiet beach, reef snorkelling"},
+ay:{n:"Antigua Yacht Club Marina, Falmouth",ll:[17.013,-61.776],ph:"fh",hi:"New Year's Eve in Falmouth"}};
+const Lg=(a,b,dep)=>({a,b,nm:null,dep});
+const X="Check anchoring depth on ECDIS against the 6.15 m minimum (3.0 m under keel).";
+const O={
+A:{t:"Option A · Classic 5-Island Loop",sub:"Recommended · NYE in Anguilla",rec:true,c:4,sum:"All 5 islands at an easy pace. Christmas on Nevis and St Kitts, New Year's Eve in Anguilla, then two full, unrushed days on Barbuda.",days:[
+["Wed 23 Dec","hb",Lg("eh","hb","after breakfast"),"Join Horizon in English Harbour, then an afternoon at Hermitage Bay.","Anchor off: the inner bay is 3.0–4.5 m, below the 6.15 m minimum. Clear out of Antigua & Barbuda at Jolly Harbour by tender [VERIFY]."],
+["Thu 24 Dec","pn",Lg("hb","pn","after breakfast"),"Christmas Eve on Pinney's Beach: beach clubs, swim, sunset.","Clear into St Kitts & Nevis at Charlestown [VERIFY]. Christmas Eve tables [VERIFY]."],
+["Fri 25 Dec","wh",Lg("pn","wh","after breakfast"),"Christmas Day at White House Bay, SALT Plage and Cockleshell Beach.","Christmas Day bookings [VERIFY]."],
+["Sat 26 Dec","wh",null,"Boxing Day: snorkelling, paddleboards and the Southeast Peninsula beaches.",X],
+["Sun 27 Dec","sb",Lg("wh","sb","after breakfast"),"Afternoon at Simpson Bay and Mullet Bay.","Clear out of St Kitts, clear into St Martin [VERIFY]."],
+["Mon 28 Dec","bl",Lg("sb","bl","morning"),"Marigot market, Fort Louis and Baie Longue.",X],
+["Tue 29 Dec","ra",Lg("bl","ra","after breakfast"),"Rendezvous Bay, Anguilla: powder-white sand and beach dining.","Anguilla clearance and cruising permit [VERIFY]."],
+["Wed 30 Dec","ra",null,"Full Anguilla beach day.","Restaurant bookings [VERIFY]."],
+["Thu 31 Dec","ra",null,"New Year's Eve in Anguilla.","NYE dinner bookings [VERIFY]."],
+["Fri 1 Jan","lb",Lg("ra","lb","04:00"),"New Year's Day afternoon on Princess Diana Beach.","Upwind leg: allow +10–15% and check the forecast. Re-enter Antigua & Barbuda [VERIFY]. Daylight arrival."],
+["Sat 2 Jan","lb",null,"A full Barbuda day: Low Bay, Nobu Barbuda, frigate birds.","Nobu Barbuda booking [VERIFY]."],
+["Sun 3 Jan","fa",Lg("lb","fa","after breakfast"),"Falmouth Harbour and Nelson's Dockyard.",X],
+["Mon 4 Jan","ay",Lg("fa","ay","morning"),"Disembark in Antigua.","AYCM berth [VERIFY]."]]},
+B:{t:"Option B · NYE in Falmouth Harbour",sub:"Dawn legs · quiet Antigua finish",c:4,sum:"Three early starts move fast through the islands so New Year's Eve is in Falmouth, followed by three relaxed days on the Antigua coast with no more border crossings.",days:[
+["Wed 23 Dec","fa",null,"Join Horizon; afternoon at Pigeon Beach, night anchored off Falmouth.","Clear out of Antigua & Barbuda [VERIFY]. "+X],
+["Thu 24 Dec","pn",Lg("fa","pn","06:00"),"Christmas Eve on Pinney's Beach.","Dawn start, late-morning arrival. Clear in at Charlestown [VERIFY]."],
+["Fri 25 Dec","wh",Lg("pn","wh","after breakfast"),"Christmas Day at White House Bay and SALT Plage.","Christmas Day bookings [VERIFY]."],
+["Sat 26 Dec","bl",Lg("wh","bl","06:00"),"Afternoon at Baie Longue.","Dawn start. Clear out of St Kitts, clear into St Martin [VERIFY]."],
+["Sun 27 Dec","bl",null,"Marigot market and Fort Louis.",X],
+["Mon 28 Dec","ra",Lg("bl","ra","after breakfast"),"Rendezvous Bay, Anguilla.","Anguilla clearance [VERIFY]."],
+["Tue 29 Dec","ra",null,"Full Anguilla day.","Bookings [VERIFY]."],
+["Wed 30 Dec","lb",Lg("ra","lb","04:00"),"Full afternoon on Princess Diana Beach.","Upwind; allow +10–15% and check the forecast [VERIFY]. Re-enter Antigua & Barbuda [VERIFY]."],
+["Thu 31 Dec","ay",Lg("lb","ay","early morning"),"New Year's Eve celebrations in Falmouth.","AYCM berth and NYE dinner [VERIFY]."],
+["Fri 1 Jan","gi",Lg("ay","gi","late morning"),"Green Island: calm water, snorkelling, kitesurf beach.","Inside reef approaches to check on ECDIS [VERIFY]. "+X],
+["Sat 2 Jan","hb",Lg("gi","hb","after breakfast"),"Hermitage Bay and the Five Islands coast.","Anchor off (inner bay too shallow)."],
+["Sun 3 Jan","fa",Lg("hb","fa","after breakfast"),"Pigeon Beach and a last Falmouth evening.",X],
+["Mon 4 Jan","ay",Lg("fa","ay","morning"),"Disembark in Antigua.","AYCM berth [VERIFY]."]]},
+C:{t:"Option C · Slow-Pace Luxury",sub:"Longest stays · least moving",c:4,sum:"Fewest moves and longest stays: 2 nights in Antigua, 3 for Christmas on Nevis and St Kitts, 4 over New Year in St Martin and Anguilla, 2 on Barbuda.",days:[
+["Wed 23 Dec","eh",null,"Join Horizon in English Harbour; Nelson's Dockyard and Shirley Heights.","Dockyard berth about 4.3 m, so marina clearance to confirm [VERIFY]."],
+["Thu 24 Dec","hb",Lg("eh","hb","after breakfast"),"Hermitage Bay beach day.","Anchor off. Clear out of Antigua [VERIFY]."],
+["Fri 25 Dec","pn",Lg("hb","pn","after breakfast"),"Christmas Day on Pinney's Beach.","Clear in at Charlestown [VERIFY]. Christmas bookings [VERIFY]."],
+["Sat 26 Dec","pn",null,"Slow Nevis day: beach, Charlestown, island tour.",X],
+["Sun 27 Dec","wh",Lg("pn","wh","after breakfast"),"White House Bay, SALT Plage and Cockleshell.",X],
+["Mon 28 Dec","sb",Lg("wh","sb","after breakfast"),"St Martin: Simpson Bay and Mullet Bay.","Clear out of St Kitts, clear into St Martin [VERIFY]."],
+["Tue 29 Dec","bl",Lg("sb","bl","morning"),"Marigot and Baie Longue.",X],
+["Wed 30 Dec","ra",Lg("bl","ra","after breakfast"),"Rendezvous Bay, Anguilla.","Anguilla clearance [VERIFY]."],
+["Thu 31 Dec","ra",null,"New Year's Eve in Anguilla.","NYE bookings [VERIFY]."],
+["Fri 1 Jan","lb",Lg("ra","lb","04:00"),"New Year's Day afternoon on Barbuda.","Upwind; check the forecast [VERIFY]. Re-enter Antigua & Barbuda [VERIFY]."],
+["Sat 2 Jan","cp",Lg("lb","cp","morning"),"Coco Point: a quiet beach and reef snorkelling.","Coco Point is private land, so landing permission is needed [VERIFY]. "+X],
+["Sun 3 Jan","fa",Lg("cp","fa","after breakfast"),"Falmouth Harbour.",X],
+["Mon 4 Jan","ay",Lg("fa","ay","morning"),"Disembark in Antigua.","AYCM berth [VERIFY]."]]}};
+
+function hav(a,b){const R=3440.065,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+for(const o of Object.values(O))for(const d of o.days)if(d[2]&&d[2].nm==null)d[2].nm=+hav(S[d[2].a].ll,S[d[2].b].ll).toFixed(1);
+const h=v=>(v).toFixed(1)+" h";
+const eta=nm=>h(nm/10)+" @ 10.0 kn / "+h(nm/11.5)+" @ 11.5 kn";
+const img=k=>'<img loading="lazy" src="../assets/img-'+P[k][0]+'.svg" alt="'+P[k][1]+'">';
+const cred=k=>'<div class="cr">'+P[k][1]+' · '+(P[k][3]?'<a href="'+P[k][3]+'" target="_blank" rel="noopener">'+P[k][2]+'</a>':P[k][2])+'</div>';
+const TABS=[["cmp","Compare All 3","10-second summary"],["A",O.A.t+" (Recommended)",O.A.sub],["B",O.B.t,O.B.sub],["C",O.C.t,O.C.sub]];
+let map,layer;
+function initMap(){if(!window.L){document.getElementById('map').innerHTML='<p style="padding:20px">Map unavailable offline.</p>';return}
+map=L.map('map',{scrollWheelZoom:false}).setView([17.6,-62.4],8);
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'}).addTo(map);
+const lab=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18}).addTo(map);
+const sea=L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,attribution:'OpenSeaMap'});
+L.control.layers({"Satellite":sat},{"Labels":lab,"Nautical (OpenSeaMap)":sea}).addTo(map);layer=L.layerGroup().addTo(map)}
+function draw(keys){if(!map)return;layer.clearLayers();const cols={A:"#d8b45a",B:"#5ec8e5",C:"#9be29b"};const all=[];
+keys.forEach(k=>{const o=O[k];const pts=[];let i=0;o.days.forEach(d=>{if(d[2]&&!pts.length)pts.push(S[d[2].a].ll);if(d[2])pts.push(S[d[1]].ll)});
+L.polyline(pts,{color:cols[k],weight:4,opacity:.9,dashArray:keys.length>1?"6 6":null}).addTo(layer);all.push(...pts);
+if(keys.length==1)o.days.forEach(d=>{i++;const s=S[d[1]];const lg=d[2]?d[2].nm+" NM · "+eta(d[2].nm):"No passage (stay)";
+L.marker(s.ll,{icon:L.divIcon({className:'',html:'<div style="background:'+cols[k]+';color:#0b2436;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-weight:800;border:2px solid #fff">'+i+'</div>',iconSize:[24,24]})}).bindPopup('<b>'+s.n+'</b><br>'+d[0]+'<br>'+lg+'<br><i>'+s.hi+'</i>').addTo(layer)})});
+map.fitBounds(L.latLngBounds(all).pad(.15))}
+function dayCards(k){const o=O[k];return '<div class="grid">'+o.days.map(d=>{const s=S[d[1]];return '<article class="card">'+img(s.ph)+'<div class="b"><div class="date">'+d[0]+'</div><h3>'+s.n+'</h3>'+(d[2]?'<span class="leg">'+d[2].nm+' NM · depart '+d[2].dep+' · '+eta(d[2].nm)+'</span>':'<span class="leg">Stay · no passage</span>')+'<p>'+d[3]+'</p><div class="cap"><b>Captain\'s notes:</b> '+(d[4]||'Anchoring depth to check against the 6.15 m minimum (3.0 m under keel).')+'</div>'+cred(s.ph)+'</div></article>'}).join('')+'</div>'}
+function tot(k){return Math.round(O[k].days.reduce((s,d)=>s+(d[2]?d[2].nm:0),0))}
+function compare(){const rows=[["Islands","All 5","All 5","All 5"],["Dates","23 Dec – 4 Jan (12 nights)","23 Dec – 4 Jan (12 nights)","23 Dec – 4 Jan (12 nights)"],["Distance (approx.)","~"+tot("A")+" NM","~"+tot("B")+" NM","~"+tot("C")+" NM"],["Countries","4","4","4"],["Dawn starts","1 (04:00)","3 (06:00, 06:00, 04:00)","1 (04:00)"],["Christmas","Nevis Eve, St Kitts Day + Boxing Day","Nevis Eve, St Kitts Day","Nevis 25–26, St Kitts 27"],["New Year's Eve","Anguilla","Falmouth, Antigua","Anguilla"],["Barbuda","2 full days","Half-day + morning","2 days incl. Coco Point"],["Feel","Balanced, unrushed","Busy first week, calm finish","Most relaxed"]];
+return '<h2>Compare all three</h2><div class="tw"><table><tr><th></th><th>A · Classic Loop ★</th><th>B · NYE Falmouth</th><th>C · Slow-Pace</th></tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table></div>'+
+'<div class="grid">'+[["A","ra"],["B","fh"],["C","pd"]].map(([k,p])=>'<article class="card'+(O[k].rec?' rec':'')+'">'+img(p)+'<div class="b"><div class="date">'+(O[k].rec?'★ Recommended':O[k].sub)+'</div><h3>'+O[k].t+'</h3><p>'+O[k].sum+'</p><p class="leg">~'+tot(k)+' NM · 12 nights</p>'+cred(p)+'</div></article>').join('')+'</div>'}
+function show(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==t));const v=document.getElementById('view');
+if(t=="cmp"){v.innerHTML=compare();draw(["A","B","C"])}
+else{v.innerHTML='<h2>'+O[t].t+'</h2><p>'+O[t].sum+' About '+tot(t)+' NM in total.</p>'+dayCards(t);draw([t])}
+history.replaceState(null,'','#'+t)}
+document.getElementById('tabs').innerHTML=TABS.map(([k,a,b])=>'<button class="tab" data-t="'+k+'">'+a+'<small>'+b+'</small></button>').join('');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+initMap();show((location.hash.slice(1)in{cmp:1,A:1,B:1,C:1})?location.hash.slice(1):"cmp");
+document.getElementById('share').onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u)}catch(e){}const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)};
+</script></body></html>
