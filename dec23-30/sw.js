@@ -2,7 +2,7 @@
    - Navigation, index.html, manifest: network-first, cached copy only as offline fallback.
    - assets/* and icons/*: cache-first (content-hashed or static).
    - Everything cross-origin (Open-Meteo, Windy, Esri tiles, buoy data, any external API): network-only, never cached. */
-var VERSION = 'hz-2330-v1';
+var VERSION = 'hz-2330-v2';
 var SHELL = ['./', './index.html', './manifest.webmanifest', '../icons/icon-180.png', '../icons/icon-192.png', '../icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
