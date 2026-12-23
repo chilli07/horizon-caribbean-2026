@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Horizon Yacht Bot" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>Horizon 23-30 Dec 2026 (advisory, water-only legs)</name><desc>Planning routes only. Official charts, ECDIS and the Master prevail. Anchor pins are approximate.</desc></metadata>
+<wpt lat="17.01120" lon="-61.77080"><name>HZ Antigua Yacht Club Marina (berth)</name><desc>23 Dec depart · 30 Dec return </desc></wpt>
+<wpt lat="17.00550" lon="-61.84100"><name>HZ Carlisle Bay anchorage</name><desc>23-24 Dec [Approximate]</desc></wpt>
+<wpt lat="17.16650" lon="-62.64000"><name>HZ Pinney's Beach anchorage (NASPA area to </name><desc>25 Dec [Approximate]</desc></wpt>
+<wpt lat="17.24900" lon="-62.66500"><name>HZ White House Bay anchorage</name><desc>26 Dec [Approximate]</desc></wpt>
+<wpt lat="18.01250" lon="-63.05050"><name>HZ Great Bay, Philipsburg (morning)</name><desc>27 Dec am [Approximate]</desc></wpt>
+<wpt lat="18.06900" lon="-63.09500"><name>HZ Marigot Bay (afternoon, overnight)</name><desc>27 Dec pm [Approximate]</desc></wpt>
+<wpt lat="18.20270" lon="-63.10100"><name>HZ Road Bay (clearance, 28 Dec am)</name><desc>28 Dec [Approximate]</desc></wpt>
+<wpt lat="18.21000" lon="-63.12450"><name>HZ Sandy Island day stop [Approximate, VERI</name><desc>28 Dec [Approximate]</desc></wpt>
+<wpt lat="18.26900" lon="-63.26000"><name>HZ Dog Island day stop [Approximate, VERIFY</name><desc>28 Dec [Approximate]</desc></wpt>
+<wpt lat="18.19400" lon="-63.14600"><name>HZ Long Bay overnight anchorage</name><desc>28 Dec night [Approximate]</desc></wpt>
+<wpt lat="17.55500" lon="-61.78000"><name>HZ Princess Diana Beach anchorage (outside </name><desc>29 Dec night [Approximate]</desc></wpt>
+<rte><name>23 Dec AYCM, Falmouth Harbour → Carlisle Bay</name><desc>5.9 NM, depart 15:00 AST</desc>
+<rtept lat="17.01120" lon="-61.77080"><name>D231</name></rtept>
+<rtept lat="17.01250" lon="-61.77450"><name>D232</name></rtept>
+<rtept lat="17.00950" lon="-61.77900"><name>D233</name></rtept>
+<rtept lat="17.00650" lon="-61.78100"><name>D234</name></rtept>
+<rtept lat="17.00300" lon="-61.78150"><name>D235</name></rtept>
+<rtept lat="16.99700" lon="-61.78400"><name>D236</name></rtept>
+<rtept lat="16.99000" lon="-61.80000"><name>D237</name></rtept>
+<rtept lat="16.98800" lon="-61.83000"><name>D238</name></rtept>
+<rtept lat="16.99500" lon="-61.84700"><name>D239</name></rtept>
+<rtept lat="17.00550" lon="-61.84100"><name>D2310</name></rtept>
+</rte>
+<rte><name>25 Dec Carlisle Bay → Pinney's Beach, Nevis</name><desc>56.3 NM, depart 06:30 AST</desc>
+<rtept lat="17.00550" lon="-61.84100"><name>D251</name></rtept>
+<rtept lat="16.99500" lon="-61.84700"><name>D252</name></rtept>
+<rtept lat="16.98500" lon="-61.86500"><name>D253</name></rtept>
+<rtept lat="16.97500" lon="-61.90000"><name>D254</name></rtept>
+<rtept lat="16.99000" lon="-61.94000"><name>D255</name></rtept>
+<rtept lat="17.04000" lon="-61.97000"><name>D256</name></rtept>
+<rtept lat="17.06000" lon="-62.30000"><name>D257</name></rtept>
+<rtept lat="17.06500" lon="-62.60000"><name>D258</name></rtept>
+<rtept lat="17.11500" lon="-62.69000"><name>D259</name></rtept>
+<rtept lat="17.15000" lon="-62.66000"><name>D2510</name></rtept>
+<rtept lat="17.16650" lon="-62.64000"><name>D2511</name></rtept>
+</rte>
+<rte><name>26 Dec Pinney's Beach, Nevis → White House Bay, St Kitts</name><desc>7.1 NM, depart 10:30 AST</desc>
+<rtept lat="17.16650" lon="-62.64000"><name>D261</name></rtept>
+<rtept lat="17.18500" lon="-62.65500"><name>D262</name></rtept>
+<rtept lat="17.21500" lon="-62.69000"><name>D263</name></rtept>
+<rtept lat="17.24000" lon="-62.69000"><name>D264</name></rtept>
+<rtept lat="17.24900" lon="-62.66500"><name>D265</name></rtept>
+</rte>
+<rte><name>27 Dec White House Bay, St Kitts → Philipsburg, Great Bay</name><desc>59.0 NM, depart 00:30 AST</desc>
+<rtept lat="17.24900" lon="-62.66500"><name>D271</name></rtept>
+<rtept lat="17.23000" lon="-62.74000"><name>D272</name></rtept>
+<rtept lat="17.31000" lon="-62.88000"><name>D273</name></rtept>
+<rtept lat="17.45000" lon="-62.88000"><name>D274</name></rtept>
+<rtept lat="17.70000" lon="-62.90000"><name>D275</name></rtept>
+<rtept lat="17.95000" lon="-62.98000"><name>D276</name></rtept>
+<rtept lat="17.97500" lon="-63.04000"><name>D277</name></rtept>
+<rtept lat="18.01250" lon="-63.05050"><name>D278</name></rtept>
+</rte>
+<rte><name>27 Dec Philipsburg → Marigot Bay (south and west round St Martin)</name><desc>18.1 NM, depart 13:00 AST</desc>
+<rtept lat="18.01250" lon="-63.05050"><name>D271</name></rtept>
+<rtept lat="17.98500" lon="-63.06000"><name>D272</name></rtept>
+<rtept lat="17.98500" lon="-63.12000"><name>D273</name></rtept>
+<rtept lat="18.01000" lon="-63.17500"><name>D274</name></rtept>
+<rtept lat="18.05000" lon="-63.19000"><name>D275</name></rtept>
+<rtept lat="18.08500" lon="-63.16000"><name>D276</name></rtept>
+<rtept lat="18.09000" lon="-63.12000"><name>D277</name></rtept>
+<rtept lat="18.06900" lon="-63.09500"><name>D278</name></rtept>
+</rte>
+<rte><name>28 Dec Marigot Bay → Road Bay, Anguilla (round West End)</name><desc>16.9 NM, depart 07:30 AST</desc>
+<rtept lat="18.06900" lon="-63.09500"><name>D281</name></rtept>
+<rtept lat="18.09500" lon="-63.12500"><name>D282</name></rtept>
+<rtept lat="18.15000" lon="-63.19500"><name>D283</name></rtept>
+<rtept lat="18.19000" lon="-63.20000"><name>D284</name></rtept>
+<rtept lat="18.21500" lon="-63.17000"><name>D285</name></rtept>
+<rtept lat="18.22000" lon="-63.12000"><name>D286</name></rtept>
+<rtept lat="18.21500" lon="-63.10100"><name>D287</name></rtept>
+<rtept lat="18.20270" lon="-63.10100"><name>D288</name></rtept>
+</rte>
+<rte><name>28 Dec Road Bay → Sandy Island</name><desc>1.4 NM, depart 11:00 AST</desc>
+<rtept lat="18.20270" lon="-63.10100"><name>D281</name></rtept>
+<rtept lat="18.21000" lon="-63.12450"><name>D282</name></rtept>
+</rte>
+<rte><name>28 Dec Sandy Island → Dog Island</name><desc>8.5 NM, depart 12:45 AST</desc>
+<rtept lat="18.21000" lon="-63.12450"><name>D281</name></rtept>
+<rtept lat="18.23500" lon="-63.17000"><name>D282</name></rtept>
+<rtept lat="18.26200" lon="-63.24000"><name>D283</name></rtept>
+<rtept lat="18.26900" lon="-63.26000"><name>D284</name></rtept>
+</rte>
+<rte><name>28 Dec Dog Island → Long Bay, Anguilla</name><desc>7.9 NM, depart 15:15 AST</desc>
+<rtept lat="18.26900" lon="-63.26000"><name>D281</name></rtept>
+<rtept lat="18.24500" lon="-63.23000"><name>D282</name></rtept>
+<rtept lat="18.21500" lon="-63.18500"><name>D283</name></rtept>
+<rtept lat="18.19400" lon="-63.14600"><name>D284</name></rtept>
+</rte>
+<rte><name>29 Dec Long Bay, Anguilla → Princess Diana Beach, Barbuda</name><desc>95.9 NM, depart 06:15 AST</desc>
+<rtept lat="18.19400" lon="-63.14600"><name>D291</name></rtept>
+<rtept lat="18.20500" lon="-63.18500"><name>D292</name></rtept>
+<rtept lat="18.18500" lon="-63.20000"><name>D293</name></rtept>
+<rtept lat="18.13500" lon="-63.16500"><name>D294</name></rtept>
+<rtept lat="18.13500" lon="-62.96000"><name>D295</name></rtept>
+<rtept lat="18.06000" lon="-62.72000"><name>D296</name></rtept>
+<rtept lat="17.80000" lon="-62.25000"><name>D297</name></rtept>
+<rtept lat="17.55000" lon="-61.84500"><name>D298</name></rtept>
+<rtept lat="17.55500" lon="-61.78000"><name>D299</name></rtept>
+</rte>
+<rte><name>30 Dec Princess Diana Beach, Barbuda → AYCM, Falmouth Harbour (west</name><desc>47.6 NM, depart 10:30 AST</desc>
+<rtept lat="17.55500" lon="-61.78000"><name>D301</name></rtept>
+<rtept lat="17.53000" lon="-61.83000"><name>D302</name></rtept>
+<rtept lat="17.20000" lon="-61.96000"><name>D303</name></rtept>
+<rtept lat="17.05000" lon="-61.96000"><name>D304</name></rtept>
+<rtept lat="16.98000" lon="-61.92000"><name>D305</name></rtept>
+<rtept lat="16.97500" lon="-61.87000"><name>D306</name></rtept>
+<rtept lat="16.98800" lon="-61.83000"><name>D307</name></rtept>
+<rtept lat="16.99000" lon="-61.80000"><name>D308</name></rtept>
+<rtept lat="16.99700" lon="-61.78400"><name>D309</name></rtept>
+<rtept lat="17.00300" lon="-61.78150"><name>D3010</name></rtept>
+<rtept lat="17.00650" lon="-61.78100"><name>D3011</name></rtept>
+<rtept lat="17.00950" lon="-61.77900"><name>D3012</name></rtept>
+<rtept lat="17.01250" lon="-61.77450"><name>D3013</name></rtept>
+<rtept lat="17.01120" lon="-61.77080"><name>D3014</name></rtept>
+</rte>
+</gpx>
