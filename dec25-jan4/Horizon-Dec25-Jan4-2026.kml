@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>M/Y Horizon Cruise — 25 Dec 2026 to 4 Jan 2027</name>
+    <description>Advisory only — official ENC charts and Master judgement prevail. Five Islands Harbour → Barbuda → St Kitts → Nevis → North Sound (Antigua, weather/ENC permitting) → AYCM Falmouth Harbour (199.7 NM). Approximate pins are marked [approx.].</description>
+    <Style id="routeLine"><LineStyle><color>ff1fb5b8</color><width>3</width></LineStyle></Style>
+    <Folder><name>Passage Routes (Water-Only)</name>
+      <Placemark><name>2026-12-25 → pdb (29.3 NM)</name><description>Depart Five Islands Harbour 06:30 AST (06:00-07:00 window), clear Hawksbill / St John's NW shoals, cross Antigua-Barbuda Bank to Princess Diana Beach (outside reef). Daylight arrival ~09:26 AST at 10.0 kn.</description><styleUrl>#routeLine</styleUrl><LineString><tessellate>1</tessellate><coordinates>-61.89650,17.10550,0 -61.91800,17.12500,0 -61.90500,17.18500,0 -61.86000,17.36000,0 -61.82500,17.52000,0 -61.78000,17.55500,0</coordinates></LineString></Placemark>
+      <Placemark><name>2026-12-27 → white_house (69.4 NM)</name><description>Depart Barbuda ~07:00 AST after outbound clearance. Route WSW across open Caribbean passing south of Nevis (&gt;2 NM off Dogwood Point / Fort Charles) and north up the calm leeward side to White House Bay (12.5 NM shorter than rounding north of St Kitts). ETA ~13:58 AST at 10.0 kn.</description><styleUrl>#routeLine</styleUrl><LineString><tessellate>1</tessellate><coordinates>-61.78000,17.55500,0 -61.84000,17.52000,0 -62.18000,17.31000,0 -62.54000,17.07000,0 -62.64500,17.07500,0 -62.67500,17.16000,0 -62.68500,17.23500,0 -62.67400,17.24800,0</coordinates></LineString></Placemark>
+      <Placemark><name>2026-12-29 → pinneys (5.8 NM)</name><description>Short sheltered leeward hop south from White House Bay past Nag's Head (staying west of the shallow Narrows) to Pinney's Beach, Nevis. ~35 min at 10.0 kn.</description><styleUrl>#routeLine</styleUrl><LineString><tessellate>1</tessellate><coordinates>-62.67400,17.24800,0 -62.68200,17.23500,0 -62.66800,17.19500,0 -62.64000,17.16650,0</coordinates></LineString></Placemark>
+      <Placemark><name>2026-12-30 → north_sound (62.2 NM)</name><description>Depart Nevis ~07:00 AST, clear S of Nevis, head ENE to NW Antigua (passing St John's / Jolly Harbour Port of Entry if customs stop needed), then N of Boon Point to North Sound approach. VERIFY entrance depth on official ENC (Maiden Island dredged channel ~4.9 m is tight for 3.15 m draft; use Five Islands / Dickenson Bay leeward fallback if unworkable).</description><styleUrl>#routeLine</styleUrl><LineString><tessellate>1</tessellate><coordinates>-62.64000,17.16650,0 -62.67500,17.16000,0 -62.64500,17.07500,0 -62.54000,17.07000,0 -62.18000,17.18500,0 -61.88000,17.22000,0 -61.78500,17.21000,0 -61.76200,17.16800,0 -61.75200,17.14800,0</coordinates></LineString></Placemark>
+      <Placemark><name>2026-12-31 → aycm (33.0 NM)</name><description>Depart North Sound after lunch (~13:30 AST). Counter-clockwise route west and south along Antigua's calm leeward coast (favoured over the windward east coast reefs) to AYCM dock, Falmouth Harbour. ETA ~16:48 AST at 10.0 kn (~55 min before sunset 17:43 AST). Docked 31 Dec - 4 Jan.</description><styleUrl>#routeLine</styleUrl><LineString><tessellate>1</tessellate><coordinates>-61.75200,17.14800,0 -61.76200,17.16800,0 -61.78500,17.21000,0 -61.88500,17.21500,0 -61.93500,17.13000,0 -61.94500,17.05000,0 -61.87000,16.98200,0 -61.79000,16.98600,0 -61.77600,17.00100,0 -61.77080,17.01120,0</coordinates></LineString></Placemark>
+    </Folder>
+    <Folder><name>Stop 1: Barbuda (25–26 Dec)</name>
+      <Placemark><name>Princess Diana Beach</name><description>Beach · 29–30 Dec
+Barbuda's iconic southern stretch of silky white-and-blush-pink sand meeting impossibly clear turquoise water — vast, uncrowded, and barefoot-luxury at its purest, with Nobu Barbuda set right behind the dunes.
+Source: Wikipedia (17°33′09″N 61°46′04″W)</description><Point><coordinates>-61.76781,17.55261,0</coordinates></Point></Placemark>
+      <Placemark><name>Coco Point</name><description>Attraction · 29–30 Dec
+The point that shelters Princess Diana Beach.
+Source: Nominatim/OSM node 3958768341</description><Point><coordinates>-61.76654,17.54370,0</coordinates></Point></Placemark>
+      <Placemark><name>Nobu Barbuda [approx.]</name><description>Beach club / restaurant · 29 Dec
+Beach restaurant and cabanas on Princess Diana Beach. Welcomes visiting superyachts; book ahead.
+Source: Web search (SailSpo: OSM resort courts ≈17°33.15′N 61°45.89′W; exa.ai 17.57,-61.78 rejected)</description><Point><coordinates>-61.76480,17.55250,0</coordinates></Point></Placemark>
+      <Placemark><name>Spanish Point, Barbuda</name><description>Beach · 29 Dec
+Wild, reef-ringed peninsula at Barbuda's south-eastern tip where Atlantic rollers break far offshore over glowing coral gardens — a tender-only haven for vibrant reef snorkelling and castaway beach walks.
+Source: Nominatim/OSM node 3958768342</description><Point><coordinates>-61.73315,17.54503,0</coordinates></Point></Placemark>
+      <Placemark><name>Low Bay &amp; Pink Sand Beach [approx.]</name><description>Beach · Optional, not in the plan
+Miles of virtually empty, blush-pink coral sand separating the open Caribbean from the serene waters of Codrington Lagoon — a breathtaking optional anchorage for pure castaway stillness.
+Source: Estimate from Esri imagery (beach inside Low Bay; Nominatim only has the sanctuary polygon, 17.618,-61.877)</description><Point><coordinates>-61.84950,17.62360,0</coordinates></Point></Placemark>
+      <Placemark><name>Codrington Lagoon (frigatebird colony) [approx.]</name><description>Attraction · 29–30 Dec
+Frigatebird colony; visit with a licensed Codrington guide. Pinned at the lagoon centroid.
+Source: Nominatim/OSM relation 9604131 (lagoon centroid)</description><Point><coordinates>-61.84150,17.66815,0</coordinates></Point></Placemark>
+      <Placemark><name>Codrington</name><description>Town / village · 29–30 Dec
+Barbuda's small, laid-back sole village on the eastern shore of Codrington Lagoon — gateway to licensed local boat guides for the island's famous frigatebird sanctuary.
+Source: Nominatim/OSM node 480114381</description><Point><coordinates>-61.82552,17.64046,0</coordinates></Point></Placemark>
+      <Placemark><name>Nine Feet Bank (too shallow for Horizon) [approx.]</name><description>Hazard · 29–30 Dec
+Shallow bank: Horizon stays clear of it.
+Source: Doyle Guides waypoint LBAU07 ('outside 9-ft bank', 17°36.0′N 61°53.0′W)</description><Point><coordinates>-61.88330,17.60000,0</coordinates></Point></Placemark>
+      <Placemark><name>Five Islands Harbour (Departure) [approx.]</name><description>Departure Anchorage · 25 Dec (depart 06:30 AST)
+Current anchorage on Antigua's sheltered NW leeward coast. Excellent sand holding in 6-8 m outside Maiden Island (head of bay shoals to &lt;2 m). Depart 25 Dec between 06:00 and 07:00 AST (06:30 primary) for Barbuda.
+Source: Antigua Marine Guide / Safety Anchor Alarm</description><Point><coordinates>-61.89650,17.10550,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>Stop 2: St Kitts (27–28 Dec)</name>
+      <Placemark><name>White House Bay, St Kitts</name><description>Anchorage / bay · 26 Dec
+Tranquil, amphitheatre-shaped bay on St Kitts' Southeast Peninsula beneath volcanic green ridges, known for clear water, relaxed anchoring, and shallow reef snorkelling around historic ballast stones.
+Source: Nominatim/OSM way 667342819</description><Point><coordinates>-62.65821,17.24934,0</coordinates></Point></Placemark>
+      <Placemark><name>Major's Bay, St Kitts</name><description>Beach · 26 Dec
+Quiet, largely untouched bay on St Kitts' Southeast Peninsula tucked just west of Cockleshell — a peaceful scenic backdrop along the coast.
+Source: Nominatim/OSM node 10844646905</description><Point><coordinates>-62.64924,17.22675,0</coordinates></Point></Placemark>
+      <Placemark><name>SALT Plage</name><description>Beach club / restaurant · 26 Dec
+Beach club with a dock built for yacht tenders. Book ahead for Christmas Day.
+Source: Nominatim/OSM way 1152981681</description><Point><coordinates>-62.65668,17.24980,0</coordinates></Point></Placemark>
+      <Placemark><name>Christophe Harbour Marina</name><description>Berth / marina · 26 Dec
+Marina next to SALT Plage.
+Source: Nominatim/OSM way 671193112</description><Point><coordinates>-62.65638,17.24497,0</coordinates></Point></Placemark>
+      <Placemark><name>Cockleshell Beach, St Kitts [approx.]</name><description>Beach · 26 Dec
+Sweeping crescent of soft golden sand at the southern tip of St Kitts with front-row views straight across The Narrows to Nevis Peak — calm swimming, watersports, and laid-back beachfront dining at Spice Mill and Reggae Beach.
+Source: Nominatim/OSM way 397341921 (Cockleshell Beach Road)</description><Point><coordinates>-62.63424,17.23011,0</coordinates></Point></Placemark>
+      <Placemark><name>Spice Mill (Cockleshell Beach)</name><description>Beach club / restaurant · 26 Dec
+Beach restaurant on Cockleshell Beach.
+Source: Nominatim/OSM node 6448732885</description><Point><coordinates>-62.63581,17.22944,0</coordinates></Point></Placemark>
+      <Placemark><name>Banana Bay, St Kitts</name><description>Anchorage / bay · 26 Dec
+Sheltered, palm-backed cove immediately beside Cockleshell Bay, home to Park Hyatt St Kitts and glassy water facing Nevis Peak.
+Source: Nominatim/OSM way 1509408707</description><Point><coordinates>-62.63824,17.22513,0</coordinates></Point></Placemark>
+      <Placemark><name>Park Hyatt St. Kitts</name><description>Hotel / resort · 26 Dec
+Luxury resort on Banana Bay.
+Source: Nominatim/OSM way 671168093</description><Point><coordinates>-62.64020,17.22720,0</coordinates></Point></Placemark>
+      <Placemark><name>Turtle Beach, St Kitts</name><description>Beach · 26 Dec
+Atlantic-facing beach on the eastern edge of the Southeast Peninsula, catching brisk trade breezes and views toward Nevis.
+Source: Nominatim/OSM way 667342808</description><Point><coordinates>-62.62818,17.23512,0</coordinates></Point></Placemark>
+      <Placemark><name>ShipWreck Beach Bar &amp; Grill (Friar's Bay)</name><description>Beach club / restaurant · 26 Dec
+Lively beach bar on Friar's Bay, St Kitts.
+Source: Nominatim/OSM node 5776172253</description><Point><coordinates>-62.67272,17.27301,0</coordinates></Point></Placemark>
+      <Placemark><name>Friar's Bay, St Kitts</name><description>Anchorage / bay · 26 Dec
+Popular South Friars stretch of golden sand along the calm Caribbean side of the peninsula, offering beach clubs, watersports, and easy afternoon lounging.
+Source: Nominatim/OSM way 667342823</description><Point><coordinates>-62.67064,17.27048,0</coordinates></Point></Placemark>
+      <Placemark><name>Basseterre</name><description>Town / village · 26 Dec
+St Kitts's capital; its anchorage is rolly, so Horizon stays on the peninsula.
+Source: Nominatim/OSM node 183864922</description><Point><coordinates>-62.72230,17.29609,0</coordinates></Point></Placemark>
+      <Placemark><name>Robert L. Bradshaw International Airport</name><description>Airport · 26 Dec
+St Kitts airport, near Basseterre.
+Source: Nominatim/OSM way 242801112</description><Point><coordinates>-62.71800,17.31131,0</coordinates></Point></Placemark>
+      <Placemark><name>The Narrows (St Kitts–Nevis channel) [approx.]</name><description>Anchorage / bay · 25 Dec
+The channel between St Kitts and Nevis that the Cockleshell beaches look across.
+Source: Estimate from Esri imagery (channel between the two islands)</description><Point><coordinates>-62.61500,17.21200,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>Stop 3: Nevis (29 Dec)</name>
+      <Placemark><name>Charlestown, Nevis (clearance)</name><description>Clearance / port · 25 Dec
+Nevis's capital and port of entry: Horizon clears in here on 23 Dec.
+Source: Nominatim/OSM node 479489725</description><Point><coordinates>-62.62162,17.13940,0</coordinates></Point></Placemark>
+      <Placemark><name>Pinney's Beach, Nevis</name><description>Beach · 25 Dec
+Nevis's signature four-mile sweep of palm-fringed golden sand facing St Kitts across calm Caribbean waters, lined with barefoot beach bars, Four Seasons dining, and gentle afternoon swimming.
+Source: Nominatim/OSM way 60259923</description><Point><coordinates>-62.62863,17.16669,0</coordinates></Point></Placemark>
+      <Placemark><name>Lover's Beach, Nevis</name><description>Beach · 25 Dec
+Quiet, windswept ribbon of pale sand on Nevis's northern tip looking out across The Narrows — uncrowded and wild, best enjoyed on a calm-day shore excursion.
+Source: Nominatim/OSM way 39942392</description><Point><coordinates>-62.60611,17.20511,0</coordinates></Point></Placemark>
+      <Placemark><name>Sunshine's (Killer Bee rum punch)</name><description>Beach club / restaurant · 25 Dec
+Legendary Pinney's Beach bar, home of the Killer Bee rum punch.
+Source: Nominatim/OSM way 400022962</description><Point><coordinates>-62.62789,17.15233,0</coordinates></Point></Placemark>
+      <Placemark><name>Kastawey Beach Bar (Four Seasons)</name><description>Beach club / restaurant · 25 Dec
+Beach bar at the Four Seasons Resort Nevis.
+Source: Nominatim/OSM way 839260507</description><Point><coordinates>-62.62872,17.15493,0</coordinates></Point></Placemark>
+      <Placemark><name>Four Seasons Resort Nevis</name><description>Hotel / resort · 25 Dec
+Beachfront resort on Pinney's Beach.
+Source: Nominatim/OSM way 840309285</description><Point><coordinates>-62.62842,17.15771,0</coordinates></Point></Placemark>
+      <Placemark><name>Cabanas at Lime (Lime beach bar) [approx.]</name><description>Beach club / restaurant · 25 Dec
+Pinney's Beach bar and cabanas. Itinerary name not in OSM; pinned at Lime beach bar.
+Source: Nominatim/OSM node 11114773205 (Lime beach bar)</description><Point><coordinates>-62.62834,17.15364,0</coordinates></Point></Placemark>
+      <Placemark><name>Turtle Time Beach Bar &amp; Grill</name><description>Beach club / restaurant · 25 Dec
+Casual beach bar and grill on Pinney's Beach.
+Source: Nominatim/OSM way 400022961</description><Point><coordinates>-62.62786,17.15282,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>Stop 4: North Sound, Antigua (30 Dec)</name>
+      <Placemark><name>North Sound Anchorage (NE Antigua) [approx.]</name><description>Anchorage (weather/ENC) · 30 Dec (weather permitting)
+Reef-protected inner basin (11-14 m sand) inside the North East Marine Management Area (NEMMA). CRITICAL FOR 60.5 m / 3.15 m DRAFT: Maiden Island dredged channel is ~4.9 m (only 1.75 m UKC) and Bird Island Channel ~2 m. Verify entrance soundings on official ENC + local pilotage [VERIFY]; use Dickenson Bay / Five Islands leeward fallback if unworkable.
+Source: Sea-Seek / Yacht Warriors / NEMMA</description><Point><coordinates>-61.75200,17.14800,0</coordinates></Point></Placemark>
+      <Placemark><name>The Hut, Little Jumby (Maiden Island) [approx.]</name><description>Beach club · 30 Dec
+Breezy private-island beach club &amp; restaurant on Little Jumby with a private jetty. Runs its own tender/RIB shuttle from nearby anchored yachts and from Barnacle Point ('The Hut Dock'). Reserve table and confirm tender jetty access ahead [VERIFY].
+Source: The Hut Little Jumby</description><Point><coordinates>-61.76360,17.14560,0</coordinates></Point></Placemark>
+      <Placemark><name>Jumby Bay Island (Long Island) [approx.]</name><description>Private island resort · 30 Dec
+Ultra-luxury private island resort (Oetker Collection) bordering North Sound. Private docks &amp; beaches — prior resort permission / confirmed dining reservation strictly required before landing guests [VERIFY].
+Source: Jumby Bay Island</description><Point><coordinates>-61.75440,17.15670,0</coordinates></Point></Placemark>
+      <Placemark><name>Great Bird Island (NEMMA) [approx.]</name><description>Marine park island · 30 Dec
+Protected offshore islet inside North Sound's outer barrier reef — white-sand beach landing, clear coral-reef snorkelling, and short summit hike with panoramic views (home to the endangered Antiguan Racer snake).
+Source: Yacht Warriors / NEMMA</description><Point><coordinates>-61.72470,17.14530,0</coordinates></Point></Placemark>
+      <Placemark><name>Hell's Gate Island [approx.]</name><description>Natural rock arch · 30 Dec
+Limestone natural sea arch and tidal wading pools on the outer reef edge of North Sound, visited by tender in calm conditions.
+Source: Yacht Warriors</description><Point><coordinates>-61.71670,17.13690,0</coordinates></Point></Placemark>
+      <Placemark><name>North Sound Marina / Crabbs Dock (Fallback) [approx.]</name><description>Fallback dock · 30 Dec
+Sheltered haul-out bay near Parham with dinghy landing, water taps, and road access; fallback tender drop-off if Little Jumby / Barnacle Point is unavailable. Check limited customs availability [VERIFY].
+Source: Boatmap / Superyacht Services Guide</description><Point><coordinates>-61.75860,17.12920,0</coordinates></Point></Placemark>
+      <Placemark><name>Barnacle Point (The Hut Dock) [approx.]</name><description>Shore dock / airport transfer · 30 Dec
+Mainland shuttle dock minutes from V.C. Bird International Airport with security parking and taxi pickup.
+Source: The Hut Little Jumby</description><Point><coordinates>-61.77830,17.14190,0</coordinates></Point></Placemark>
+      <Placemark><name>Deep Bay / Five Islands (Leeward Fallback) [approx.]</name><description>Leeward fallback · 30 Dec (fallback)
+Protected leeward NW Antigua fallback if North Sound entrance depth (&lt;6.15 m) or NE swell makes inner North Sound unworkable on 30 Dec. Easy proximity to St John's / Jolly Harbour Port of Entry.
+Source: Horizon anchorages.json</description><Point><coordinates>-61.88640,17.12640,0</coordinates></Point></Placemark>
+    </Folder>
+    <Folder><name>Stop 5: Falmouth · AYCM (31 Dec – 4 Jan)</name>
+      <Placemark><name>Antigua Yacht Club Marina</name><description>Berth / marina · 23 Dec, 30 Dec
+Horizon's berth for the 23 Dec departure and the 30 Dec return (to be confirmed in writing) in the heart of Falmouth Harbour — superyacht camaraderie, easy walk to harbourfront restaurants, and seamless guest departures.
+Source: Nominatim/OSM relation 5947049 (Yacht Club Marina &amp; Resort)</description><Point><coordinates>-61.77026,17.01093,0</coordinates></Point></Placemark>
+      <Placemark><name>Falmouth</name><description>Town / village · 23 Dec, 30 Dec
+Relaxed harbour village bordering Antigua Yacht Club Marina, putting waterfront dining, provisioning minutes from the gangway.
+Source: Nominatim/OSM node 232410904</description><Point><coordinates>-61.77335,17.02330,0</coordinates></Point></Placemark>
+      <Placemark><name>Nelson's Dockyard (berth)</name><description>Berth / marina · 23–24 Dec
+Horizon's planned arrival berth (to be confirmed) inside the UNESCO-listed Georgian naval dockyard — stone colonnades, historic sail lofts, waterfront cafés, and effortless strolls straight off the stern.
+Source: Nominatim/OSM way 220226800 (Nelson's Dockyard Marina pier)</description><Point><coordinates>-61.76429,17.00695,0</coordinates></Point></Placemark>
+      <Placemark><name>English Harbour</name><description>Town / village · 23 Dec, 30 Dec
+Historic yachting village wrapped around Nelson's Dockyard — lively harbourside cafés, artisan bakeries, chandleries, and sunset bars all within an easy walk.
+Source: Nominatim/OSM node 232412709</description><Point><coordinates>-61.76844,17.01182,0</coordinates></Point></Placemark>
+      <Placemark><name>Pigeon Beach</name><description>Beach · 23 Dec, 30 Dec
+Picture-perfect pale-sand cove backed by sea-grape trees and calm turquoise water — an easy tender hop from Falmouth or English Harbour, anchored by French barefoot lunch at Catherine's Café.
+Source: Nominatim/OSM way 36355824</description><Point><coordinates>-61.77559,17.00991,0</coordinates></Point></Placemark>
+      <Placemark><name>Pillars of Hercules</name><description>Attraction · 23 Dec, 30 Dec
+Sculpted limestone sea-columns rising dramatically below Shirley Heights at the mouth of English Harbour — a striking tender-side snorkel and photo stop in settled conditions.
+Source: Nominatim/OSM node 754633507</description><Point><coordinates>-61.76117,17.00109,0</coordinates></Point></Placemark>
+      <Placemark><name>Catherine's Café Plage</name><description>Beach club / restaurant · 23 Dec, 30 Dec
+Chic French beachfront café tucked right into the sand at Pigeon Beach — chilled rosé, grilled local catch, and toes-in-the-water lunch.
+Source: Nominatim/OSM node 4621407943</description><Point><coordinates>-61.77603,17.00897,0</coordinates></Point></Placemark>
+      <Placemark><name>Shirley Heights Lookout</name><description>Attraction · 23 Dec, 30 Dec
+Commanding hilltop lookout high above English and Falmouth Harbours — sweeping Leeward Island panoramas and Antigua's legendary Sunday sunset steel-band gathering.
+Source: Nominatim/OSM node 1575875994</description><Point><coordinates>-61.75503,17.00226,0</coordinates></Point></Placemark>
+      <Placemark><name>Falmouth Harbour</name><description>Anchorage / bay · 23 Dec, 30 Dec
+Broad, well-protected harbour just west of English Harbour where Horizon lies alongside at AYCM — lively superyacht backdrop with quick tender runs to Pigeon Beach and dockyard restaurants.
+Source: Nominatim/OSM node 426016437</description><Point><coordinates>-61.77251,17.01792,0</coordinates></Point></Placemark>
+    </Folder>
+  </Document>
+</kml>

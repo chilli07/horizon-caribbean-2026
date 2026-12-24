@@ -1,0 +1,17 @@
+{
+  "name": "M/Y Horizon \u00b7 25 Dec \u2013 4 Jan Cruise",
+  "short_name": "Horizon 25-4",
+  "description": "M/Y Horizon East Caribbean guest map and bridge-ops guide (25 Dec 2026 \u2013 4 Jan 2027).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1929",
+  "theme_color": "#0b1929",
+  "icons": [
+    {
+      "src": "../assets/img-1a0d7c54a9a8.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

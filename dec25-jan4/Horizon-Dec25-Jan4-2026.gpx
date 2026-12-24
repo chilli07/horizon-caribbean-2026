@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Horizon Yacht Bot" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>M/Y Horizon Caribbean Cruise 25 Dec 2026 - 4 Jan 2027</name>
+    <desc>Advisory only — official ENC charts and Master judgement prevail. 5 water-only passage legs, 199.7 NM total. Draft 3.15 m, min anchoring depth 6.15 m (3.0 m UKC).</desc>
+  </metadata>
+  <wpt lat="17.10550" lon="-61.89650"><name>HZ Five Islands Hbr</name><desc>APPROXIMATE PIN (outer 60m sand anchoring zone, 6-8 m). Departure anchorage on NW Antigua leeward coast. Depart 25 Dec 06:30 AST (06:00-07:00 window) for Barbuda.</desc></wpt>
+  <wpt lat="17.55500" lon="-61.78000"><name>HZ Princess Diana Bch</name><desc>APPROXIMATE PIN (water point chosen for this plan, not a surveyed anchor position). Princess Diana Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No reliable depth: charts are unreliable here. A guide says a 7-8 ft draft boat can come quite close to shore (Horizon draws about 10.5 ft). Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No reliable depth in Horizon files. Needs at least 6.15 m in the designated zone. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Anchor only in a designated zone; Arrive in good overhead light; Sound the spot with the tender first; Open to S swell. Advisory only.</desc></wpt>
+  <wpt lat="17.62360" lon="-61.84950"><name>HZ Low Bay</name><desc>APPROXIMATE PIN (shore feature, not an anchor position). Low Bay &amp; Pink Sand Beach. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Designated anchoring zone; Nine Feet Bank nearby is too shallow for Horizon. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m in the designated zone. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth in the zone; Nine Feet Bank clearance; Long tender run from Coco Point is the default. Advisory only.</desc></wpt>
+  <wpt lat="17.24800" lon="-62.67400"><name>HZ White House Bay</name><desc>APPROXIMATE PIN (water point chosen for this plan, not a surveyed anchor position). White House Bay, St Kitts. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. A shallow tug wreck is reported at the south end. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m where Horizon anchors. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Charted depth and swing room for 60.5 m; Position of the tug wreck on ENC; The Narrows: charted depths for 3.2 m if routing through them. Advisory only.</desc></wpt>
+  <wpt lat="17.16650" lon="-62.64000"><name>HZ Pinneys Beach</name><desc>APPROXIMATE PIN (water point chosen for this plan, not a surveyed anchor position). Pinney's Beach, Nevis. Kind: anchor. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: No depth in Horizon files. Moorings are for boats up to 90 ft; the Nevis Air &amp; Sea Ports Authority designates the anchoring area. Under keel at 3.2 m: Unknown. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: No depth in Horizon files. Needs at least 6.15 m in the NASPA anchoring area. [VERIFY on OpenCPN / official ENC] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: NASPA-assigned anchoring area and its charted depth; Swing room for 60.5 m. Advisory only.</desc></wpt>
+  <wpt lat="17.14800" lon="-61.75200"><name>HZ North Sound</name><desc>APPROXIMATE PIN — VERIFY ON OFFICIAL ENC BEFORE ENTRY. Inner basin 11-14 m sand behind outer reefs, but Maiden Island dredged channel is ~4.9 m (only 1.75 m UKC on 3.15 m draft) and Bird Island Channel ~2 m. Leeward fallback: Deep Bay / Five Islands Harbour.</desc></wpt>
+  <wpt lat="17.12643" lon="-61.88641"><name>HZ Deep Bay (tender)</name><desc>APPROXIMATE PIN (shore feature, not an anchor position). Deep Bay. Kind: none. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: About 2.4 m almost to the beach. Under keel at 3.2 m: -0.8 m: no-go. Tender only, from the Hermitage anchorage. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: About 2.4 m: below 6.15 m. Tender only. Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Tender route and landing only. Advisory only.</desc></wpt>
+  <wpt lat="17.01120" lon="-61.77080"><name>HZ Antigua Yacht Club</name><desc>APPROXIMATE PIN (water point chosen for this plan, not a surveyed anchor position). Antigua Yacht Club Marina. Kind: berth. Draft 3.15 m actual / 3.2 m planning. Depth in Horizon files: Marina lists up to 330 ft stern-to and 25 ft (7.6 m) maximum draft. Under keel at 3.2 m: Maximum draft 7.6 m against Horizon's 3.2 m. Anchoring rule: min 3.0 m UKC, so at least 6.15 m depth at 3.15 m draft. Versus 6.15 m: Depth alongside not in Horizon files. The marina's 7.6 m maximum draft is a limit, not a sounded depth. [VERIFY with the marina] Underway navigation watch (separate rule): min 7.0 m UKC, 10 m ECDIS safety contour. VERIFY on OpenCPN / official ENC: Booking for the 23 Dec departure and the 30 Dec return (not yet confirmed in writing); Berth allocation and depth alongside. Advisory only.</desc></wpt>
+  <rte><name>2026-12-25 pdb (29.3 NM)</name><desc>Depart Five Islands Harbour 06:30 AST (06:00-07:00 window), clear Hawksbill / St John's NW shoals, cross Antigua-Barbuda Bank to Princess Diana Beach (outside reef). Daylight arrival ~09:26 AST at 10.0 kn.</desc>
+    <rtept lat="17.10550" lon="-61.89650"><name>HZ Five Islands Harbour</name></rtept>
+    <rtept lat="17.12500" lon="-61.91800"><name>D25-01 Clear Hawksbill W</name></rtept>
+    <rtept lat="17.18500" lon="-61.90500"><name>D25-02 Clear St Johns NW</name></rtept>
+    <rtept lat="17.36000" lon="-61.86000"><name>D25-03 Barbuda Bank mid</name></rtept>
+    <rtept lat="17.52000" lon="-61.82500"><name>D25-04 Clear Palmetto SW</name></rtept>
+    <rtept lat="17.55500" lon="-61.78000"><name>HZ Princess Diana Beach</name></rtept>
+  </rte>
+  <rte><name>2026-12-27 white_house (69.4 NM)</name><desc>Depart Barbuda ~07:00 AST after outbound clearance. Route WSW across open Caribbean passing south of Nevis (&gt;2 NM off Dogwood Point / Fort Charles) and north up the calm leeward side to White House Bay (12.5 NM shorter than rounding north of St Kitts). ETA ~13:58 AST at 10.0 kn.</desc>
+    <rtept lat="17.55500" lon="-61.78000"><name>HZ Princess Diana Beach</name></rtept>
+    <rtept lat="17.52000" lon="-61.84000"><name>D27-01 Clear Barbuda SW</name></rtept>
+    <rtept lat="17.31000" lon="-62.18000"><name>D27-02 Open Caribbean WSW</name></rtept>
+    <rtept lat="17.07000" lon="-62.54000"><name>D27-03 Clear SE Nevis</name></rtept>
+    <rtept lat="17.07500" lon="-62.64500"><name>D27-04 Clear SW Nevis</name></rtept>
+    <rtept lat="17.16000" lon="-62.67500"><name>D27-05 Leeward W of Nevis</name></rtept>
+    <rtept lat="17.23500" lon="-62.68500"><name>D27-06 Approach White House</name></rtept>
+    <rtept lat="17.24800" lon="-62.67400"><name>HZ White House Bay</name></rtept>
+  </rte>
+  <rte><name>2026-12-29 pinneys (5.8 NM)</name><desc>Short sheltered leeward hop south from White House Bay past Nag's Head (staying west of the shallow Narrows) to Pinney's Beach, Nevis. ~35 min at 10.0 kn.</desc>
+    <rtept lat="17.24800" lon="-62.67400"><name>HZ White House Bay</name></rtept>
+    <rtept lat="17.23500" lon="-62.68200"><name>D29-01 Clear Nags Head W</name></rtept>
+    <rtept lat="17.19500" lon="-62.66800"><name>D29-02 Leeward W of Narrows</name></rtept>
+    <rtept lat="17.16650" lon="-62.64000"><name>HZ Pinneys Beach Nevis</name></rtept>
+  </rte>
+  <rte><name>2026-12-30 north_sound (62.2 NM)</name><desc>Depart Nevis ~07:00 AST, clear S of Nevis, head ENE to NW Antigua (passing St John's / Jolly Harbour Port of Entry if customs stop needed), then N of Boon Point to North Sound approach. VERIFY entrance depth on official ENC (Maiden Island dredged channel ~4.9 m is tight for 3.15 m draft; use Five Islands / Dickenson Bay leeward fallback if unworkable).</desc>
+    <rtept lat="17.16650" lon="-62.64000"><name>HZ Pinneys Beach Nevis</name></rtept>
+    <rtept lat="17.16000" lon="-62.67500"><name>D30-01 Stand off W Nevis</name></rtept>
+    <rtept lat="17.07500" lon="-62.64500"><name>D30-02 Clear SW Nevis</name></rtept>
+    <rtept lat="17.07000" lon="-62.54000"><name>D30-03 Clear SE Nevis</name></rtept>
+    <rtept lat="17.18500" lon="-62.18000"><name>D30-04 Mid-channel ENE</name></rtept>
+    <rtept lat="17.22000" lon="-61.88000"><name>D30-05 Clear Diamond Bank N</name></rtept>
+    <rtept lat="17.21000" lon="-61.78500"><name>D30-06 Clear Boon Point N</name></rtept>
+    <rtept lat="17.16800" lon="-61.76200"><name>D30-07 Long Island approach</name></rtept>
+    <rtept lat="17.14800" lon="-61.75200"><name>HZ North Sound (approx)</name></rtept>
+  </rte>
+  <rte><name>2026-12-31 aycm (33.0 NM)</name><desc>Depart North Sound after lunch (~13:30 AST). Counter-clockwise route west and south along Antigua's calm leeward coast (favoured over the windward east coast reefs) to AYCM dock, Falmouth Harbour. ETA ~16:48 AST at 10.0 kn (~55 min before sunset 17:43 AST). Docked 31 Dec - 4 Jan.</desc>
+    <rtept lat="17.14800" lon="-61.75200"><name>HZ North Sound (approx)</name></rtept>
+    <rtept lat="17.16800" lon="-61.76200"><name>D31-01 Exit Long Island N</name></rtept>
+    <rtept lat="17.21000" lon="-61.78500"><name>D31-02 Clear Boon Point N</name></rtept>
+    <rtept lat="17.21500" lon="-61.88500"><name>D31-03 Clear Diamond Bank NW</name></rtept>
+    <rtept lat="17.13000" lon="-61.93500"><name>D31-04 Leeward W of Five Islands</name></rtept>
+    <rtept lat="17.05000" lon="-61.94500"><name>D31-05 Clear Jolly Hbr / Cades W</name></rtept>
+    <rtept lat="16.98200" lon="-61.87000"><name>D31-06 Clear Cades Reef S</name></rtept>
+    <rtept lat="16.98600" lon="-61.79000"><name>D31-07 Approach Falmouth SW</name></rtept>
+    <rtept lat="17.00100" lon="-61.77600"><name>D31-08 Falmouth entrance</name></rtept>
+    <rtept lat="17.01120" lon="-61.77080"><name>HZ AYCM Falmouth Harbour</name></rtept>
+  </rte>
+</gpx>
