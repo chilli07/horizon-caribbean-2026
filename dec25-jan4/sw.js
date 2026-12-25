@@ -1,6 +1,14 @@
 /* M/Y Horizon Dec 25 – Jan 4 scoped Service Worker */
-const CACHE = "hz-2504-v1";
-const PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./Horizon-Dec25-Jan4-2026.gpx", "./Horizon-Dec25-Jan4-2026.kml"];
+const CACHE = "hz-2504-v2";
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./Horizon-Dec25-Jan4-2026.gpx",
+  "./Horizon-Dec25-Jan4-2026.kml",
+  "./photos/route-map-dec25-jan4.svg",
+  "./photos/aycm-marina.svg"
+];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });
