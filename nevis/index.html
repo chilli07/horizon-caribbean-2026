@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ashore at Pinney's Beach · M/Y Horizon</title>
+  <meta name="description" content="Dining, beach clubs, activities and a half-day island tour from Pinney's Beach, Nevis. Sunday, 27 Dec 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashore at Pinney's Beach · M/Y Horizon">
+  <meta property="og:description" content="Dining, beach clubs, activities and a half-day island tour from Pinney's Beach, Nevis. Sunday, 27 Dec 2026.">
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/nevis/">
+  <meta property="og:image" content="https://chilli07.github.io/horizon-caribbean-2026/nevis/photos/pinneys.jpg">
+  <meta property="og:image:alt" content="Pinney's Beach, Nevis, seen from the water">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ashore at Pinney's Beach · M/Y Horizon">
+  <meta name="twitter:description" content="Dining, beach clubs, activities and a half-day island tour from Pinney's Beach, Nevis. Sunday, 27 Dec 2026.">
+  <meta name="twitter:image" content="https://chilli07.github.io/horizon-caribbean-2026/nevis/photos/pinneys.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sea: #0c3b4a;
+      --sea-deep: #082833;
+      --sand: #f6f1e7;
+      --paper: #fffdf8;
+      --ink: #1c2a2e;
+      --muted: #5c6b70;
+      --gold: #b08948;
+      --line: #e4dccb;
+      --note: #f3ead6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    a { color: var(--sea); }
+    .hero {
+      position: relative;
+      min-height: 280px;
+      background: var(--sea-deep);
+      color: white;
+    }
+    .hero-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-track figure {
+      margin: 0;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .hero-track img {
+      display: block;
+      width: 100%;
+      height: min(62vw, 460px);
+      object-fit: cover;
+    }
+    .hero-track figcaption {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      background: rgba(8, 40, 51, 0.72);
+      color: #f6f1e7;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header.brand {
+      padding: 22px 0 8px;
+    }
+    .eyebrow {
+      margin: 0;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 0.95;
+      margin: 8px 0 6px;
+      color: var(--sea-deep);
+    }
+    .meta {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    nav.pills {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(246, 241, 231, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.pills .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.pills a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--sea);
+      border: 1px solid #cfc3aa;
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .note {
+      margin: 22px 0 8px;
+      background: var(--note);
+      border-left: 4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 0 14px 14px 0;
+    }
+    .note strong { display: block; margin-bottom: 6px; color: var(--sea-deep); }
+    .note p { margin: 0; }
+    section { padding: 28px 0 8px; scroll-margin-top: 64px; }
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--sea-deep);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    article.card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    article.card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #e7efe8;
+    }
+    .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 600;
+    }
+    h3 a { text-decoration: none; color: var(--sea-deep); }
+    .card p { margin: 0; color: #314247; }
+    .credit { font-size: 12px; color: var(--muted); }
+    .btn {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-block;
+      text-decoration: none;
+      background: var(--sea);
+      color: white;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 28px;
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-track">
+      <figure>
+        <img src="photos/pinneys.jpg" alt="Pinney's Beach, Nevis, seen from the water, with palms and a white beach pavilion" width="1400" height="1050">
+        <figcaption>Pinney's Beach · Gruepig, CC BY-SA 4.0</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/pinneys-cabana.jpg" alt="Beach cabanas and loungers on the sand at Pinney's Beach" width="1400" height="788">
+        <figcaption>Pinney's Beach cabanas · Dr. Thomas Liptak, CC BY-SA 4.0</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <header class="brand wrap">
+    <p class="eyebrow">M/Y Horizon · Pinney's Beach, Nevis</p>
+    <h1>Ashore at Pinney's Beach</h1>
+    <p class="meta">Sunday, 27 Dec 2026 · Pinney's Beach, Nevis</p>
+  </header>
+
+  <nav class="pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#dining">Dining &amp; Beach Clubs</a>
+      <a href="#activities">Activities</a>
+      <a href="#tour">Half-Day Island Tour</a>
+      <a href="#stkitts">St. Kitts Bookmark</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="note">
+      <strong>Sunday ashore</strong>
+      <p>The <a href="https://www.nevisheritage.org/discover" target="_blank" rel="noopener">Museum of Nevis History</a> is open Sunday by appointment only. The <a href="https://www.vanilla-paradise-nevis.com/vanillacafe" target="_blank" rel="noopener">Vanilla Café</a> is closed today, Sunday 27 December. <a href="https://palmscourtgardens.com/" target="_blank" rel="noopener">THE VIEW at Palms Court Gardens</a> is on St. Kitts: November to April, daily 09:00–17:00; lunch 11:30–15:00; dinner Thursday through Sunday 18:00–22:00.</p>
+    </div>
+
+    <section id="dining">
+      <h2>Dining and beach clubs on Nevis</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/goldenrock-dining.jpg" alt="Outdoor dining terrace at The Rocks, Golden Rock Inn" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.goldenrocknevis.com/dining" target="_blank" rel="noopener">The Rocks at Golden Rock Inn</a></h3>
+            <p>Open daily. Breakfast 8am–10:30am, lunch 11:30am–3pm, dinner 6pm–9pm, bar 11am–9pm.</p>
+            <p class="credit">Photo: Golden Rock Inn</p>
+            <a class="btn" href="https://www.goldenrocknevis.com/dining" target="_blank" rel="noopener">Open The Rocks</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/yachtsman.jpg" alt="Pizzas on a wooden table at Yachtsman Grill" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://yachtsmangrill.com/" target="_blank" rel="noopener">Yachtsman Grill</a></h3>
+            <p>Hamilton Beach, Cotton Ground. Open daily. Breakfast 8am–11am, lunch 12pm–4:30pm, dinner 5:30pm–9:30pm. Bar 8am–10pm.</p>
+            <p class="credit">Photo: Yachtsman Grill</p>
+            <a class="btn" href="https://yachtsmangrill.com/" target="_blank" rel="noopener">Open Yachtsman Grill</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/sunshine.jpg" alt="The Sunshine's Bar, Lounge and Grill sign on Pinney's Beach" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/nevis-island-restaurants/subshine" target="_blank" rel="noopener">Sunshine's Beach Bar &amp; Grill</a></h3>
+            <p>On Pinney's Beach. Seafood, jerk chicken and the Killer Bee rum punch.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.nevisisland.com/nevis-island-restaurants/subshine" target="_blank" rel="noopener">Open Sunshine's</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/mango.jpg" alt="Open-air dining terrace at Mango, Four Seasons Resort Nevis, looking across the sea" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/nevis-island-restaurants/mango---four-seasons-resort" target="_blank" rel="noopener">Four Seasons Resort Nevis, On the Dune and Mango</a></h3>
+            <p>Both on Pinney's Beach. On the Dune is the beachside restaurant; Mango is open-air, with views toward St. Kitts.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.nevisisland.com/nevis-island-restaurants/mango---four-seasons-resort" target="_blank" rel="noopener">Open Mango</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities">
+      <h2>Activities and experiences</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/hots-nta.jpg" alt="Covered bathing pool at the Nevis Hot Springs" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/nevis-hot-springs" target="_blank" rel="noopener">Nevis Hot Springs</a></h3>
+            <p>Bath Village. Natural geothermal springs beside the old Bath Hotel.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/nevis-hot-springs" target="_blank" rel="noopener">Open hot springs</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/botanical-nta.jpg" alt="Palm lawn and fountain at the Botanical Gardens of Nevis" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/botanical-gardens-of-nevis" target="_blank" rel="noopener">Botanical Gardens of Nevis</a></h3>
+            <p>Montpelier Estates. Tropical gardens, orchid terraces and water-lily ponds, with Nevis Peak behind.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/botanical-gardens-of-nevis" target="_blank" rel="noopener">Open botanical gardens</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/goldenrock-garden.jpg" alt="Palms, cycads and agaves in the Golden Rock Inn gardens" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.goldenrocknevis.com/gardens" target="_blank" rel="noopener">Golden Rock Inn, 40-acre gardens</a></h3>
+            <p>About 1,000 feet above sea level. Gardens designed by Raymond Jungles, with palms, cycads and lava boulders.</p>
+            <p class="credit">Photo: Golden Rock Inn</p>
+            <a class="btn" href="https://www.goldenrocknevis.com/gardens" target="_blank" rel="noopener">Open Golden Rock gardens</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/fourseasons.jpg" alt="Four Seasons Resort Nevis pool and grounds, with Nevis Peak behind" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/stay/four-seasons-resort-nevis" target="_blank" rel="noopener">Four Seasons Resort Nevis, golf, tennis and spa</a></h3>
+            <p>The spa is a garden sanctuary at the base of Nevis Peak, with treatment cottages and plunge pools.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.nevisisland.com/stay/four-seasons-resort-nevis" target="_blank" rel="noopener">Open Four Seasons Nevis</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/equestrian.jpg" alt="Three riders on horseback along the sand at the water's edge" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://nevishorsebackriding.com/" target="_blank" rel="noopener">Nevis Equestrian Centre</a></h3>
+            <p>Cotton Ground. Beach and trail ride, 1.5 hours, from $80. Sunset ride, 1.5 hours, from $85.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://nevishorsebackriding.com/" target="_blank" rel="noopener">Open equestrian centre</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/vanilla.jpg" alt="Vanilla vines growing under shade cloth at Vanilla Paradise Nevis" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.vanilla-paradise-nevis.com/tours" target="_blank" rel="noopener">Vanilla Paradise Nevis and Hamilton Estate</a></h3>
+            <p>Guided vanilla farm tour, about 2 hours. The café is closed today; usual hours are Tuesday to Saturday, 9am–1pm.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.vanilla-paradise-nevis.com/tours" target="_blank" rel="noopener">Open vanilla tours</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/ebike.jpg" alt="A group riding fat-tyre e-bikes on a Nevis road" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/hills--valleys-hike-and-tours" target="_blank" rel="noopener">Active inland and rainforest walks</a></h3>
+            <p>Hills and Valleys runs the walk to the Saddle Hill Battery, Nelson's lookout, plus hikes to waterfalls and Nevis Peak. E-Bike Nevis rides start at Mount Nevis Hotel.</p>
+            <p class="credit">Photo: E-Bike Nevis</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/hills--valleys-hike-and-tours" target="_blank" rel="noopener">Open Hills and Valleys</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tour">
+      <h2>Half-day island tour</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/museum.jpg" alt="The Museum of Nevis History, Hamilton House, in Charlestown" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/museum-of-nevis-history" target="_blank" rel="noopener">Charlestown and the Museum of Nevis History</a></h3>
+            <p>In Alexander Hamilton's birthplace. Sunday by appointment only.</p>
+            <p class="credit">Photo: Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/museum-of-nevis-history" target="_blank" rel="noopener">Open museum</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/vanilla.jpg" alt="Vanilla vines at Vanilla Paradise Nevis, Hamilton Estate" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.vanilla-paradise-nevis.com/" target="_blank" rel="noopener">Hamilton Estate and Vanilla Paradise Nevis</a></h3>
+            <p>Vanilla farm tours, and the Hamilton Estate sugar mill tour.</p>
+            <p class="credit">Photo: Nevis Tourism Authority</p>
+            <a class="btn" href="https://www.vanilla-paradise-nevis.com/" target="_blank" rel="noopener">Open Vanilla Paradise</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/bath-hotel.jpg" alt="Early photograph of the Bath Hotel, Nevis, by Jose Anjo of Antigua" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/nevis-hot-springs" target="_blank" rel="noopener">Bath Hotel (1778) and Nevis Hot Springs</a></h3>
+            <p>The Bath Hotel, the Caribbean's first hotel, stands beside the hot springs.</p>
+            <p class="credit">Photo: Jose Anjo of Antigua, public domain, Wikimedia Commons</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/nevis-hot-springs" target="_blank" rel="noopener">Open hot springs</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/montpelier.jpg" alt="The stone sugar-mill tower at Montpelier, Nevis" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/stay/montpelier-nevis" target="_blank" rel="noopener">Botanical Gardens of Nevis and Montpelier</a></h3>
+            <p>The gardens sit at Montpelier Estates. Montpelier Nevis is a boutique hotel on a sugar plantation in the foothills of Nevis Peak.</p>
+            <p class="credit">Photo: David Broad, CC BY 3.0, Wikimedia Commons</p>
+            <a class="btn" href="https://www.nevisisland.com/stay/montpelier-nevis" target="_blank" rel="noopener">Open Montpelier</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3><a href="https://www.nevisisland.com/things-to-do/activities/new-river-estate" target="_blank" rel="noopener">Nelson's Lookout, Saddle Hill, and New River Estate</a></h3>
+            <p>Saddle Hill Battery was Nelson's lookout. New River Estate, on the windward side, is a sugar plantation from the 1720s, now a museum.</p>
+            <a class="btn" href="https://www.nevisisland.com/things-to-do/activities/new-river-estate" target="_blank" rel="noopener">Open New River Estate</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/goldenrock-garden.jpg" alt="Planting in the Golden Rock Inn gardens" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://www.goldenrocknevis.com/gardens" target="_blank" rel="noopener">Golden Rock Inn gardens</a></h3>
+            <p>Forty acres of cultivated gardens above the sea.</p>
+            <p class="credit">Photo: Golden Rock Inn</p>
+            <a class="btn" href="https://www.goldenrocknevis.com/gardens" target="_blank" rel="noopener">Open Golden Rock gardens</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Cottle Church (1824) and Lovers Beach</h3>
+            <p>Cottle Church, built in 1824, and Lovers Beach.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stkitts">
+      <h2>St. Kitts, for Basseterre</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/palms1.jpg" alt="Infinity pool at Palms Court Gardens at sunset, looking across the water" loading="lazy">
+          <div class="card-body">
+            <h3><a href="https://palmscourtgardens.com/" target="_blank" rel="noopener">THE VIEW at Palms Court Gardens</a></h3>
+            <p>St. Kitts. November to April, daily 09:00–17:00, including holidays. Lunch 11:30–15:00. Dinner Thursday through Sunday, 18:00–22:00.</p>
+            <p class="credit">Photo: palmscourtgardens.com</p>
+            <a class="btn" href="https://palmscourtgardens.com/" target="_blank" rel="noopener">Open Palms Court Gardens</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Found by Grok Bot on Dec 27, 2026. Photos: Pinney's Beach from the water, Gruepig, CC BY-SA 4.0, Wikimedia Commons. Pinney's Beach cabanas, Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons. The Rocks and the Golden Rock gardens, Golden Rock Inn. Yachtsman Grill pizza, Yachtsman Grill. Sunshine's, Mango, Four Seasons Resort Nevis, Nevis Hot Springs, Botanical Gardens of Nevis, Nevis Equestrian Centre and Vanilla Paradise, Nevis Tourism Authority. E-bikes, E-Bike Nevis. Museum of Nevis History, Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons. Bath Hotel, Jose Anjo of Antigua, public domain, Wikimedia Commons. Montpelier sugar mill, David Broad, CC BY 3.0, Wikimedia Commons. Palms Court Gardens, palmscourtgardens.com.
+    </footer>
+  </main>
+</body>
+</html>
