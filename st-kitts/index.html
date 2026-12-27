@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ashore in St. Kitts · M/Y Horizon</title>
+  <meta name="description" content="Dining, beach clubs, water & land activities, island tour and booking-ahead guide for St. Kitts. Monday, 28 Dec 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashore in St. Kitts · M/Y Horizon">
+  <meta property="og:description" content="THE VIEW at Palms Court Gardens, Park Hyatt, Carambola, water & land adventures, and island tour options for Monday, 28 Dec 2026.">
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/st-kitts/">
+  <meta property="og:image" content="https://chilli07.github.io/horizon-caribbean-2026/st-kitts/photos/frigate-bay.jpg">
+  <meta property="og:image:alt" content="Frigate Bay and the Southeast Peninsula of St. Kitts overlooking the Caribbean Sea and Atlantic Ocean">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ashore in St. Kitts · M/Y Horizon">
+  <meta name="twitter:description" content="Dining, beach clubs, activities and island tour options for St. Kitts. Monday, 28 Dec 2026.">
+  <meta name="twitter:image" content="https://chilli07.github.io/horizon-caribbean-2026/st-kitts/photos/frigate-bay.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --sea: #0c3b4a;
+      --sea-deep: #082833;
+      --sand: #f6f1e7;
+      --paper: #fffdf8;
+      --ink: #1c2a2e;
+      --muted: #5c6b70;
+      --gold: #b08948;
+      --line: #e4dccb;
+      --note: #f3ead6;
+      --alert-bg: #fbf2e3;
+      --alert-border: #b86b2a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    a { color: var(--sea); }
+    .hero {
+      position: relative;
+      min-height: 280px;
+      background: var(--sea-deep);
+      color: white;
+    }
+    .hero-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-track figure {
+      margin: 0;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .hero-track img {
+      display: block;
+      width: 100%;
+      height: min(62vw, 460px);
+      object-fit: cover;
+    }
+    .hero-track figcaption {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      background: rgba(8, 40, 51, 0.76);
+      color: #f6f1e7;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header.brand {
+      padding: 22px 0 8px;
+    }
+    .eyebrow {
+      margin: 0;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 0.95;
+      margin: 8px 0 6px;
+      color: var(--sea-deep);
+    }
+    .meta {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    nav.pills {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 241, 231, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.pills .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.pills a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--sea);
+      border: 1px solid #cfc3aa;
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .note {
+      margin: 20px 0 8px;
+      background: var(--note);
+      border-left: 4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 0 14px 14px 0;
+    }
+    .note.urgent {
+      background: var(--alert-bg);
+      border-left-color: var(--alert-border);
+    }
+    .note strong { display: block; margin-bottom: 6px; color: var(--sea-deep); font-size: 18px; }
+    .note p { margin: 0 0 8px; }
+    .note p:last-child { margin-bottom: 0; }
+    .note ul { margin: 6px 0 0; padding-left: 20px; }
+    .note li { margin-bottom: 6px; }
+    section { padding: 28px 0 8px; scroll-margin-top: 64px; }
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--sea-deep);
+    }
+    .sublead {
+      margin: -6px 0 16px;
+      color: var(--muted);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card.featured { grid-column: 1 / -1; }
+    }
+    article.card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    article.card.featured {
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 6px 22px rgba(12, 59, 74, 0.08);
+    }
+    article.card img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+      background: #e7efe8;
+    }
+    .featured-photos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      background: var(--line);
+    }
+    @media (min-width: 680px) {
+      .featured-photos { grid-template-columns: 1.25fr 1fr; }
+      .featured-photos img { height: 290px; }
+    }
+    .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e8f0f2;
+      color: var(--sea-deep);
+    }
+    .badge.book { background: #f8e5cc; color: #7a3e0d; }
+    .badge.gold { background: #efe4cc; color: #6c4f1d; }
+    h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 600;
+    }
+    h3 a { text-decoration: none; color: var(--sea-deep); }
+    .card p { margin: 0; color: #314247; }
+    .details-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: #314247;
+      font-size: 15px;
+    }
+    .details-list li { margin-bottom: 4px; }
+    .credit { font-size: 12px; color: var(--muted); }
+    .btn-row {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--sea);
+      color: white;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.secondary {
+      background: var(--paper);
+      color: var(--sea);
+      border: 1px solid #b9c8cd;
+    }
+    #map {
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      z-index: 1;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    footer {
+      margin-top: 28px;
+      padding: 22px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-track">
+      <figure>
+        <img src="photos/frigate-bay.jpg" alt="Frigate Bay and the Southeast Peninsula of St. Kitts overlooking the Caribbean Sea and Atlantic Ocean" width="1280" height="720">
+        <figcaption>St. Kitts Southeast Peninsula · Dr. Thomas Liptak, CC BY-SA 4.0 · Swipe for more</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/palms-court.jpg" alt="Infinity pool at Palms Court Gardens at sunset looking across the water" width="1200" height="800">
+        <figcaption>THE VIEW at Palms Court Gardens · palmscourtgardens.com</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/brimstone-hill.jpg" alt="Brimstone Hill Fortress National Park overlooking the Caribbean Sea, St. Kitts" width="1280" height="649">
+        <figcaption>Brimstone Hill Fortress (UNESCO) · Martin Falbisoner, CC BY-SA 4.0</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/safe-harbor.jpg" alt="Safe Harbor St. Kitts superyacht marina at White House Bay on the Southeast Peninsula" width="1200" height="630">
+        <figcaption>Safe Harbor St. Kitts (White House Bay) · Safe Harbor</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <header class="brand">
+    <div class="wrap">
+      <p class="eyebrow">M/Y Horizon · Guest Ashore Guide</p>
+      <h1>St. Kitts</h1>
+      <p class="meta">Monday, 28 Dec 2026 · Peak Christmas–New Year week · Leeward Caribbean anchorages &amp; Southeast Peninsula</p>
+    </div>
+  </header>
+
+  <nav class="pills" aria-label="Sections">
+    <div class="wrap">
+      <a href="#book-ahead">Book ahead</a>
+      <a href="#map-section">Island map</a>
+      <a href="#anchorages">Anchorages &amp; tenders</a>
+      <a href="#dining">Dining &amp; beach clubs</a>
+      <a href="#water">Water &amp; marine life</a>
+      <a href="#activities">Land adventures</a>
+      <a href="#tour">Island tour</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div id="book-ahead" class="note urgent">
+      <strong>Book Ahead Today (for Monday, 28 Dec 2026)</strong>
+      <p><strong>Port Zante Cruise Ship Alert:</strong> Two cruise ships are scheduled in Basseterre on Monday 28 Dec — <em>Seabourn Ovation</em> (08:00–17:00, 532 pax) and <em>Norwegian Bliss</em> (09:00–18:00, 4,010 pax; ~4,542 passengers total, via <a href="https://www.skntransit.com/cruises/2026-12/" target="_blank" rel="noopener">SKN Transit</a>). Expect busy roads around Basseterre, South Friars Bay and Brimstone Hill between 09:30 and 15:30 — book priority dining, guides and loungers today:</p>
+      <ul>
+        <li><strong>THE VIEW at Palms Court Gardens (Lunch / Pool):</strong> Open Mon 09:00–17:00 (lunch 11:30–15:00; <strong>no Monday dinner</strong>). Book lunch &amp; poolside tables today via +1 869 465 6060 or WhatsApp +1 869 665 6625.</li>
+        <li><strong>Park Hyatt St. Kitts (Dining &amp; Sugar Mill Spa):</strong> Reserve <em>Fisherman's Village</em>, <em>The Great House</em>, adults-only <em>Stone Barn</em> (confirm Monday dinner schedule), and spa treatments today directly with the resort concierge.</li>
+        <li><strong>Carambola Beach Club (South Friars Bay):</strong> Cruise-day loungers (09:00–15:00) and dinner (18:00–22:00) sell out fast on ship days — reserve via +1 869 465 9090 / +1 869 763 9090.</li>
+        <li><strong>Spice Mill Restaurant (Cockleshell Bay):</strong> Reserve tables via WhatsApp +1 869 767 7729 or +1 869 760 4938; beach chairs via +1 869 662 6310.</li>
+        <li><strong>Mount Liamuiga Volcano Hike / Greg's Safaris 4x4 / Sky Safari Zipline / Golf:</strong> Book licensed volcano guide (07:00–08:00 start), private 4x4 Land Rover Defender, zipline slot, or Royal St. Kitts tee time (+1 869 466 2700) 24–48 hrs ahead.</li>
+        <li><strong>St. Kitts Scenic Railway:</strong> On cruise ship days seats are heavily contracted to cruise lines — check independent availability today before promising guests.</li>
+        <li><strong>Tender / Marina Permission:</strong> Call <strong>Safe Harbor St. Kitts</strong> (formerly Christophe Harbour Marina) on <strong>VHF Ch 71</strong> / +1 869 465 9755 before sending tenders (2026 sailor reports note a US$100/day shore-access &amp; dinghy-dock fee [VERIFY]). Confirm beach-club tender drop-offs directly with Park Hyatt or Carambola.</li>
+      </ul>
+    </div>
+
+    <section id="map-section">
+      <h2>St. Kitts Pin Map</h2>
+      <p class="sublead">Tap any pin for details and booking notes. Positions are approximate for planning — official charts &amp; ECDIS prevail.</p>
+      <div id="map" role="region" aria-label="St. Kitts interactive pin map"></div>
+      <div class="map-legend">
+        <span><span class="dot" style="background:#0c3b4a"></span>Anchorages &amp; Marina</span>
+        <span><span class="dot" style="background:#b08948"></span>Dining &amp; Beach Clubs</span>
+        <span><span class="dot" style="background:#2f7d57"></span>Water &amp; Land Activities</span>
+        <span><span class="dot" style="background:#8c3b3b"></span>Island Tour &amp; Heritage</span>
+      </div>
+    </section>
+
+    <section id="anchorages">
+      <h2>Anchorages &amp; Tender Landings</h2>
+      <p class="sublead">Favour the sheltered leeward (Caribbean) west &amp; southwest coast. Avoid Atlantic-side landings due to trade-wind swell and surf. Minimum anchoring UKC for M/Y Horizon (3.15 m draft): 3.0 m (min depth 6.15 m).</p>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/safe-harbor.jpg" alt="Safe Harbor St. Kitts superyacht marina at White House Bay" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Marina permission · VHF Ch 71</span>
+              <span class="badge">Southeast Peninsula</span>
+            </div>
+            <h3><a href="https://safeharbor.com/locations/safe-harbor-st-kitts/" target="_blank" rel="noopener">White House Bay &amp; Safe Harbor St. Kitts</a></h3>
+            <p>Formerly Christophe Harbour Marina. Superyacht berths to 377 ft (18.5 ft / 5.6 m max draft) and calm leeward anchorage outside the channel in White House Bay. Call Marina Office on <strong>VHF Ch 71</strong> or +1 869 465 9755 / +1 869 762 7422 for berth or tender dock clearance (reported ~US$100/day shore access &amp; dinghy dock fee for anchored yachts [VERIFY]).</p>
+            <p class="credit">Photo: Safe Harbor St. Kitts</p>
+            <div class="btn-row">
+              <a class="btn" href="https://safeharbor.com/locations/safe-harbor-st-kitts/" target="_blank" rel="noopener">Open Safe Harbor St. Kitts</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="photos/carambola.jpg" alt="Beach setup along South Friars Bay at Carambola Beach Club" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Leeward Caribbean coast</span>
+              <span class="badge gold">Best beach-club access</span>
+            </div>
+            <h3>South Friars Bay, Banana Bay &amp; Basseterre</h3>
+            <p><strong>South Friars Bay:</strong> Sheltered sandy leeward bay for Carambola Beach Club &amp; Shipwreck Beach Bar (wet/beach tender landing — watch shorebreak if swell wraps in).</p>
+            <p><strong>Banana Bay / Cockleshell Bay:</strong> Facing Nevis across the Narrows; convenient for Park Hyatt, Spice Mill &amp; Reggae Beach Bar (confirm resort/beach landing etiquette; watch Narrows current).</p>
+            <p><strong>Basseterre / Port Zante:</strong> Best launch for Palms Court Gardens and town tours, but expect heavy cruise-ship tender &amp; taxi traffic 08:00–18:00 on Monday 28 Dec.</p>
+            <p class="credit">Photo: Carambola Beach Club</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dining">
+      <h2>Dining &amp; Beach Clubs</h2>
+      <div class="cards">
+        <article class="card featured">
+          <div class="featured-photos">
+            <img src="photos/palms-court.jpg" alt="Infinity pool at Palms Court Gardens at sunset overlooking the Caribbean Sea" loading="lazy">
+            <img src="photos/palms-pool.jpg" alt="Terrace and lush tropical gardens at THE VIEW at Palms Court Gardens, Basseterre" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge gold">Featured · Basseterre Hillside</span>
+              <span class="badge book">Mon 28 Dec: Lunch &amp; Daytime Only</span>
+              <span class="badge book">Book ahead today</span>
+            </div>
+            <h3><a href="https://www.palmscourtgardens.com/restaurant-bar.html" target="_blank" rel="noopener">THE VIEW at Palms Court Gardens</a></h3>
+            <p>Set on a lush private hillside overlooking Basseterre, the Caribbean Sea and Nevis, Palms Court Gardens pairs an infinity pool and Moroccan-inspired dining terrace with <strong>THE VIEW</strong> restaurant, <strong>THE BELLINI BAR</strong> poolside lounge, and the Shell Works Boutique.</p>
+            <ul class="details-list">
+              <li><strong>Nov–Apr Hours (official):</strong> Daily 09:00–17:00 (including holidays) · <strong>Lunch:</strong> 11:30–15:00 · <strong>Dinner:</strong> Thursday–Sunday 18:00–22:00. <em>Note: Monday 28 Dec is daytime &amp; lunch only (no dinner service).</em></li>
+              <li><strong>Location:</strong> Entrance at Wilkin Street, Fortlands, Basseterre (short drive west of Port Zante).</li>
+              <li><strong>Reservations:</strong> Phone <a href="tel:+18694656060">+1 869 465 6060</a> · SMS / WhatsApp <a href="tel:+18696656625">+1 869 665 6625</a> · inquiries@palmscourtgardens.com</li>
+            </ul>
+            <p class="credit">Photos: Palms Court Gardens (palmscourtgardens.com)</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.palmscourtgardens.com/restaurant-bar.html" target="_blank" rel="noopener">Restaurant &amp; Bar</a>
+              <a class="btn secondary" href="https://www.palmscourtgardens.com/" target="_blank" rel="noopener">Palms Court Home</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/park-hyatt.jpg" alt="Aerial view of Park Hyatt St. Kitts on Banana Bay overlooking Nevis" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book dining &amp; spa today</span>
+              <span class="badge">Banana Bay</span>
+            </div>
+            <h3><a href="https://www.hyatt.com/park-hyatt/en-US/skbph-park-hyatt-st-kitts/dining" target="_blank" rel="noopener">Park Hyatt St. Kitts — Dining &amp; Spa</a></h3>
+            <p>Five-star beachfront resort on Banana Bay facing Nevis across the Narrows:</p>
+            <ul class="details-list">
+              <li><strong>Fisherman's Village:</strong> Over-the-water ocean-to-table seafood for relaxed lunch &amp; dinner.</li>
+              <li><strong>The Great House:</strong> All-day Caribbean &amp; international dining with sweeping sea views.</li>
+              <li><strong>Stone Barn:</strong> Adults-only elevated Peruvian-Japanese fine dining (book ahead; verify Monday evening opening).</li>
+              <li><strong>Sugar Mill Spa &amp; Sanctuary:</strong> 37,000 sq ft sanctuary spa with 9 treatment rooms — advance booking required.</li>
+            </ul>
+            <p class="credit">Photo: Park Hyatt St. Kitts</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.hyatt.com/park-hyatt/en-US/skbph-park-hyatt-st-kitts/dining" target="_blank" rel="noopener">Dining</a>
+              <a class="btn secondary" href="https://www.hyatt.com/park-hyatt/en-US/skbph-park-hyatt-st-kitts/spa" target="_blank" rel="noopener">Sugar Mill Spa</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/carambola.jpg" alt="Loungers and umbrellas on the golden sand at Carambola Beach Club, South Friars Bay" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book loungers &amp; dinner today</span>
+              <span class="badge">South Friars Bay</span>
+            </div>
+            <h3><a href="https://www.carambolabeachclub.com/" target="_blank" rel="noopener">Carambola Beach Club</a></h3>
+            <p>Upscale hacienda-style beach club on South Friars Bay with full beach-lounger service, sushi/Caribbean lunch, wine cellar and evening dining.</p>
+            <p><strong>Mon 28 Dec Hours (verified):</strong> Lunch &amp; Beach Club 09:00–15:00 (cruise ship day) · Dinner 18:00–22:00 (open Wed–Mon). Tel: +1 869 465 9090 / +1 869 763 9090.</p>
+            <p class="credit">Photo: Carambola Beach Club</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.carambolabeachclub.com/" target="_blank" rel="noopener">Open Carambola</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Casual · South Friars Bay</span>
+              <span class="badge gold">Snorkel reef &amp; vervet monkeys</span>
+            </div>
+            <h3>Shipwreck Beach Bar &amp; Grill</h3>
+            <p>Laid-back wooden beach bar at the northern end of South Friars Bay. Famous for cold drinks, grilled mahi/burgers, friendly wild green vervet monkeys in the trees, and a lively snorkelling reef right off the black-and-gold sand beach. Tel: +1 869 764 7200.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Reserve via WhatsApp</span>
+              <span class="badge">Cockleshell Bay</span>
+            </div>
+            <h3><a href="https://www.spicemillrestaurant.com/" target="_blank" rel="noopener">Spice Mill Restaurant</a></h3>
+            <p>Relaxed beachfront dining on Cockleshell Bay looking straight across the Narrows to Nevis Peak — great for lunch or candlelit dinner. Reservations via WhatsApp +1 869 767 7729 or +1 869 760 4938; beach chairs &amp; umbrellas via +1 869 662 6310.</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.spicemillrestaurant.com/" target="_blank" rel="noopener">Open Spice Mill</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Cockleshell Bay</span>
+              <span class="badge">Mon 10:00–18:00</span>
+            </div>
+            <h3>Reggae Beach Bar &amp; Grill</h3>
+            <p>Lively open-air beach bar and grill on Cockleshell Bay with lobster/mahimahi grill, rum punch, loungers and watersports right on the sand. Monday hours 10:00–18:00. Tel: +1 869 762 5050.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">White House Bay</span>
+              <span class="badge book">Verify dock &amp; hours</span>
+            </div>
+            <h3>Safe Harbor Marina — Alfee's Outpost &amp; SALT Plage Note</h3>
+            <p><strong>Alfee's Outpost</strong> (waterside inside Safe Harbor St. Kitts): Mon–Sat 15:00–22:00, Tel +1 869 668 5962.</p>
+            <p><strong>SALT Plage</strong> (White House Bay): 2026 sailor reports indicate SALT Plage has reopened, <em>but dinghies are not permitted at its dock</em> — confirm live Monday hours and shore access via Safe Harbor (VHF Ch 71) before sending a tender [VERIFY].</p>
+            <div class="btn-row">
+              <a class="btn" href="https://safeharbor.com/locations/safe-harbor-st-kitts/" target="_blank" rel="noopener">Safe Harbor Marina</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="water">
+      <h2>Water Activities &amp; What's in the Water</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/sea-turtle.jpg" alt="Green sea turtle swimming over clear reef water" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Boat-access reef</span>
+              <span class="badge gold">Guest Water Safety</span>
+            </div>
+            <h3>Snorkelling, Diving &amp; What's in the Water</h3>
+            <p><strong>Top Spots:</strong> <strong>Shitten Bay</strong> (sheltered boat-access marine bay on the SE Peninsula — clear water, coral ledges, rays &amp; turtles) and the reef off <strong>Shipwreck / South Friars Bay</strong>. For scuba, local operators also dive nearby wrecks and an artificial airplane reef [VERIFY site coordinates with local dive shop].</p>
+            <p><strong>What's in the water:</strong> Green &amp; hawksbill sea turtles, southern stingrays, parrotfish, sergeant majors, barracuda and coral reefs. <strong>Sharks:</strong> Caribbean reef and nurse sharks exist in deeper outer reefs, with very rare near-shore incidents in leeward bays. <strong>Cautions:</strong> Occasional jellyfish/sea lice in trade-wind drift, fire coral &amp; sea urchins near rocky ledges — wear reef shoes on rocky entries, and respect currents/tides near the Narrows between St. Kitts &amp; Nevis and off headlands.</p>
+            <p class="credit">Photo: Green sea turtle (Chelonia mydas) · Charles J. Sharp, CC BY-SA 4.0, Wikimedia Commons</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book fishing charter today</span>
+              <span class="badge">Toys &amp; Watersports</span>
+            </div>
+            <h3><a href="https://stkittsyachtcharters.com/fishing-charters" target="_blank" rel="noopener">Fishing, Paddleboarding, Kayaks, Seabobs &amp; Jet Skis</a></h3>
+            <p><strong>December Fishing:</strong> Peak winter pelagics off St. Kitts &amp; the Narrows — <strong>wahoo, mahi-mahi (dorado), yellowfin/blackfin tuna, kingfish</strong> and occasional marlin/sailfish, plus inshore snapper &amp; jacks. Local private charters (e.g. St. Kitts Yacht Charters 34' Intrepid, up to 8 guests) supply tackle and local licences — verify any recreational permit rules with the local agent [VERIFY].</p>
+            <p><strong>Yacht Toys:</strong> Calm leeward morning water in South Friars Bay, White House Bay and Banana Bay suits paddleboarding, kayaking and Seabobs. Keep jet skis well clear of swimmers, snorkel zones, marine reserves and the Port Zante cruise approaches [VERIFY local PWC distance rules].</p>
+            <div class="btn-row">
+              <a class="btn" href="https://stkittsyachtcharters.com/fishing-charters" target="_blank" rel="noopener">St. Kitts Fishing Charters</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities">
+      <h2>Shoreside &amp; Land Adventures</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/liamuiga.jpg" alt="Mount Liamuiga volcanic peak rising above St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book licensed guide today</span>
+              <span class="badge">Strenuous · 07:00–08:00 start</span>
+            </div>
+            <h3>Mount Liamuiga Volcano Hike</h3>
+            <p>St. Kitts' highest peak (1,156 m) offers a rewarding 4–6 hour guided rainforest climb over steep, muddy roots and rope-assisted sections to the ~1 km volcanic crater rim. Wild green vervet monkeys are often spotted on the lower trail (note: no tourist caves). Sturdy closed-toe hiking shoes, rain shell and 2L+ water essential.</p>
+            <p class="credit">Photo: JialiangGao, CC BY-SA 4.0, Wikimedia Commons</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.visitstkitts.com/" target="_blank" rel="noopener">Visit St. Kitts</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/gregs-safaris.jpg" alt="Open-sided 4x4 Land Rover Defender on a rainforest safari in St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book private 4x4 today</span>
+              <span class="badge">All-ages rainforest tour</span>
+            </div>
+            <h3><a href="https://www.gregssafaris.com/" target="_blank" rel="noopener">Greg's Safaris 4x4 Rainforest &amp; Island Tour</a></h3>
+            <p>Specially modified open-sided Land Rover Defenders with tiered forward-facing seats. An effortless, fun way to reach the lush rainforest interior, spot vervet monkeys and finish at a leeward beach without the strenuous volcano climb.</p>
+            <p class="credit">Photo: Greg's Safaris</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.gregssafaris.com/" target="_blank" rel="noopener">Open Greg's Safaris</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/scenic-railway.jpg" alt="Double-decker open-air coach of the St. Kitts Scenic Railway" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Check ship-day seats today</span>
+              <span class="badge">3-hour island loop</span>
+            </div>
+            <h3><a href="https://www.stkittsscenicrailway.com/" target="_blank" rel="noopener">St. Kitts Scenic Railway</a></h3>
+            <p>The "Last Railway in the West Indies" — a 3-hour, 30-mile loop (18 miles by historic double-decker sugar-cane train + 12 miles by coach) along the dramatic northeast coast. <strong>Important for Mon 28 Dec:</strong> with two cruise ships in Port Zante, seats are often contracted to cruise excursions — confirm independent availability today.</p>
+            <p class="credit">Photo: Jeremy T. Hetzel, CC BY 2.0, Wikimedia Commons</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.stkittsscenicrailway.com/" target="_blank" rel="noopener">Open Scenic Railway</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/sky-safari.jpg" alt="Guest flying across the rainforest valley on Sky Safari Zipline at Wingfield Estate" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book slot today</span>
+              <span class="badge">Wingfield Estate · 2 hrs</span>
+            </div>
+            <h3><a href="https://www.skysafaristkitts.com/" target="_blank" rel="noopener">Sky Safari Zipline</a></h3>
+            <p>Five ziplines soaring over 250 ft above the rainforest valley at historic Wingfield Estate (right next to Romney Manor), finishing with a dual racing line. 2-hour tour: US$99 adult (14–64), US$75 child (≤13) or senior (65+).</p>
+            <p class="credit">Photo: Sky Safari St. Kitts</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.skysafaristkitts.com/" target="_blank" rel="noopener">Open Sky Safari</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge book">Book tee time today</span>
+              <span class="badge">Frigate Bay · 18 holes</span>
+            </div>
+            <h3>Royal St. Kitts Golf Club</h3>
+            <p>18-hole championship course in Frigate Bay straddling the Caribbean Sea and Atlantic Ocean. Reserve peak-week tee times directly with the pro shop: <strong>+1 869 466 2700</strong> / <strong>+1 869 662 4534</strong> (royalstkittsgolf@gmail.com).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tour">
+      <h2>Half-Day / Full-Day St. Kitts Island Tour</h2>
+      <p class="sublead">Easy private-driver loop running north along the leeward coast and returning via the Southeast Peninsula. Start early (08:30–09:00) to stay ahead of the Port Zante cruise buses.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="photos/basseterre.jpg" alt="Basseterre waterfront and marina in St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Stop 1 · Capital</span>
+              <span class="badge">Museum Mon–Fri 09:00–16:00</span>
+            </div>
+            <h3><a href="https://stchristophernationaltrust.kn/national-museum/" target="_blank" rel="noopener">Basseterre — The Circus, Independence Square &amp; Museum</a></h3>
+            <p>Georgian-style capital featuring the Berkeley Memorial clock tower at The Circus, leafy Independence Square, and the St. Christopher National Trust Museum of Local History (National Heroes Park, Mon–Fri 09:00–16:00, US$10 admission). Pair with lunch up the hill at <strong>THE VIEW at Palms Court Gardens</strong>.</p>
+            <p class="credit">Photo: giggel, CC BY 3.0, Wikimedia Commons</p>
+            <div class="btn-row">
+              <a class="btn" href="https://stchristophernationaltrust.kn/national-museum/" target="_blank" rel="noopener">National Trust Museum</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/romney-manor.jpg" alt="Lush tropical gardens and Caribelle Batik house at Romney Manor, St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Stop 2 · West Coast</span>
+              <span class="badge">Gardens &amp; Batik</span>
+            </div>
+            <h3><a href="https://www.caribellebatikstkitts.com/" target="_blank" rel="noopener">Romney Manor &amp; Caribelle Batik (Wingfield Estate)</a></h3>
+            <p>17th-century estate surrounded by botanical gardens, a 400-year-old Saman tree, wild vervet monkeys and working Caribelle Batik artisans producing Sea Island cotton fabrics since 1975. Right beside the Wingfield Estate ruins and Sky Safari Zipline.</p>
+            <p class="credit">Photo: Heather Cowper, CC BY-SA 2.0, Wikimedia Commons</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.caribellebatikstkitts.com/" target="_blank" rel="noopener">Open Caribelle Batik</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/brimstone-hill.jpg" alt="Citadel walls of Brimstone Hill Fortress National Park overlooking the sea" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge gold">UNESCO World Heritage</span>
+              <span class="badge">Daily 09:30–17:30</span>
+            </div>
+            <h3><a href="https://www.brimstonehillfortress.org/" target="_blank" rel="noopener">Brimstone Hill Fortress National Park</a></h3>
+            <p>Remarkable 18th-century stone citadel perched on a volcanic hill — the "Gibraltar of the West Indies" — with museum galleries and sweeping views over St. Kitts, Nevis, Saba and St. Eustatius. Open daily 09:30–17:30.</p>
+            <p class="credit">Photo: Martin Falbisoner, CC BY-SA 4.0, Wikimedia Commons</p>
+            <div class="btn-row">
+              <a class="btn" href="https://www.brimstonehillfortress.org/" target="_blank" rel="noopener">Open Brimstone Hill</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/black-rocks.jpg" alt="Dramatic volcanic lava formations along the Atlantic coast at Black Rocks, St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge">Stop 4 · Atlantic Coast</span>
+              <span class="badge book">Photo stop only · No swimming</span>
+            </div>
+            <h3>Black Rocks</h3>
+            <p>Dramatic black volcanic lava cliffs sculpted by centuries of Atlantic surf along the northeast coast (Belle Vue). Great 15-minute scenic photo stop with local craft stalls; heavy surf and rocky ledges — photo stop only, no swimming.</p>
+            <p class="credit">Photo: NoTalkMan, CC0, Wikimedia Commons</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/frigate-bay.jpg" alt="View from Timothy Hill Overlook showing the Atlantic Ocean and Caribbean Sea meeting on St. Kitts" loading="lazy">
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge gold">Signature Photo Stop</span>
+              <span class="badge">Southeast Peninsula</span>
+            </div>
+            <h3>Timothy Hill Overlook &amp; Optional Fairview Great House</h3>
+            <p><strong>Timothy Hill Overlook:</strong> St. Kitts' iconic hilltop lookout where the deep-blue Atlantic Ocean and calm turquoise Caribbean Sea run side-by-side along the narrow spine of the Southeast Peninsula, with Nevis on the horizon.</p>
+            <p><strong>Optional stop:</strong> <strong>Fairview Great House &amp; Botanical Gardens</strong> (18th-century restored estate on the west coast just outside Basseterre — confirm Monday opening before adding [VERIFY]).</p>
+            <p class="credit">Photo: Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Prepared for M/Y Horizon on Dec 27, 2026 (for Monday, 28 Dec 2026). All hours, phone numbers and cruise schedules verified live on Dec 27, 2026; items marked [VERIFY] should be confirmed by VHF or phone before tender departure. Navigation is advisory only — official charts, ECDIS and the Master's judgement prevail.<br><br>
+      Photo credits: Frigate Bay &amp; Southeast Peninsula, Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons. Palms Court Gardens pool &amp; terrace, palmscourtgardens.com. Safe Harbor St. Kitts, Safe Harbor. Park Hyatt St. Kitts, Park Hyatt St. Kitts. Carambola Beach Club, carambolabeachclub.com. Green sea turtle (Chelonia mydas), Charles J. Sharp, CC BY-SA 4.0, Wikimedia Commons. Mount Liamuiga, JialiangGao, CC BY-SA 4.0, Wikimedia Commons. Greg's Safaris 4x4, Greg's Safaris. St. Kitts Scenic Railway, Jeremy T. Hetzel, CC BY 2.0, Wikimedia Commons. Sky Safari Zipline, Sky Safari St. Kitts. Basseterre Marina, giggel, CC BY 3.0, Wikimedia Commons. Romney Manor / Caribelle Batik, Heather Cowper, CC BY-SA 2.0, Wikimedia Commons. Brimstone Hill Fortress, Martin Falbisoner, CC BY-SA 4.0, Wikimedia Commons. Black Rocks, NoTalkMan, CC0, Wikimedia Commons.
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      if (typeof L === "undefined") return;
+      var map = L.map("map", { scrollWheelZoom: false }).setView([17.295, -62.715], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 18
+      }).addTo(map);
+
+      var colors = { anchor: "#0c3b4a", dining: "#b08948", act: "#2f7d57", tour: "#8c3b3b" };
+      var pins = [
+        // Anchorages & Marina
+        { cat: "anchor", name: "South Friars Bay Anchorage (Approx.)", lat: 17.2745, lon: -62.6815, note: "Sheltered leeward bay for Carambola & Shipwreck." },
+        { cat: "anchor", name: "White House Bay & Safe Harbor St. Kitts (Approx.)", lat: 17.2442, lon: -62.6562, note: "VHF Ch 71 · +1 869 465 9755. Confirm tender dock fee [VERIFY]." },
+        { cat: "anchor", name: "Basseterre / Port Zante (Approx.)", lat: 17.2942, lon: -62.7242, note: "2 cruise ships Mon 28 Dec (08:00–18:00, ~4,542 pax)." },
+        { cat: "anchor", name: "Banana Bay / Cockleshell Anchorage (Approx.)", lat: 17.2290, lon: -62.6410, note: "Facing Nevis across the Narrows; watch current." },
+        // Dining & Beach Clubs
+        { cat: "dining", name: "THE VIEW at Palms Court Gardens (Approx.)", lat: 17.2934, lon: -62.7335, note: "Mon 09:00–17:00, Lunch 11:30–15:00 (no Mon dinner). +1 869 465 6060." },
+        { cat: "dining", name: "Park Hyatt St. Kitts (Approx.)", lat: 17.2255, lon: -62.6338, note: "Fisherman's Village, Great House, Stone Barn & Sugar Mill Spa. Book ahead." },
+        { cat: "dining", name: "Carambola Beach Club (Approx.)", lat: 17.2768, lon: -62.6778, note: "Mon Lunch 09:00–15:00, Dinner 18:00–22:00. +1 869 465 9090." },
+        { cat: "dining", name: "Shipwreck Beach Bar & Grill (Approx.)", lat: 17.2795, lon: -62.6812, note: "Casual beach bar, vervet monkeys & reef snorkel." },
+        { cat: "dining", name: "Spice Mill Restaurant (Approx.)", lat: 17.2342, lon: -62.6422, note: "Cockleshell Bay. WhatsApp +1 869 767 7729." },
+        { cat: "dining", name: "Reggae Beach Bar & Grill (Approx.)", lat: 17.2330, lon: -62.6395, note: "Cockleshell Bay. Mon 10:00–18:00. +1 869 762 5050." },
+        // Water & Land Activities
+        { cat: "act", name: "Shitten Bay Marine Reserve (Approx.)", lat: 17.2385, lon: -62.6625, note: "Calm boat-access snorkelling & diving bay." },
+        { cat: "act", name: "Mount Liamuiga Volcano Peak (Approx.)", lat: 17.3685, lon: -62.8025, note: "1,156 m strenuous 4–6 hr guided hike. Book guide today." },
+        { cat: "act", name: "Sky Safari Zipline / Wingfield Estate (Approx.)", lat: 17.3268, lon: -62.8012, note: "5 rainforest lines, 2 hrs. Book ahead." },
+        { cat: "act", name: "St. Kitts Scenic Railway Depot (Approx.)", lat: 17.3095, lon: -62.7115, note: "3-hr loop. Verify ship-day seats today." },
+        { cat: "act", name: "Royal St. Kitts Golf Club (Approx.)", lat: 17.2895, lon: -62.6885, note: "18 holes, Frigate Bay. +1 869 466 2700." },
+        // Island Tour & Heritage
+        { cat: "tour", name: "Basseterre Circus & National Museum (Approx.)", lat: 17.2955, lon: -62.7258, note: "Museum Mon–Fri 09:00–16:00, US$10." },
+        { cat: "tour", name: "Romney Manor & Caribelle Batik (Approx.)", lat: 17.3278, lon: -62.8028, note: "17th-century estate, gardens & batik artisans." },
+        { cat: "tour", name: "Brimstone Hill Fortress (UNESCO) (Approx.)", lat: 17.3465, lon: -62.8358, note: "Open daily 09:30–17:30." },
+        { cat: "tour", name: "Black Rocks (Approx.)", lat: 17.4075, lon: -62.7965, note: "Atlantic volcanic coast photo stop (no swimming)." },
+        { cat: "tour", name: "Timothy Hill Overlook (Approx.)", lat: 17.2798, lon: -62.6712, note: "Iconic Atlantic & Caribbean viewpoint." }
+      ];
+
+      pins.forEach(function (p) {
+        L.circleMarker([p.lat, p.lon], {
+          radius: 7,
+          fillColor: colors[p.cat],
+          color: "#fffdf8",
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.92
+        }).addTo(map).bindPopup("<strong>" + p.name + "</strong><br>" + p.note);
+      });
+    })();
+  </script>
+</body>
+</html>
