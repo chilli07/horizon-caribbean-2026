@@ -175,13 +175,15 @@ function setTab(btn, id){ btn.parentElement.querySelectorAll('button').forEach(f
 var R = {"color":"#c87a2b","name":"Option C · Bahamas Focus (Exumas, Eleuthera & Nassau)","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[18.78,-64.45],[18.85,-66.15],[20.25,-69.5],[21.6,-71.3],[22.3,-73.1],[22.8,-74.4],[23.51,-75.76],[24.175,-76.38],[24.705,-76.825],[25.085,-77.34],[25.44,-76.8],[25.505,-76.645],[24.35,-75.55],[22.85,-74.35],[21.55,-71.25],[20.15,-69.45],[18.82,-66.1],[18.75,-64.35],[18.015,-63.045]],"boats":[[17.008,-61.78,"1","Antigua · AYCM (Crew Delivery Start)","894 NM to Exumas (3.7 d @ 10 kn) / 1,022 NM to Nassau (4.3 d). Strictly >12 NM N of USVI/PR."],[23.51,-75.76,"2","George Town · Exumas (GGT)","Direct MIA (3/day), ATL, CLT, FLL, YYZ, NAS. Leeward Stocking Island ≥6.15 m."],[24.175,-76.38,"3","Staniel Cay & Compass Cay","Exuma Sound deep-water transit · Thunderball Grotto, Big Major Cay & sandbars."],[24.705,-76.825,"4","Highbourne Cay & Exuma Park","Anchor offshore leeward ≥6.15 m (Highbourne Cay Marina max beam 12.0 m < Horizon 12.8 m)."],[25.085,-77.34,"5","Nassau · Albany / Bay Street (NAS)","59 direct routes (20 US states). 60 m berths: Bay Street (152 m), Albany (76 m), Hurricane Hole (128 m)."],[25.505,-76.645,"6","North Eleuthera / Harbour Island (ELH)","45 NM from Nassau (4.5 h @ 10 kn). Anchor offshore ≥6.15 m (Valentines 3.0 m draft too shallow)."]],"airports":[[23.562,-75.878,"GGT","George Town, Exuma (MIA, ATL, CLT, FLL, YYZ, NAS)"],[25.039,-77.466,"NAS","Nassau Intl (59 routes, 20 US states + Odyssey / Jet Nassau FBOs)"],[25.475,-76.683,"ELH","North Eleuthera (MIA, FLL, ATL, CLT, NAS)"],[18.041,-63.109,"SXM","St. Maarten (Post-maintenance 13–14 Mar+ rejoin)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Crew returns 801–928 NM (3.5–4 d @ 10 kn) while owners fly NAS/GGT ~15–16 Feb. Dock Maarten / Great Bay (NO Simpson Bay bridge)."]};
 var m = L.map('optMap', {scrollWheelZoom:false});
 (function(mapObj){
-  var primary = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:18, crossOrigin:true});
+  var ocean = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'Tiles &copy; Esri &mdash; GEBCO, NOAA, National Geographic', maxZoom:13});
+  var labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:13, opacity:0.9});
   var switched = false;
-  primary.on('tileerror', function(){
+  ocean.on('tileerror', function(){
     if(switched) return; switched = true;
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {attribution:'Tiles &copy; Esri', maxZoom:18}).addTo(mapObj);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap contributors', maxZoom:18}).addTo(mapObj);
   });
-  primary.addTo(mapObj);
+  ocean.addTo(mapObj);
+  labels.addTo(mapObj);
   setTimeout(function(){ mapObj.invalidateSize(); }, 250);
   window.addEventListener('load', function(){ mapObj.invalidateSize(); });
 })(m);
