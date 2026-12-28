@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M/Y Horizon · Jan–Mar 2027 Season Options (A, B, C)</title>
+<meta name="description" content="Interactive 3-option winter Caribbean & Bahamas itinerary guide for M/Y Horizon with water-only dotted routes, direct US airports, and real island photography.">
+<meta name="theme-color" content="#0b2540">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M/Y Horizon · Jan–Mar 2027 Season Options (A, B, C)">
+<meta property="og:description" content="Interactive 3-option winter Caribbean & Bahamas itinerary guide for M/Y Horizon with water-only dotted routes, direct US airports, and real island photography.">
+<meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/jan-mar-2027/">
+<meta property="og:image" content="https://chilli07.github.io/horizon-caribbean-2026/st-kitts/photos/frigate-bay.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>:root{--navy:#0b2540;--navy2:#13385c;--sea:#0a7ea4;--gold:#c89d54;--sand:#f6f1e7;--ink:#1d2733;--mut:#5b6672;--card:#fff;--line:#e3ddd0;--ok:#157347;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-decoration:none}
+a:hover{text-decoration:underline}
+header.top{background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand strong{font-size:16px;letter-spacing:.6px;display:block}
+.brand span{font-size:11.5px;opacity:.78;display:block}
+nav.pills{display:flex;gap:6px;flex-wrap:wrap}
+nav.pills a{color:#fff;background:rgba(255,255,255,.12);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;transition:.15s}
+nav.pills a:hover{background:rgba(255,255,255,.22)}
+nav.pills a.on{background:var(--gold);color:#0b2540}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:var(--navy);overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,64,.22) 0%,rgba(11,37,64,.82) 100%)}
+.hero-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:28px 18px 26px;color:#fff}
+.eyebrow{display:inline-block;background:rgba(200,157,84,.22);border:1px solid rgba(200,157,84,.6);color:#f7dfb0;font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px);line-height:1.15;letter-spacing:-.2px}
+.hero p{margin:0;max-width:780px;font-size:15px;opacity:.93}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badges span{background:rgba(255,255,255,.15);backdrop-filter:blur(4px);padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h2.sec{margin:28px 0 10px;font-size:18px;text-transform:uppercase;letter-spacing:.7px;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px}
+.lead-box{background:#fff;border-left:4px solid var(--sea);border-radius:10px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:14.5px}
+.lead-box.warn{border-left-color:var(--warn);background:#fffaf2}
+.lead-box strong{color:var(--navy)}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:14px}
+.opt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(11,37,64,.08);transition:transform .15s,box-shadow .15s;color:inherit;text-decoration:none}
+.opt-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,37,64,.14);text-decoration:none}
+.opt-card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.opt-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.opt-card .tag{position:absolute;left:12px;top:12px;background:rgba(11,37,64,.85);color:#f7dfb0;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+.opt-card .body{padding:16px;display:flex;flex-direction:column;flex:1}
+.opt-card h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
+.opt-card .arc{font-size:13px;font-weight:600;color:var(--sea);margin-bottom:8px}
+.opt-card p{margin:0 0 12px;font-size:14px;color:var(--mut);flex:1}
+.hub-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.hub-pills span{background:var(--sand);border:1px solid var(--line);color:var(--navy);font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;text-align:center}
+.opt-card:hover .cta{background:var(--sea)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
+.stat .v{font-size:18px;font-weight:750;color:var(--navy);margin:3px 0}
+.stat .d{font-size:12.5px;color:var(--mut)}
+.map-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(11,37,64,.08);margin:14px 0}
+.map-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#faf8f3;border-bottom:1px solid var(--line)}
+.map-toggles{display:flex;gap:6px;flex-wrap:wrap}
+.map-toggles button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.map-toggles button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.map-el{height:470px;width:100%;z-index:1}
+.map-leg{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;font-size:12.5px;color:var(--mut);background:#faf8f3;border-top:1px solid var(--line)}
+.map-leg span{display:inline-flex;align-items:center;gap:6px}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3efe6;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--ok);font-weight:700}
+.warn-t{color:var(--warn);font-weight:700}
+.sched{display:grid;gap:10px;margin:12px 0}
+.row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:grid;grid-template-columns:138px 1fr;gap:12px;align-items:start}
+.row .dt{font-weight:800;color:var(--navy);font-size:13.5px}
+.row .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e8f4f8;color:var(--sea)}
+.row .st.w{background:#fef3c7;color:var(--warn)}
+.row .st.g{background:#dcfce7;color:var(--ok)}
+.row h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.row p{margin:0;font-size:13.8px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.gal .ph{aspect-ratio:16/10;overflow:hidden;cursor:zoom-in;background:#dfe6ea}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{padding:9px 11px;font-size:12.5px}
+.gal figcaption b{display:block;color:var(--navy);margin-bottom:2px}
+.gal figcaption span{color:var(--mut);font-size:11.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:650;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tab-panel.on{display:block}
+.tab-panel ul{margin:0;padding-left:18px}
+.tab-panel li{margin:6px 0;font-size:14px}
+.lb{position:fixed;inset:0;background:rgba(6,16,28,.95);display:none;z-index:2000;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px}
+.lb .cap{color:#e5ecf2;font-size:13px;margin-top:10px;text-align:center;max-width:860px}
+.lb button{position:absolute;top:14px;right:16px;background:#fff;color:#0b2540;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+footer{max-width:1180px;margin:0 auto;padding:18px 16px 36px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.boat-pin{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.air-pin{background:#fff;border:2px solid #0b2540;color:#0b2540;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.maint-pin{background:#b45309;border:2px solid #fff;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@media (max-width:680px){.row{grid-template-columns:1fr;gap:4px}.map-el{height:380px}header.top{flex-direction:column;align-items:flex-start}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><svg width="34" height="18" viewBox="0 0 40 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 13 L33 13 L38 9 L28 9 L24 4 L12 4 L9 9 L2 9 Z" fill="#c89d54" stroke="#ffffff" stroke-width="1.4"/></svg><div><strong>M/Y HORIZON</strong><span>Jan – Mar 2027 Season Options</span></div></a><nav class="pills"><a href="index.html" class="on">Overview</a><a href="option-a.html" class="">Option A · Leewards</a><a href="option-b.html" class="">Option B · BVI</a><a href="option-c.html" class="">Option C · Bahamas</a></nav></header>
+<section class="hero">
+  <img class="bg" src="assets/horizon-hero.svg" alt="M/Y Horizon 60.5 m explorer motor yacht underway">
+  <div class="hero-in">
+    <span class="eyebrow">Jan – Mar 2027 Owner Planning · Zero US Stops</span>
+    <h1>M/Y Horizon · Three Focused Winter Options</h1>
+    <p>Current itinerary finishes <strong>4 Jan in Antigua (ANU)</strong>. Choose between three clean, non-US cruising plans engineered around <strong>direct US international airports</strong> for every guest changeover, comfortable daylight passages, and a <strong>15–20 Feb finish in St. Martin</strong> (disembark ~20 Feb into SXM maintenance, then south from 13–14 Mar).</p>
+    <div class="badges">
+      <span>60.5 m Explorer · 3.15 m Draft</span>
+      <span>10.0 kn Eco / 11.5 kn Max</span>
+      <span>Finish SXM 15–20 Feb → Maint. 20 Feb–12 Mar</span>
+      <span>US Trip Separate (May+)</span>
+    </div>
+  </div>
+</section>
+<main>
+  <div class="lead-box">
+    <strong>Operational Ground Rules:</strong> Zero US, USVI, Puerto Rico, or Florida stops in Jan–Mar (offshore deliveries route &gt;12 NM north of USVI/PR; a standalone US trip can slot in around <strong>May 2027</strong> once the USCG COFR and crew B-1/B-2 visas clear). No 50+ hour guest passages. On St. Martin, Horizon uses <strong>Philipsburg / Great Bay (Dock Maarten)</strong> or anchors outside — <em>never</em> the Simpson Bay bridge.
+  </div>
+  <h2 class="sec">Choose an Option to Explore</h2>
+  <div class="opt-grid">
+    <a class="opt-card" href="option-a.html">
+      <div class="ph"><img src="assets/sbh-gustavia.svg" alt="Gustavia Harbor, St. Barths"><span class="tag">OPTION A · ZERO OVERNIGHTS</span></div>
+      <div class="body">
+        <h3>Leeward Islands Classic</h3>
+        <div class="arc">ANU / SKB → Nevis → St. Barths → Anguilla → SXM</div>
+        <p>All 12–52 NM daylight hops (1.5–5.2 h at 10.0 kn eco) with three major US-direct airports right along the route. Effortless 15–20 Feb St. Martin finish and full 3-week maintenance window.</p>
+        <div class="hub-pills"><span>✈ ANU</span><span>✈ SKB</span><span>✈ SXM</span><span>Max leg: 52 NM</span></div>
+        <div class="cta">Explore Option A →</div>
+      </div>
+    </a>
+    <a class="opt-card" href="option-b.html">
+      <div class="ph"><img src="assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda, BVI"><span class="tag">OPTION B · PROTECTED BAYS</span></div>
+      <div class="body">
+        <h3>British Virgin Islands Focus</h3>
+        <div class="arc">ANU / SKB → Virgin Gorda, Norman, JVD, Anegada → SXM</div>
+        <p>Protected 5–20 NM line-of-sight hops inside Sir Francis Drake Channel with two clean entry paths (start 8–12 Jan via SKB or direct BVI via EIS) and an easy 73 NM daylight run back to St. Martin.</p>
+        <div class="hub-pills"><span>✈ SKB / ANU</span><span>✈ EIS (MIA)</span><span>✈ SXM</span><span>5–20 NM hops</span></div>
+        <div class="cta">Explore Option B →</div>
+      </div>
+    </a>
+    <a class="opt-card" href="option-c.html">
+      <div class="ph"><img src="assets/bah-exumapark.svg" alt="Exuma Cays Land and Sea Park, Bahamas"><span class="tag">OPTION C · BEST US FLIGHTS</span></div>
+      <div class="body">
+        <h3>Bahamas Focus (Exumas &amp; Eleuthera)</h3>
+        <div class="arc">Crew Delivery → Exumas, Eleuthera &amp; Nassau → Crew Return SXM</div>
+        <p>Unbeatable direct US commercial &amp; FBO flights (NAS 59 routes, GGT, ELH) and iconic turquoise cays — with honest crew-only delivery windows (3.7–4.3 d up, 3.5–4 d back) so guests never sit through an ocean transit.</p>
+        <div class="hub-pills"><span>✈ NAS (59)</span><span>✈ GGT</span><span>✈ ELH</span><span>Crew delivery</span></div>
+        <div class="cta">Explore Option C →</div>
+      </div>
+    </a>
+  </div>
+  <h2 class="sec">Interactive Overview Map (Water-Only Dotted Routes)</h2>
+  <div class="map-card">
+    <div class="map-bar">
+      <strong style="color:var(--navy);font-size:14px">Filter Route Overlay:</strong>
+      <div class="map-toggles" id="ovToggles">
+        <button class="on" onclick="showOv('ALL',this)">All 3 Options</button>
+        <button onclick="showOv('A',this)">Option A · Leewards</button>
+        <button onclick="showOv('B',this)">Option B · BVI</button>
+        <button onclick="showOv('C',this)">Option C · Bahamas</button>
+      </div>
+    </div>
+    <div id="ovMap" class="map-el"></div>
+    <div class="map-leg">
+      <span><b style="color:#0a7ea4">- - -</b> Option A Leewards</span>
+      <span><b style="color:#157347">- - -</b> Option B BVI</span>
+      <span><b style="color:#c87a2b">- - -</b> Option C Bahamas (&gt;12 NM N of USVI/PR)</span>
+      <span>🚤 Boat icon = Anchorage</span>
+      <span>✈ Pin = Direct US Hub</span>
+      <span>⚓ Amber = SXM Maintenance (20 Feb–12 Mar)</span>
+    </div>
+  </div>
+  <h2 class="sec">Direct US International Airport Matrix (#1 Decision Driver)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Airport</th><th>Verified Direct US Commercial Hubs</th><th>Other Direct Hubs</th><th>Private Jet / FBO</th><th>60.5 m Yacht Transfer</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">SXM · St. Maarten</td><td><strong>13 US states:</strong> MIA, JFK, EWR, ATL, CLT, BOS, ORD, FLL, MCO</td><td>CDG, YYZ, SBH, AXA, EIS, ANU (42 routes)</td><td>Full FBOs [VERIFY Jan slots]</td><td>15–20 min to Philipsburg / Great Bay (NO Simpson Bay bridge)</td></tr>
+        <tr><td class="ok">ANU · Antigua</td><td><strong>6 US states:</strong> MIA, JFK, EWR, ATL, CLT</td><td>LGW, YYZ, EIS, SXM, SKB (26 routes)</td><td>Full FBOs</td><td>30–40 min to Falmouth / AYCM (4 Jan finish)</td></tr>
+        <tr><td class="ok">SKB · St. Kitts</td><td><strong>6 US states:</strong> MIA, JFK, EWR, ATL, CLT [VERIFY days]</td><td>16 total routes (~13/day): ANU, SXM</td><td>FBO handling [VERIFY]</td><td>15–20 min to White House Bay / Christophe Harbour</td></tr>
+        <tr><td><strong>EIS · Beef Island (BVI)</strong></td><td><strong>1 US state:</strong> MIA (AA up to 6/day) + SJU (10–19/day), STT</td><td>ANU (3–4/day), SXM (35m hopper)</td><td>GA / FBO (short runway [VERIFY])</td><td>5 min to Trellis Bay dock · 25 min tender to Virgin Gorda</td></tr>
+        <tr><td class="ok">NAS · Nassau</td><td><strong>20 US states:</strong> MIA, FLL, JFK, EWR, ATL, CLT, ORD, BOS, MCO</td><td>YYZ, Out Islands (59 routes, ~76/day)</td><td>Odyssey Aviation, Jet Nassau</td><td>15–30 min to Albany (76 m), Bay Street (152 m), Hurricane Hole</td></tr>
+        <tr><td><strong>GGT · George Town</strong></td><td><strong>4 US states:</strong> MIA (3/day), ATL (1/day), CLT, FLL</td><td>YYZ, NAS (3–5/day)</td><td>FBO capable [VERIFY]</td><td>15–20 min to Elizabeth Harbour tender dock</td></tr>
+        <tr><td><strong>ELH · N. Eleuthera</strong></td><td><strong>3 US states:</strong> MIA (3/day), FLL (2–4/day), ATL, CLT</td><td>NAS (1–7/day)</td><td>FBO capable [VERIFY]</td><td>Short tender; anchor offshore ≥6.15 m (Valentines 3.0 m draft)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="sec">Side-by-Side Comparison</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>8–12 Jan (1 Couple)</th><th>14–18 Jan (2 Couples)</th><th>20/21 Jan–1/2 Feb (2 Couples)</th><th>Longest Guest Leg</th><th>Crew Delivery?</th><th>15–20 Feb SXM Finish</th></tr></thead>
+      <tbody>
+        <tr><td><a href="option-a.html"><strong>Option A · Leewards</strong></a></td><td>ANU or SKB</td><td>SKB or SXM</td><td>SXM</td><td class="ok">52 NM (~5.2 h)</td><td>None</td><td class="ok">Effortless · Full 3 wk maint.</td></tr>
+        <tr><td><a href="option-b.html"><strong>Option B · BVI Focus</strong></a></td><td>SKB (2A) or EIS (2B)</td><td>EIS or SXM</td><td>EIS or SXM</td><td class="ok">20 NM (73 NM return)</td><td>12–17 h overnight</td><td class="ok">Effortless · Full 3 wk maint.</td></tr>
+        <tr><td><a href="option-c.html"><strong>Option C · Bahamas</strong></a></td><td>GGT/NAS (if 1–2 Jan dep.) or ANU/SKB</td><td>GGT or NAS</td><td>GGT, NAS or ELH</td><td>45 NM (NAS↔ELH)</td><td class="warn-t">3.7–4.3 d up + 3.5–4 d back</td><td class="warn-t">Owners fly NAS/GGT ~15 Feb</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <button type="button" onclick="closeLb()">Close ✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+<footer>
+  <strong>M/Y Horizon (60.50 m · 12.80 m beam · 3.15 m draft · 1,752 GT · RMI Private)</strong> · Minimum anchoring water depth 6.15 m (3.0 m UKC); 10.0 kn eco cruise / 11.5 kn derated max. Advisory planning brief only; official ENCs, ECDIS and master's judgement prevail. Built 28 Dec 2026. All photographs are real, source-credited images self-hosted on this page.
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function boatIcon(color, num){
+  var b = num ? '<span style="position:absolute;top:-7px;right:-6px;background:#0b2540;color:#fff;border:1.5px solid #fff;border-radius:999px;font-size:10px;font-weight:800;width:18px;height:18px;display:grid;place-items:center">' + num + '</span>' : '';
+  var html = '<div class="boat-pin" style="position:relative"><svg width="38" height="20" viewBox="0 0 40 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 13 L33 13 L38 9 L28 9 L24 4 L12 4 L9 9 L2 9 Z" fill="' + color + '" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/><rect x="14" y="6" width="8" height="2.4" rx="1" fill="#ffffff" opacity=".9"/></svg>' + b + '</div>';
+  return L.divIcon({html:html, className:'', iconSize:[38,20], iconAnchor:[19,12], popupAnchor:[0,-12]});
+}
+function airIcon(code){
+  return L.divIcon({html:'<div class="air-pin">✈ ' + code + '</div>', className:'', iconSize:[58,22], iconAnchor:[29,11], popupAnchor:[0,-12]});
+}
+function maintIcon(label){
+  return L.divIcon({html:'<div class="maint-pin">⚓ ' + label + '</div>', className:'', iconSize:[120,24], iconAnchor:[60,12], popupAnchor:[0,-12]});
+}
+function openLb(src, cap){ document.getElementById('lbImg').src=src; document.getElementById('lbCap').textContent=cap; document.getElementById('lb').classList.add('on'); }
+function closeLb(){ document.getElementById('lb').classList.remove('on'); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+function setTab(btn, id){ btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('on')}); btn.classList.add('on'); document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on')}); document.getElementById(id).classList.add('on'); }
+var ROUTES = {"A":{"color":"#0a7ea4","name":"Option A · Leeward Islands Classic","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[17.16,-62.38],[17.166,-62.655],[17.235,-62.665],[17.34,-62.88],[17.56,-63.04],[17.885,-62.865],[18.13,-63.02],[18.21,-63.105],[18.09,-63.16],[17.995,-63.06],[18.015,-63.045],[17.88,-62.98],[16.32,-61.83],[15.865,-61.6]],"boats":[[17.008,-61.78,"1","Antigua · Falmouth / AYCM","Current itinerary ends 4 Jan. ANU direct US flights (MIA, JFK, EWR, ATL, CLT)."],[17.235,-62.665,"2","St. Kitts · White House Bay","52 NM from Antigua (5.2 h @ 10.0 kn). SKB direct US flights (6 US states). Leeward shelter ≥6.15 m."],[17.166,-62.655,"3","Nevis · Pinney's Beach","6 NM from St. Kitts. Calm west coast, Four Seasons & Sunshine's (NASPA anchoring area)."],[17.885,-62.865,"4","St. Barths · Gustavia / Colombier","41 NM from St. Kitts (4.1 h @ 10.0 kn). Iconic dining, boutiques & leeward anchorages ≥6.15 m."],[18.21,-63.105,"5","Anguilla · Road Bay / Rendezvous","23 NM from St. Barths (2.3 h @ 10.0 kn). Prickly Pear, Crocus Bay & Tintamarre."],[15.865,-61.6,"7","Guadeloupe & Les Saintes (13–14 Mar+)","158 NM south of SXM (~15.8 h @ 10.0 kn). Post-maintenance southbound Caribbean chain."]],"airports":[[17.136,-61.792,"ANU","Antigua · V.C. Bird Intl (MIA, JFK, EWR, ATL, CLT, LGW, YYZ)"],[17.311,-62.718,"SKB","St. Kitts · R.L. Bradshaw Intl (16 routes, 6 US states)"],[18.041,-63.109,"SXM","St. Maarten · Princess Juliana Intl (42 routes, 13 US states)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Philipsburg / Great Bay (Dock Maarten 100 m+ / 5.0 m draft — NO Simpson Bay bridge). Finish 15–20 Feb, disembark ~20 Feb."]},"B":{"color":"#157347","name":"Option B · British Virgin Islands Focus","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[17.235,-62.665],[17.36,-62.92],[17.75,-63.4],[18.35,-64.28],[18.5,-64.355],[18.435,-64.535],[18.315,-64.615],[18.44,-64.75],[18.68,-64.42],[18.52,-64.22],[18.21,-63.105],[17.885,-62.865],[18.015,-63.045]],"boats":[[17.008,-61.78,"1","Antigua · AYCM (4 Jan End)","Path 2A: 52 NM to SKB · Path 2B: 173 NM (17.3 h @ 10 kn) crew run directly to BVI."],[17.235,-62.665,"2","St. Kitts · White House (Path 2A)","Optional 8–12 Jan Group 1 via SKB, then 123 NM (12.3 h @ 10 kn) crew overnight to Virgin Gorda."],[18.5,-64.355,"3","Virgin Gorda · North Sound (BVI)","Outer North Sound ≥6.15 m sand, The Baths, Oil Nut Bay & Bitter End [VERIFY depth]."],[18.315,-64.615,"4","Norman & Peter Islands (BVI)","5–20 NM sheltered hops inside Sir Francis Drake Channel · Caves, Indians & Cooper Island."],[18.44,-64.75,"5","Jost Van Dyke · Great Harbour","Classic BVI leeward stop, White Bay beach clubs via tender & Anegada option (weather permitting)."],[18.21,-63.105,"6","Anguilla · Road Bay (Return)","73 NM (~7.3 h @ 10.0 kn) easy daylight run back from BVI for the 15–20 Feb finish."],[17.885,-62.865,"7","St. Barths · Gustavia (15–20 Feb)","23 NM from Anguilla, 12 NM to St. Martin maintenance."]],"airports":[[17.136,-61.792,"ANU","Antigua · V.C. Bird Intl (4 Jan end)"],[17.311,-62.718,"SKB","St. Kitts · R.L. Bradshaw Intl (Path 2A Group 1)"],[18.445,-64.543,"EIS","Beef Island, BVI (AA nonstop MIA up to 6/day + SJU/SXM/ANU)"],[18.041,-63.109,"SXM","St. Maarten · Princess Juliana Intl (42 routes + 35m hopper to EIS)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Philipsburg / Great Bay (Dock Maarten — NO Simpson Bay bridge). Finish 15–20 Feb, disembark ~20 Feb."]},"C":{"color":"#c87a2b","name":"Option C · Bahamas Focus (Exumas, Eleuthera & Nassau)","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[18.78,-64.45],[18.85,-66.15],[20.25,-69.5],[21.6,-71.3],[22.3,-73.1],[22.8,-74.4],[23.51,-75.76],[24.175,-76.38],[24.705,-76.825],[25.085,-77.34],[25.44,-76.8],[25.505,-76.645],[24.35,-75.55],[22.85,-74.35],[21.55,-71.25],[20.15,-69.45],[18.82,-66.1],[18.75,-64.35],[18.015,-63.045]],"boats":[[17.008,-61.78,"1","Antigua · AYCM (Crew Delivery Start)","894 NM to Exumas (3.7 d @ 10 kn) / 1,022 NM to Nassau (4.3 d). Strictly >12 NM N of USVI/PR."],[23.51,-75.76,"2","George Town · Exumas (GGT)","Direct MIA (3/day), ATL, CLT, FLL, YYZ, NAS. Leeward Stocking Island ≥6.15 m."],[24.175,-76.38,"3","Staniel Cay & Compass Cay","Exuma Sound deep-water transit · Thunderball Grotto, Big Major Cay & sandbars."],[24.705,-76.825,"4","Highbourne Cay & Exuma Park","Anchor offshore leeward ≥6.15 m (Highbourne Cay Marina max beam 12.0 m < Horizon 12.8 m)."],[25.085,-77.34,"5","Nassau · Albany / Bay Street (NAS)","59 direct routes (20 US states). 60 m berths: Bay Street (152 m), Albany (76 m), Hurricane Hole (128 m)."],[25.505,-76.645,"6","North Eleuthera / Harbour Island (ELH)","45 NM from Nassau (4.5 h @ 10 kn). Anchor offshore ≥6.15 m (Valentines 3.0 m draft too shallow)."]],"airports":[[23.562,-75.878,"GGT","George Town, Exuma (MIA, ATL, CLT, FLL, YYZ, NAS)"],[25.039,-77.466,"NAS","Nassau Intl (59 routes, 20 US states + Odyssey / Jet Nassau FBOs)"],[25.475,-76.683,"ELH","North Eleuthera (MIA, FLL, ATL, CLT, NAS)"],[18.041,-63.109,"SXM","St. Maarten (Post-maintenance 13–14 Mar+ rejoin)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Crew returns 801–928 NM (3.5–4 d @ 10 kn) while owners fly NAS/GGT ~15–16 Feb. Dock Maarten / Great Bay (NO Simpson Bay bridge)."]}};
+var ovMap = L.map('ovMap', {scrollWheelZoom:false});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:18}).addTo(ovMap);
+var groups = {};
+Object.keys(ROUTES).forEach(function(k){
+  var r = ROUTES[k], g = L.layerGroup();
+  L.polyline(r.poly, {color:r.color, weight:3.5, opacity:0.92, dashArray:'8, 10'}).addTo(g);
+  r.boats.forEach(function(b){ L.marker([b[0],b[1]], {icon:boatIcon(r.color, '')}).bindPopup('<strong>'+r.name+'</strong><br><b>'+b[3]+'</b><br>'+b[4]).addTo(g); });
+  r.airports.forEach(function(a){ L.marker([a[0],a[1]], {icon:airIcon(a[2])}).bindPopup('<strong>✈ '+a[2]+'</strong><br>'+a[3]).addTo(g); });
+  L.marker([r.maint[0],r.maint[1]], {icon:maintIcon(r.maint[2])}).bindPopup('<strong>⚓ '+r.maint[2]+'</strong><br>'+r.maint[3]).addTo(g);
+  groups[k] = g;
+});
+function showOv(which, btn){
+  if(btn){ document.querySelectorAll('#ovToggles button').forEach(function(b){b.classList.remove('on')}); btn.classList.add('on'); }
+  Object.keys(groups).forEach(function(k){ ovMap.removeLayer(groups[k]); });
+  var pts = [], keys = which==='ALL' ? ['A','B','C'] : [which];
+  keys.forEach(function(k){ groups[k].addTo(ovMap); ROUTES[k].poly.forEach(function(p){ pts.push(p); }); });
+  if(pts.length) ovMap.fitBounds(pts, {padding:[28,28]});
+}
+showOv('ALL');
+</script>
+</body>
+</html>
