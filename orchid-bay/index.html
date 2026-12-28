@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Orchid Bay Beach House — M/Y Horizon Guest Dining Guide</title>
+  <meta name="description" content="Authentic family-style Italian dining perched on St. Kitts' Southeast Peninsula, directly overlooking M/Y Horizon's anchorage. Full 2025–2026 menu, photos & tender map." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Orchid Bay Beach House — St. Kitts | M/Y Horizon Guest Guide" />
+  <meta property="og:description" content="Sunset family-style Italian dining perched directly above M/Y Horizon's anchorage on St. Kitts' Southeast Peninsula. Explore the 2025–2026 menu, photos & tender map." />
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/orchid-bay/" />
+  <meta property="og:image" content="https://static.wixstatic.com/media/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orchid Bay Beach House — St. Kitts | M/Y Horizon" />
+  <meta name="twitter:description" content="Family-style Italian dining directly overlooking M/Y Horizon's anchorage in St. Kitts." />
+  <meta name="twitter:image" content="https://static.wixstatic.com/media/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --navy: #0c1b2a;
+      --navy-soft: #162b40;
+      --cream: #faf7f2;
+      --card: #ffffff;
+      --sand: #efe8dc;
+      --gold: #b88c46;
+      --gold-light: #d7b272;
+      --ink: #1e293b;
+      --muted: #5a6778;
+      --border: #e6dfd3;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(12, 27, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      max-height: 740px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.02);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 27, 42, 0.35) 0%,
+        rgba(12, 27, 42, 0.18) 38%,
+        rgba(12, 27, 42, 0.86) 100%
+      );
+    }
+    .hero-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .yacht-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(12, 27, 42, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .hero-nav {
+      display: flex;
+      gap: 10px;
+    }
+    .hero-nav a {
+      color: rgba(255,255,255,0.92);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 27, 42, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: background 0.2s;
+    }
+    .hero-nav a:hover { background: rgba(184, 140, 70, 0.85); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 24px 40px;
+      color: #fff;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      max-width: 640px;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    /* Quick stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 720px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .stat-det {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    /* Container & sections */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    section {
+      margin-bottom: 48px;
+    }
+    .sec-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .lead-p {
+      font-size: 1.03rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    /* Appraisal Grid */
+    .appraisal-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .quote-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-box::before {
+      content: "“";
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 5rem;
+      color: rgba(215, 178, 114, 0.25);
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      line-height: 1;
+    }
+    .quote-text {
+      position: relative;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 14px;
+    }
+    .quote-cite {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .highlights-list {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .highlights-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+    .hl-dot {
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Map Section */
+    #map {
+      width: 100%;
+      height: 380px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+    .pin-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pin-btn {
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+    .pin-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .pin-btn.active {
+      border-color: var(--navy);
+      background: #f4f7fa;
+      box-shadow: 0 6px 18px rgba(12, 27, 42, 0.08);
+    }
+    .pin-tag {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .tag-rest { background: #fdf3e2; color: #8c621b; }
+    .tag-yacht { background: #e3eef8; color: #0c3c68; }
+    .tag-shore { background: #e9f4ee; color: #1b653d; }
+    .pin-title { font-weight: 600; font-size: 0.94rem; color: var(--navy); }
+    .pin-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    /* Menu Section */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { border-color: var(--gold); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .tab-count {
+      opacity: 0.7;
+      font-size: 0.8em;
+      margin-left: 4px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+    .dish-card:hover { border-color: var(--gold-light); }
+    .dish-course {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .dish-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .dish-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pricing-box {
+      margin-top: 20px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+    .price-item h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .price-item p {
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    .pdf-cta {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .pdf-cta:hover { background: var(--gold); }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .gal-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      cursor: pointer;
+      background: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 22px 12px 9px;
+      background: linear-gradient(transparent, rgba(12, 27, 42, 0.82));
+      color: #fff;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+    .credit-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 26, 0.94);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 78vh;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+    }
+    .lb-caption {
+      color: rgba(255,255,255,0.92);
+      margin-top: 14px;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 680px;
+    }
+    .lb-credit {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: fixed;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* Practical details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+    .det-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .det-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .det-val {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+    .det-val a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    footer strong { color: var(--navy); }
+
+    /* Custom Leaflet markers */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(12, 27, 42, 0.35);
+      border: 2.5px solid #fff;
+    }
+
+    @media (max-width: 780px) {
+      .hero { min-height: 70vh; }
+      .hero-nav { display: none; }
+      .stats-strip { grid-template-columns: 1fr; max-width: 100%; }
+      .appraisal-grid, .menu-grid, .pricing-box, .details-grid, .pin-cards {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #map { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-img" src="https://static.wixstatic.com/media/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg/v1/fill/w_1600,h_1066,al_c,q_82/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg" alt="Sunset dining table at Orchid Bay Beach House overlooking the Caribbean Sea" />
+    <div class="hero-overlay"></div>
+
+    <div class="hero-top">
+      <div class="yacht-pill">M/Y Horizon · Guest Dining Guide</div>
+      <nav class="hero-nav" aria-label="Quick navigation">
+        <a href="#experience">Experience</a>
+        <a href="#anchorage">Anchorage Map</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Photos</a>
+        <a href="#details">Details</a>
+      </nav>
+    </div>
+
+    <div class="hero-content">
+      <div class="eyebrow">Grape Tree Bottom · Southeast Peninsula, St. Kitts</div>
+      <h1>Orchid Bay Beach House</h1>
+      <p class="hero-sub">
+        Intimate, single-seating Italian family-style dining perched on the leeward cliffs of St. Kitts—directly overlooking M/Y Horizon’s anchorage.
+      </p>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-val">$125 USD</div>
+          <div class="stat-lbl">Per Adult</div>
+          <div class="stat-det">4 courses + sunset cocktail</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0.31 NM</div>
+          <div class="stat-lbl">From Horizon</div>
+          <div class="stat-det">~3–5 min tender (065°T)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">4.9 ★</div>
+          <div class="stat-lbl">Guest Rating</div>
+          <div class="stat-det">Reservation-only · Single seating</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="sec-eyebrow">The Appraisal</div>
+      <h2>Capri in the Caribbean—Right Above Our Anchorage</h2>
+      <div class="appraisal-grid">
+        <div class="card">
+          <p class="lead-p">
+            Set high above the calm Caribbean coast on St. Kitts’ Southeast Peninsula, <strong>Orchid Bay Beach House</strong> is one of the island’s most sought-after evening tables. With just one unhurried seating per night, the stone-and-timber pavilion feels like a private coastal villa rather than a busy resort restaurant.
+          </p>
+          <p class="lead-p">
+            Chef <strong>Brendan Gooderham</strong> (formerly of Four Seasons and Park Hyatt) centers the kitchen around authentic Italian hospitality: fresh handmade pastas, Napoli-style wood-fired pizzas, and estate extra-virgin olive oil pressed from the owners’ own grove in <strong>Montorio, Molise, Italy</strong>.
+          </p>
+          <ul class="highlights-list">
+            <li><span class="hl-dot">✦</span><span><strong>Golden-hour arrival:</strong> Every evening begins with a signature sunset cocktail overlooking the water and M/Y Horizon below.</span></li>
+            <li><span class="hl-dot">✦</span><span><strong>Generous family-style feast:</strong> House-baked ciabatta, focaccia, and Caesar salad open the meal, followed by shared platters of appetizers, pastas, wood-fired pizzas, and Sicilian desserts scaled to our party.</span></li>
+            <li><span class="hl-dot">✦</span><span><strong>Effortless setting:</strong> Open-air ocean vistas, warm lighting, and attentive personal service throughout the evening.</span></li>
+          </ul>
+        </div>
+
+        <div class="quote-box">
+          <p class="quote-text">
+            Our evening at Orchid Bay was nothing short of magical. With the captivating beauty of St. Kitts surrounding us, we felt as though we had discovered a hidden treasure. The food was exceptional, showcasing vibrant flavors and fresh ingredients.
+          </p>
+          <div class="quote-cite">Verified Guest Review · Orchid Bay Beach House</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANCHORAGE MAP -->
+    <section id="anchorage">
+      <div class="sec-eyebrow">Location & Tender Run</div>
+      <h2>Anchored Right in Front of the Restaurant</h2>
+      <p class="lead-p">
+        M/Y Horizon lies just off Grape Tree Bottom on the sheltered leeward side of the Southeast Peninsula, roughly <strong>0.31 NM (578 m)</strong> west-southwest of the restaurant terrace. Tap any card below to center the map.
+      </p>
+
+      <div class="card" style="padding: 16px;">
+        <div id="map" role="region" aria-label="Interactive map of Orchid Bay Beach House and M/Y Horizon anchorage"></div>
+
+        <div class="pin-cards">
+          <button class="pin-btn active" data-pin="orchid" type="button">
+            <span class="pin-tag tag-rest">Restaurant</span>
+            <div class="pin-title">Orchid Bay Beach House</div>
+            <div class="pin-sub">17.2657°N, 62.6636°W · Cliffside open-air pavilion at Grape Tree Bottom.</div>
+          </button>
+          <button class="pin-btn" data-pin="horizon" type="button">
+            <span class="pin-tag tag-yacht">M/Y Horizon</span>
+            <div class="pin-title">Anchored Off Orchid Bay</div>
+            <div class="pin-sub">0.31 NM (578 m) WSW · Bearing 065°T · ~3–5 min tender run.</div>
+          </button>
+          <button class="pin-btn" data-pin="friars" type="button">
+            <span class="pin-tag tag-shore">Shore Landing</span>
+            <div class="pin-title">South Friars / Carambola Pier</div>
+            <div class="pin-sub">0.63 NM NNW (~5–8 min tender) · Sheltered pier landing + short valet transfer.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="sec-eyebrow">Official 2025–2026 Selection</div>
+      <h2>Family-Style Italian Menu</h2>
+      <p class="lead-p">
+        Dishes are selected together and served family-style across the table so everyone enjoys every course. Filter by course below.
+      </p>
+
+      <div class="menu-tabs" id="menuTabs" role="tablist"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <div class="pricing-box">
+        <div class="price-item">
+          <h4>Adult Dining Experience</h4>
+          <p><strong>$125 USD per adult</strong> — includes welcome sunset cocktail, Caesar salad, freshly baked ciabatta & focaccia, plus shared appetizers, pastas, wood-fired pizzas, and desserts.</p>
+        </div>
+        <div class="price-item">
+          <h4>Children’s Pricing</h4>
+          <p>Under 5 complimentary · Ages 6–9 half price ($62.50 USD) · Ages 10+ full adult price.</p>
+        </div>
+        <div class="price-item">
+          <h4>Beverages & Wine Cellar</h4>
+          <p>Signature cocktails $10–$15 · Curated Italian wines from $75 · Corkage $35 wine / $45 champagne.</p>
+        </div>
+        <div class="price-item">
+          <h4>Taxes & Service</h4>
+          <p>All prices subject to 2% Island Enhancement Tax, 10% VAT, and 18% Service Charge.</p>
+        </div>
+      </div>
+
+      <a class="pdf-cta" href="https://www.orchidbaybeachhouse.com/_files/ugd/430b08_690cecd171554db3bb54c802967fd2ef.pdf" target="_blank" rel="noopener">
+        View Official 2025–2026 Menu PDF ↗
+      </a>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="sec-eyebrow">Photography</div>
+      <h2>Views, Terrace & Cuisine</h2>
+      <p class="lead-p">Tap any photograph to view full screen.</p>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="credit-note">All photographs courtesy of Orchid Bay Beach House Restaurant (orchidbaybeachhouse.com).</p>
+    </section>
+
+    <!-- DETAILS -->
+    <section id="details">
+      <div class="sec-eyebrow">Good to Know</div>
+      <h2>Practical Guest Details</h2>
+      <div class="card">
+        <div class="details-grid">
+          <div class="det-row">
+            <div class="det-lbl">Location</div>
+            <div class="det-val">Grape Tree Bottom, Southeast Peninsula, St. Kitts</div>
+          </div>
+          <div class="det-row">
+            <div class="det-lbl">Standard Hours</div>
+            <div class="det-val">Wednesday–Sunday, 4:30 PM – 10:30 PM AST · Single evening seating</div>
+          </div>
+          <div class="det-row">
+            <div class="det-lbl">Reservations</div>
+            <div class="det-val">Reservation confirmation required · <a href="https://www.orchidbaybeachhouse.com/dining-reservations" target="_blank" rel="noopener">Orchid Bay Reservations ↗</a></div>
+          </div>
+          <div class="det-row">
+            <div class="det-lbl">Telephone & Email</div>
+            <div class="det-val">+1 (869) 760-5663 · +1 (869) 762-1991 · <a href="mailto:info@orchidbaybeachhouse.com">info@orchidbaybeachhouse.com</a></div>
+          </div>
+          <div class="det-row">
+            <div class="det-lbl">Shore Arrival & Valet</div>
+            <div class="det-val">Mandatory complimentary valet shuttle down the cliffside drive (Valet support: Leon, +1 869-665-3197).</div>
+          </div>
+          <div class="det-row">
+            <div class="det-lbl">Official Website</div>
+            <div class="det-val"><a href="https://www.orchidbaybeachhouse.com" target="_blank" rel="noopener">Orchid Bay Beach House Restaurant ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>M/Y Horizon</strong> · Caribbean Season 2026–2027 · St. Kitts Guest Dining Guide<br />
+    All photography & 2025–2026 menu details credited to Orchid Bay Beach House Restaurant.
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCap"></div>
+    <div class="lb-credit">Photo: Orchid Bay Beach House Restaurant</div>
+    <button class="lb-next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // ---- MENU DATA (Official 2025-2026 PDF) ----
+    const MENU = [
+      { cat: "included", course: "Included", name: "Ciabatta & Focaccia", desc: "Naturally leavened house-baked breads drizzled with robust Montorio, Molise olive oil." },
+      { cat: "included", course: "Included", name: "Orchid Bay Caesar", desc: "House-made Caesar dressing, crunchy sourdough croutons, and a generous sprinkling of aged Parmesan." },
+      { cat: "appetizers", course: "Appetizer", name: "Heirloom Tomato & Burrata", desc: "Heirloom tomatoes, creamy Burrata, garden-fresh basil, Molise olive oil, and tangy black olive tapenade." },
+      { cat: "appetizers", course: "Appetizer", name: "Prosciutto & Arugula", desc: "Thinly sliced Prosciutto, peppery arugula, Parmesan shavings, citrus zest, and Molise olive oil." },
+      { cat: "appetizers", course: "Appetizer", name: "Fritto Misto", desc: "Lightly battered and fried St. Kitts conch and shrimp served with dill and preserved lemon aioli." },
