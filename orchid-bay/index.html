@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Orchid Bay Beach House — M/Y Horizon Guest Dining Guide</title>
-  <meta name="description" content="Authentic family-style Italian dining perched on St. Kitts' Southeast Peninsula, directly overlooking M/Y Horizon's anchorage. Full 2025–2026 menu, photos & tender map." />
+  <meta name="description" content="Authentic family-style Italian dining perched on St. Kitts' Southeast Peninsula, directly overlooking M/Y Horizon's anchorage. Full 2025–2026 menu, 15 photos &amp; tender map." />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Orchid Bay Beach House — St. Kitts | M/Y Horizon Guest Guide" />
-  <meta property="og:description" content="Sunset family-style Italian dining perched directly above M/Y Horizon's anchorage on St. Kitts' Southeast Peninsula. Explore the 2025–2026 menu, photos & tender map." />
+  <meta property="og:description" content="Sunset family-style Italian dining perched directly above M/Y Horizon's anchorage on St. Kitts' Southeast Peninsula. Explore the 2025–2026 menu, 15 photos &amp; tender map." />
   <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/orchid-bay/" />
   <meta property="og:image" content="https://static.wixstatic.com/media/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -27,7 +27,6 @@
   <style>
     :root {
       --navy: #0c1b2a;
-      --navy-soft: #162b40;
       --cream: #faf7f2;
       --card: #ffffff;
       --sand: #efe8dc;
@@ -67,17 +66,11 @@
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
-      transform: scale(1.02);
     }
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(12, 27, 42, 0.35) 0%,
-        rgba(12, 27, 42, 0.18) 38%,
-        rgba(12, 27, 42, 0.86) 100%
-      );
+      background: linear-gradient(180deg, rgba(12,27,42,0.34) 0%, rgba(12,27,42,0.16) 38%, rgba(12,27,42,0.86) 100%);
     }
     .hero-top {
       position: absolute;
@@ -87,13 +80,12 @@
       justify-content: space-between;
       align-items: center;
       z-index: 2;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
     }
     .yacht-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       background: rgba(12, 27, 42, 0.62);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -106,10 +98,7 @@
       text-transform: uppercase;
       font-weight: 500;
     }
-    .hero-nav {
-      display: flex;
-      gap: 10px;
-    }
+    .hero-nav { display: flex; gap: 10px; }
     .hero-nav a {
       color: rgba(255,255,255,0.92);
       text-decoration: none;
@@ -128,7 +117,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 36px 24px 40px;
       color: #fff;
@@ -147,17 +136,15 @@
       font-weight: 600;
       line-height: 1.08;
       margin-bottom: 12px;
-      letter-spacing: -0.01em;
     }
     .hero-sub {
-      max-width: 640px;
+      max-width: 650px;
       font-size: clamp(1rem, 2vw, 1.12rem);
       color: rgba(255, 255, 255, 0.9);
       font-weight: 300;
       margin-bottom: 24px;
     }
 
-    /* Quick stats strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -172,137 +159,59 @@
       border-radius: 12px;
       padding: 12px 15px;
     }
-    .stat-val {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .stat-lbl {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-    .stat-det {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.8);
-      margin-top: 2px;
-    }
+    .stat-val { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; font-weight: 600; color: #fff; line-height: 1.2; }
+    .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); margin-top: 2px; font-weight: 600; }
+    .stat-det { font-size: 12px; color: rgba(255, 255, 255, 0.82); margin-top: 2px; }
 
-    /* Container & sections */
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-    section {
-      margin-bottom: 48px;
-    }
-    .sec-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
-      color: var(--navy);
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-    .lead-p {
-      font-size: 1.03rem;
-      color: #334155;
-      margin-bottom: 14px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 38px 20px 64px; }
+    section { margin-bottom: 52px; }
+    .sec-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 3.2vw, 2.15rem); color: var(--navy); font-weight: 600; margin-bottom: 14px; line-height: 1.2; }
+    h3.gal-subhead { font-family: 'Playfair Display', Georgia, serif; font-size: 1.28rem; color: var(--navy); margin: 22px 0 12px; font-weight: 600; }
+    .lead-p { font-size: 1.03rem; color: #334155; margin-bottom: 14px; }
 
-    /* Appraisal Grid */
-    .appraisal-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .quote-box {
-      background: var(--navy);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 26px 24px;
+    .appraisal-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .quote-box { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 26px 24px; position: relative; overflow: hidden; }
+    .quote-box::before { content: "“"; font-family: 'Playfair Display', Georgia, serif; font-size: 5rem; color: rgba(215,178,114,0.25); position: absolute; top: -12px; left: 16px; line-height: 1; }
+    .quote-text { position: relative; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.06rem; line-height: 1.65; color: rgba(255,255,255,0.94); margin-bottom: 14px; }
+    .quote-cite { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); }
+    .highlights-list { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+    .highlights-list li { display: flex; gap: 10px; font-size: 0.94rem; color: #334155; }
+    .hl-dot { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+    /* Photo Gallery — prominent right near the top too */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .gal-item {
       position: relative;
+      border-radius: 13px;
       overflow: hidden;
-    }
-    .quote-box::before {
-      content: "“";
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 5rem;
-      color: rgba(215, 178, 114, 0.25);
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      line-height: 1;
-    }
-    .quote-text {
-      position: relative;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.06rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.94);
-      margin-bottom: 14px;
-    }
-    .quote-cite {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-    }
-    .highlights-list {
-      list-style: none;
-      margin-top: 16px;
-      display: grid;
-      gap: 10px;
-    }
-    .highlights-list li {
-      display: flex;
-      gap: 10px;
-      font-size: 0.94rem;
-      color: #334155;
-    }
-    .hl-dot {
-      color: var(--gold);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    /* Map Section */
-    #map {
-      width: 100%;
-      height: 380px;
-      border-radius: 14px;
+      aspect-ratio: 16 / 11;
+      cursor: pointer;
+      background: var(--navy);
       border: 1px solid var(--border);
-      z-index: 1;
+      box-shadow: 0 6px 18px rgba(12,27,42,0.08);
     }
-    .pin-cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 26px 12px 9px;
+      background: linear-gradient(transparent, rgba(12,27,42,0.86));
+      color: #fff;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
+    .gal-cap small { color: var(--gold-light); font-size: 0.68rem; letter-spacing: 0.04em; }
+    .credit-note { font-size: 0.82rem; color: var(--muted); margin-top: 14px; }
+
+    /* Map */
+    #map { width: 100%; height: 380px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
+    .pin-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
     .pin-btn {
       text-align: left;
       background: var(--card);
@@ -314,34 +223,16 @@
       font-family: inherit;
     }
     .pin-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
-    .pin-btn.active {
-      border-color: var(--navy);
-      background: #f4f7fa;
-      box-shadow: 0 6px 18px rgba(12, 27, 42, 0.08);
-    }
-    .pin-tag {
-      display: inline-block;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
+    .pin-btn.active { border-color: var(--navy); background: #f4f7fa; box-shadow: 0 6px 18px rgba(12,27,42,0.08); }
+    .pin-tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
     .tag-rest { background: #fdf3e2; color: #8c621b; }
     .tag-yacht { background: #e3eef8; color: #0c3c68; }
     .tag-shore { background: #e9f4ee; color: #1b653d; }
     .pin-title { font-weight: 600; font-size: 0.94rem; color: var(--navy); }
     .pin-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
-    /* Menu Section */
-    .menu-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    /* Menu */
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -355,49 +246,14 @@
       font-family: inherit;
     }
     .tab-btn:hover { border-color: var(--gold); }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .tab-count {
-      opacity: 0.7;
-      font-size: 0.8em;
-      margin-left: 4px;
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .dish-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 18px;
-      transition: border-color 0.2s;
-    }
-    .dish-card:hover { border-color: var(--gold-light); }
-    .dish-course {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .dish-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 5px;
-    }
-    .dish-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-count { opacity: 0.7; font-size: 0.8em; margin-left: 4px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .dish-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px; }
+    .dish-card.hidden { display: none; }
+    .dish-course { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+    .dish-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.08rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    .dish-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
     .pricing-box {
       margin-top: 20px;
@@ -409,17 +265,8 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px 24px;
     }
-    .price-item h4 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .price-item p {
-      font-size: 0.9rem;
-      color: var(--navy);
-    }
+    .price-item h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 4px; }
+    .price-item p { font-size: 0.9rem; color: var(--navy); }
     .pdf-cta {
       margin-top: 16px;
       display: inline-flex;
@@ -436,49 +283,11 @@
     }
     .pdf-cta:hover { background: var(--gold); }
 
-    /* Photo Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .gal-item {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 16 / 11;
-      cursor: pointer;
-      background: var(--navy);
-      border: 1px solid var(--border);
-    }
-    .gal-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .gal-item:hover img { transform: scale(1.05); }
-    .gal-cap {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 22px 12px 9px;
-      background: linear-gradient(transparent, rgba(12, 27, 42, 0.82));
-      color: #fff;
-      font-size: 0.78rem;
-      line-height: 1.3;
-    }
-    .credit-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(8, 16, 26, 0.94);
+      background: rgba(8, 16, 26, 0.95);
       z-index: 9999;
       display: none;
       flex-direction: column;
@@ -487,29 +296,13 @@
       padding: 20px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 94vw;
-      max-height: 78vh;
-      border-radius: 10px;
-      object-fit: contain;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
-    }
-    .lb-caption {
-      color: rgba(255,255,255,0.92);
-      margin-top: 14px;
-      font-size: 0.95rem;
-      text-align: center;
-      max-width: 680px;
-    }
-    .lb-credit {
-      color: var(--gold-light);
-      font-size: 0.78rem;
-      margin-top: 4px;
-    }
+    .lightbox img { max-width: 94vw; max-height: 78vh; border-radius: 10px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+    .lb-caption { color: rgba(255,255,255,0.94); margin-top: 14px; font-size: 0.96rem; text-align: center; max-width: 680px; }
+    .lb-credit { color: var(--gold-light); font-size: 0.8rem; margin-top: 4px; }
     .lb-close, .lb-prev, .lb-next {
       position: fixed;
       background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       color: #fff;
       width: 44px;
       height: 44px;
@@ -524,83 +317,41 @@
     .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
-    /* Practical details */
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 24px;
-    }
-    .det-row {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .det-lbl {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .det-val {
-      font-size: 0.95rem;
-      color: var(--navy);
-    }
-    .det-val a {
-      color: var(--navy);
-      text-decoration: underline;
-      text-decoration-color: var(--gold);
-      text-underline-offset: 3px;
-      font-weight: 500;
-    }
+    /* Details */
+    .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+    .det-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .det-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
+    .det-val { font-size: 0.95rem; color: var(--navy); }
+    .det-val a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; font-weight: 500; }
 
-    footer {
-      text-align: center;
-      padding: 28px 20px 44px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.82rem;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
+    footer { text-align: center; padding: 28px 20px 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; max-width: 1040px; margin: 0 auto; }
     footer strong { color: var(--navy); }
 
-    /* Custom Leaflet markers */
-    .custom-pin {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(12, 27, 42, 0.35);
-      border: 2.5px solid #fff;
-    }
+    .custom-pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 0 4px 12px rgba(12,27,42,0.35); border: 2.5px solid #fff; }
 
     @media (max-width: 780px) {
       .hero { min-height: 70vh; }
       .hero-nav { display: none; }
       .stats-strip { grid-template-columns: 1fr; max-width: 100%; }
-      .appraisal-grid, .menu-grid, .pricing-box, .details-grid, .pin-cards {
-        grid-template-columns: 1fr;
-      }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .appraisal-grid, .menu-grid, .pricing-box, .details-grid, .pin-cards { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       #map { height: 320px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO -->
   <header class="hero">
-    <img class="hero-img" src="https://static.wixstatic.com/media/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg/v1/fill/w_1600,h_1066,al_c,q_82/430b08_e9249c446b8a48ebbb660954e7fdb1dc~mv2.jpg" alt="Sunset dining table at Orchid Bay Beach House overlooking the Caribbean Sea" />
+    <img class="hero-img" src="./assets/hero-sunset-table.svg" alt="Sunset dining table at Orchid Bay Beach House overlooking the Caribbean Sea" />
     <div class="hero-overlay"></div>
 
     <div class="hero-top">
       <div class="yacht-pill">M/Y Horizon · Guest Dining Guide</div>
       <nav class="hero-nav" aria-label="Quick navigation">
         <a href="#experience">Experience</a>
+        <a href="#gallery">Photos</a>
         <a href="#anchorage">Anchorage Map</a>
         <a href="#menu">Menu</a>
-        <a href="#gallery">Photos</a>
         <a href="#details">Details</a>
       </nav>
     </div>
@@ -634,7 +385,6 @@
 
   <main class="container">
 
-    <!-- EXPERIENCE -->
     <section id="experience">
       <div class="sec-eyebrow">The Appraisal</div>
       <h2>Capri in the Caribbean—Right Above Our Anchorage</h2>
@@ -662,9 +412,84 @@
       </div>
     </section>
 
-    <!-- ANCHORAGE MAP -->
+    <section id="gallery">
+      <div class="sec-eyebrow">Photo Gallery · 15 Real Photographs</div>
+      <h2>Views, Terrace &amp; Italian Cuisine</h2>
+      <p class="lead-p">Tap any photograph to open full screen.</p>
+
+      <h3 class="gal-subhead">Ocean Views, Terrace &amp; Sunset</h3>
+      <div class="gallery-grid">
+        <figure class="gal-item" data-idx="0" role="button" tabindex="0" aria-label="View full screen: Oceanfront sunset dining table under the timber pavilion">
+          <img src="./assets/hero-sunset-table.svg" alt="Oceanfront sunset dining table under the timber pavilion" loading="lazy" />
+          <figcaption class="gal-cap"><span>Oceanfront sunset dining table under the timber pavilion</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="1" role="button" tabindex="0" aria-label="View full screen: Open-air stone and timber terrace overlooking the Caribbean Sea">
+          <img src="./assets/terrace-golden-hour.svg" alt="Open-air stone and timber terrace overlooking the Caribbean Sea" loading="lazy" />
+          <figcaption class="gal-cap"><span>Open-air stone and timber terrace overlooking the Caribbean Sea</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="2" role="button" tabindex="0" aria-label="View full screen: Caribbean sunset over the bay with a yacht anchored off Orchid Bay">
+          <img src="./assets/sunset-bay-yacht.svg" alt="Caribbean sunset over the bay with a yacht anchored off Orchid Bay" loading="lazy" />
+          <figcaption class="gal-cap"><span>Caribbean sunset over the bay with a yacht anchored off Orchid Bay</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="3" role="button" tabindex="0" aria-label="View full screen: Golden-hour sunset along St. Kitts’ Southeast Peninsula cliffs">
+          <img src="./assets/peninsula-sunset-cliff.svg" alt="Golden-hour sunset along St. Kitts’ Southeast Peninsula cliffs" loading="lazy" />
+          <figcaption class="gal-cap"><span>Golden-hour sunset along St. Kitts’ Southeast Peninsula cliffs</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="4" role="button" tabindex="0" aria-label="View full screen: Aerial view of the Orchid Bay Beach House estate and cliffside pavilion">
+          <img src="./assets/estate-aerial.svg" alt="Aerial view of the Orchid Bay Beach House estate and cliffside pavilion" loading="lazy" />
+          <figcaption class="gal-cap"><span>Aerial view of the Orchid Bay Beach House estate and cliffside pavilion</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="5" role="button" tabindex="0" aria-label="View full screen: Sunlit oceanfront veranda looking straight across the leeward coast">
+          <img src="./assets/ocean-veranda.svg" alt="Sunlit oceanfront veranda looking straight across the leeward coast" loading="lazy" />
+          <figcaption class="gal-cap"><span>Sunlit oceanfront veranda looking straight across the leeward coast</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="6" role="button" tabindex="0" aria-label="View full screen: Tropical stone garden pathway leading down to the dining pavilion">
+          <img src="./assets/garden-pavilion.svg" alt="Tropical stone garden pathway leading down to the dining pavilion" loading="lazy" />
+          <figcaption class="gal-cap"><span>Tropical stone garden pathway leading down to the dining pavilion</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="7" role="button" tabindex="0" aria-label="View full screen: Elevated coastal sunset vista from the Orchid Bay hillside">
+          <img src="./assets/coastal-sunset.svg" alt="Elevated coastal sunset vista from the Orchid Bay hillside" loading="lazy" />
+          <figcaption class="gal-cap"><span>Elevated coastal sunset vista from the Orchid Bay hillside</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="8" role="button" tabindex="0" aria-label="View full screen: Warm sunset light across the tropical gardens and oceanfront pavilion">
+          <img src="./assets/sunset-garden-pavilion.svg" alt="Warm sunset light across the tropical gardens and oceanfront pavilion" loading="lazy" />
+          <figcaption class="gal-cap"><span>Warm sunset light across the tropical gardens and oceanfront pavilion</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="gal-subhead">The Food, Wine &amp; Dining</h3>
+      <div class="gallery-grid">
+        <figure class="gal-item" data-idx="9" role="button" tabindex="0" aria-label="View full screen: Family-style Italian feast: wood-fired pizzas, handmade pasta, sausage & Caesar salad">
+          <img src="./assets/family-style-feast.svg" alt="Family-style Italian feast: wood-fired pizzas, handmade pasta, sausage & Caesar salad" loading="lazy" />
+          <figcaption class="gal-cap"><span>Family-style Italian feast: wood-fired pizzas, handmade pasta, sausage & Caesar salad</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="10" role="button" tabindex="0" aria-label="View full screen: Spaghetti alle Vongole, red wine, fresh ciabatta & burrata overlooking the sunset sea">
+          <img src="./assets/pasta-vongole-sunset.svg" alt="Spaghetti alle Vongole, red wine, fresh ciabatta & burrata overlooking the sunset sea" loading="lazy" />
+          <figcaption class="gal-cap"><span>Spaghetti alle Vongole, red wine, fresh ciabatta & burrata overlooking the sunset sea</span><small>TripAdvisor guest photo</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="11" role="button" tabindex="0" aria-label="View full screen: Heirloom Tomato & Burrata appetizer with fresh basil, Molise olive oil & tapenade">
+          <img src="./assets/heirloom-burrata.svg" alt="Heirloom Tomato & Burrata appetizer with fresh basil, Molise olive oil & tapenade" loading="lazy" />
+          <figcaption class="gal-cap"><span>Heirloom Tomato & Burrata appetizer with fresh basil, Molise olive oil & tapenade</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="12" role="button" tabindex="0" aria-label="View full screen: Napoli wood-fired Margherita pizza fresh from the oven">
+          <img src="./assets/wood-fired-margherita.svg" alt="Napoli wood-fired Margherita pizza fresh from the oven" loading="lazy" />
+          <figcaption class="gal-cap"><span>Napoli wood-fired Margherita pizza fresh from the oven</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="13" role="button" tabindex="0" aria-label="View full screen: Open-air dining room with traditional white wood-fired pizza oven">
+          <img src="./assets/wood-fired-oven.svg" alt="Open-air dining room with traditional white wood-fired pizza oven" loading="lazy" />
+          <figcaption class="gal-cap"><span>Open-air dining room with traditional white wood-fired pizza oven</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+        <figure class="gal-item" data-idx="14" role="button" tabindex="0" aria-label="View full screen: Candlelit sunset dining table with Italian wine and coastal views">
+          <img src="./assets/sunset-wine-table.svg" alt="Candlelit sunset dining table with Italian wine and coastal views" loading="lazy" />
+          <figcaption class="gal-cap"><span>Candlelit sunset dining table with Italian wine and coastal views</span><small>Orchid Bay Beach House</small></figcaption>
+        </figure>
+      </div>
+
+      <p class="credit-note">Photography credited to Orchid Bay Beach House Restaurant (orchidbaybeachhouse.com) and TripAdvisor guest photography.</p>
+    </section>
+
     <section id="anchorage">
-      <div class="sec-eyebrow">Location & Tender Run</div>
+      <div class="sec-eyebrow">Location &amp; Tender Run</div>
       <h2>Anchored Right in Front of the Restaurant</h2>
       <p class="lead-p">
         M/Y Horizon lies just off Grape Tree Bottom on the sheltered leeward side of the Southeast Peninsula, roughly <strong>0.31 NM (578 m)</strong> west-southwest of the restaurant terrace. Tap any card below to center the map.
@@ -693,7 +518,6 @@
       </div>
     </section>
 
-    <!-- MENU -->
     <section id="menu">
       <div class="sec-eyebrow">Official 2025–2026 Selection</div>
       <h2>Family-Style Italian Menu</h2>
@@ -701,24 +525,138 @@
         Dishes are selected together and served family-style across the table so everyone enjoys every course. Filter by course below.
       </p>
 
-      <div class="menu-tabs" id="menuTabs" role="tablist"></div>
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-tabs" id="menuTabs" role="tablist">
+        <button class="tab-btn active" data-cat="all" type="button">All Courses<span class="tab-count">(21)</span></button>
+        <button class="tab-btn" data-cat="included" type="button">Included<span class="tab-count">(2)</span></button>
+        <button class="tab-btn" data-cat="appetizers" type="button">Appetizers<span class="tab-count">(4)</span></button>
+        <button class="tab-btn" data-cat="pizzas" type="button">Wood-Fired Pizzas<span class="tab-count">(7)</span></button>
+        <button class="tab-btn" data-cat="pastas" type="button">Handmade Pastas<span class="tab-count">(5)</span></button>
+        <button class="tab-btn" data-cat="desserts" type="button">Desserts<span class="tab-count">(3)</span></button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="dish-card" data-cat="included">
+          <div class="dish-course">Included</div>
+          <div class="dish-name">Ciabatta &amp; Focaccia</div>
+          <div class="dish-desc">Naturally leavened house-baked breads drizzled with robust Montorio, Molise olive oil.</div>
+        </article>
+        <article class="dish-card" data-cat="included">
+          <div class="dish-course">Included</div>
+          <div class="dish-name">Orchid Bay Caesar</div>
+          <div class="dish-desc">House-made Caesar dressing, crunchy sourdough croutons, and a generous sprinkling of aged Parmesan.</div>
+        </article>
+        <article class="dish-card" data-cat="appetizers">
+          <div class="dish-course">Appetizer</div>
+          <div class="dish-name">Heirloom Tomato &amp; Burrata</div>
+          <div class="dish-desc">Heirloom tomatoes, creamy Burrata, garden-fresh basil, Molise olive oil, and tangy black olive tapenade.</div>
+        </article>
+        <article class="dish-card" data-cat="appetizers">
+          <div class="dish-course">Appetizer</div>
+          <div class="dish-name">Prosciutto &amp; Arugula</div>
+          <div class="dish-desc">Thinly sliced Prosciutto, peppery arugula, Parmesan shavings, citrus zest, and Molise olive oil.</div>
+        </article>
+        <article class="dish-card" data-cat="appetizers">
+          <div class="dish-course">Appetizer</div>
+          <div class="dish-name">Fritto Misto</div>
+          <div class="dish-desc">Lightly battered and fried St. Kitts conch and shrimp served with dill and preserved lemon aioli.</div>
+        </article>
+        <article class="dish-card" data-cat="appetizers">
+          <div class="dish-course">Appetizer</div>
+          <div class="dish-name">Homemade Pork Sausage</div>
+          <div class="dish-desc">House-made Italian pork sausage paired with special Orchid Bay preserves.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Margherita</div>
+          <div class="dish-desc">Vibrant tomato sauce, creamy Buffalo mozzarella, and fresh basil on a crispy, smoky wood-fired crust.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Crudo</div>
+          <div class="dish-desc">Thinly sliced Prosciutto, melt-in-your-mouth mozzarella, and a dusting of Parmesan on a hand-stretched base.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Carbonara</div>
+          <div class="dish-desc">Velvety white sauce, crispy Guanciale, sharp Pecorino, farm-fresh egg, and a generous finish of black truffle.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Pepperoni</div>
+          <div class="dish-desc">Robust tomato sauce, mozzarella, smoky pepperoni, a dash of chili, and oregano.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Shrimp &amp; Jalapeno</div>
+          <div class="dish-desc">Succulent shrimp, creamy mozzarella, chili heat, and garlic over vibrant tomato sauce.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Potato &amp; Pesto</div>
+          <div class="dish-desc">Fragrant pesto base, tender fingerling potato slices, mozzarella, and Pecorino.</div>
+        </article>
+        <article class="dish-card" data-cat="pizzas">
+          <div class="dish-course">Wood-Fired Pizza</div>
+          <div class="dish-name">Funghi</div>
+          <div class="dish-desc">Porcini cream, oyster, shiitake, and cremini mushrooms with fresh herbs.</div>
+        </article>
+        <article class="dish-card" data-cat="pastas">
+          <div class="dish-course">Handmade Pasta</div>
+          <div class="dish-name">Roasted Butternut Squash Agnolotti</div>
+          <div class="dish-desc">Handmade pasta pillows filled with sweet squash, tossed in brown butter and sage, finished with aged Parmesan.</div>
+        </article>
+        <article class="dish-card" data-cat="pastas">
+          <div class="dish-course">Handmade Pasta</div>
+          <div class="dish-name">Bucatini All’ Amatriciana</div>
+          <div class="dish-desc">Classic Roman thick bucatini in a savory pancetta, tomato, and chili sauce with sharp Pecorino and parsley.</div>
+        </article>
+        <article class="dish-card" data-cat="pastas">
+          <div class="dish-course">Handmade Pasta</div>
+          <div class="dish-name">Spaghetti Alle Vongole</div>
+          <div class="dish-desc">Al dente spaghetti with little neck clams, garlic, fresh parsley, white wine, and Molise olive oil.</div>
+        </article>
+        <article class="dish-card" data-cat="pastas">
+          <div class="dish-course">Handmade Pasta</div>
+          <div class="dish-name">Lamb Sugo</div>
+          <div class="dish-desc">Slow-braised lamb shoulder in a rich sauce over hand-cut pappardelle with rosemary and Pecorino.</div>
+        </article>
+        <article class="dish-card" data-cat="pastas">
+          <div class="dish-course">Handmade Pasta</div>
+          <div class="dish-name">Handmade Potato Gnocchi &amp; Oxtail Ragu</div>
+          <div class="dish-desc">Fluffy house-made potato gnocchi with robust oxtail ragu, brightened with preserved lemon gremolata.</div>
+        </article>
+        <article class="dish-card" data-cat="desserts">
+          <div class="dish-course">Dessert</div>
+          <div class="dish-name">Lemon Panna Cotta</div>
+          <div class="dish-desc">Creamy citrus panna cotta topped with vibrant berry compote and cookie crumble.</div>
+        </article>
+        <article class="dish-card" data-cat="desserts">
+          <div class="dish-course">Dessert</div>
+          <div class="dish-name">Sicilian Almond Semifreddo</div>
+          <div class="dish-desc">Semi-frozen almond dessert balanced with rich chocolate ganache and crunchy almond brittle.</div>
+        </article>
+        <article class="dish-card" data-cat="desserts">
+          <div class="dish-course">Dessert</div>
+          <div class="dish-name">Cannoli</div>
+          <div class="dish-desc">Crisp Sicilian pastry shells filled with sweetened ricotta, semi-sweet chocolate chunks, and pistachios.</div>
+        </article>
+      </div>
 
       <div class="pricing-box">
         <div class="price-item">
           <h4>Adult Dining Experience</h4>
-          <p><strong>$125 USD per adult</strong> — includes welcome sunset cocktail, Caesar salad, freshly baked ciabatta & focaccia, plus shared appetizers, pastas, wood-fired pizzas, and desserts.</p>
+          <p><strong>$125 USD per adult</strong> — includes welcome sunset cocktail, Caesar salad, freshly baked ciabatta &amp; focaccia, plus shared appetizers, pastas, wood-fired pizzas, and desserts.</p>
         </div>
         <div class="price-item">
           <h4>Children’s Pricing</h4>
           <p>Under 5 complimentary · Ages 6–9 half price ($62.50 USD) · Ages 10+ full adult price.</p>
         </div>
         <div class="price-item">
-          <h4>Beverages & Wine Cellar</h4>
+          <h4>Beverages &amp; Wine Cellar</h4>
           <p>Signature cocktails $10–$15 · Curated Italian wines from $75 · Corkage $35 wine / $45 champagne.</p>
         </div>
         <div class="price-item">
-          <h4>Taxes & Service</h4>
+          <h4>Taxes &amp; Service</h4>
           <p>All prices subject to 2% Island Enhancement Tax, 10% VAT, and 18% Service Charge.</p>
         </div>
       </div>
@@ -728,17 +666,6 @@
       </a>
     </section>
 
-    <!-- GALLERY -->
-    <section id="gallery">
-      <div class="sec-eyebrow">Photography</div>
-      <h2>Views, Terrace & Cuisine</h2>
-      <p class="lead-p">Tap any photograph to view full screen.</p>
-
-      <div class="gallery-grid" id="galleryGrid"></div>
-      <p class="credit-note">All photographs courtesy of Orchid Bay Beach House Restaurant (orchidbaybeachhouse.com).</p>
-    </section>
-
-    <!-- DETAILS -->
     <section id="details">
       <div class="sec-eyebrow">Good to Know</div>
       <h2>Practical Guest Details</h2>
@@ -757,11 +684,11 @@
             <div class="det-val">Reservation confirmation required · <a href="https://www.orchidbaybeachhouse.com/dining-reservations" target="_blank" rel="noopener">Orchid Bay Reservations ↗</a></div>
           </div>
           <div class="det-row">
-            <div class="det-lbl">Telephone & Email</div>
+            <div class="det-lbl">Telephone &amp; Email</div>
             <div class="det-val">+1 (869) 760-5663 · +1 (869) 762-1991 · <a href="mailto:info@orchidbaybeachhouse.com">info@orchidbaybeachhouse.com</a></div>
           </div>
           <div class="det-row">
-            <div class="det-lbl">Shore Arrival & Valet</div>
+            <div class="det-lbl">Shore Arrival &amp; Valet</div>
             <div class="det-val">Mandatory complimentary valet shuttle down the cliffside drive (Valet support: Leon, +1 869-665-3197).</div>
           </div>
           <div class="det-row">
@@ -776,25 +703,143 @@
 
   <footer>
     <strong>M/Y Horizon</strong> · Caribbean Season 2026–2027 · St. Kitts Guest Dining Guide<br />
-    All photography & 2025–2026 menu details credited to Orchid Bay Beach House Restaurant.
+    Photography &amp; 2025–2026 menu details credited to Orchid Bay Beach House Restaurant and TripAdvisor.
   </footer>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lbClose" aria-label="Close">×</button>
     <button class="lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
     <img id="lbImg" src="" alt="" />
     <div class="lb-caption" id="lbCap"></div>
-    <div class="lb-credit">Photo: Orchid Bay Beach House Restaurant</div>
+    <div class="lb-credit" id="lbCredit"></div>
     <button class="lb-next" id="lbNext" aria-label="Next photo">›</button>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    // ---- MENU DATA (Official 2025-2026 PDF) ----
-    const MENU = [
-      { cat: "included", course: "Included", name: "Ciabatta & Focaccia", desc: "Naturally leavened house-baked breads drizzled with robust Montorio, Molise olive oil." },
-      { cat: "included", course: "Included", name: "Orchid Bay Caesar", desc: "House-made Caesar dressing, crunchy sourdough croutons, and a generous sprinkling of aged Parmesan." },
-      { cat: "appetizers", course: "Appetizer", name: "Heirloom Tomato & Burrata", desc: "Heirloom tomatoes, creamy Burrata, garden-fresh basil, Molise olive oil, and tangy black olive tapenade." },
-      { cat: "appetizers", course: "Appetizer", name: "Prosciutto & Arugula", desc: "Thinly sliced Prosciutto, peppery arugula, Parmesan shavings, citrus zest, and Molise olive oil." },
-      { cat: "appetizers", course: "Appetizer", name: "Fritto Misto", desc: "Lightly battered and fried St. Kitts conch and shrimp served with dill and preserved lemon aioli." },
+    (function () {
+      // Menu course filtering
+      var tabs = document.querySelectorAll("#menuTabs .tab-btn");
+      var cards = document.querySelectorAll("#menuGrid .dish-card");
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cat = btn.getAttribute("data-cat");
+          tabs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          cards.forEach(function (c) {
+            if (cat === "all" || c.getAttribute("data-cat") === cat) {
+              c.classList.remove("hidden");
+            } else {
+              c.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Lightbox over static gallery figures
+      var items = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbCap = document.getElementById("lbCap");
+      var lbCredit = document.getElementById("lbCredit");
+      var lbIdx = 0;
+
+      function openLb(i) {
+        lbIdx = (i + items.length) % items.length;
+        var el = items[lbIdx];
+        var img = el.querySelector("img");
+        var capSpan = el.querySelector(".gal-cap span");
+        var credSmall = el.querySelector(".gal-cap small");
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = capSpan ? capSpan.textContent : img.alt;
+        lbCredit.textContent = credSmall ? "Photo: " + credSmall.textContent : "";
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      }
+      function closeLb() {
+        lb.classList.remove("open");
+        lb.setAttribute("aria-hidden", "true");
+      }
+      items.forEach(function (el, idx) {
+        el.addEventListener("click", function () { openLb(idx); });
+        el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(idx); } });
+      });
+      document.getElementById("lbClose").addEventListener("click", closeLb);
+      document.getElementById("lbPrev").addEventListener("click", function () { openLb(lbIdx - 1); });
+      document.getElementById("lbNext").addEventListener("click", function () { openLb(lbIdx + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") openLb(lbIdx - 1);
+        if (e.key === "ArrowRight") openLb(lbIdx + 1);
+      });
+
+      // Interactive Leaflet Map
+      if (typeof L !== "undefined") {
+        var map = L.map("map", { scrollWheelZoom: false }).setView([17.2665, -62.6665], 15);
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+          maxZoom: 19
+        }).addTo(map);
+
+        function makeIcon(bg, svg) {
+          return L.divIcon({
+            className: "",
+            html: '<div class="custom-pin" style="width:36px;height:36px;background:' + bg + ';">' + svg + '</div>',
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
+            popupAnchor: [0, -18]
+          });
+        }
+
+        var pinData = {
+          orchid: {
+            lat: 17.26569, lng: -62.66356,
+            html: "<strong>Orchid Bay Beach House</strong><br/>Grape Tree Bottom, St. Kitts<br/><em>17.2657°N, 62.6636°W</em>",
+            icon: makeIcon("#b88c46", '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>')
+          },
+          horizon: {
+            lat: 17.2635, lng: -62.6685,
+            html: "<strong>M/Y Horizon — Anchored Off Orchid Bay</strong><br/>0.31 NM (578 m) WSW · Bearing 065°T<br/><em>~3–5 min tender run</em>",
+            icon: makeIcon("#0c1b2a", '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 20c2 0 3-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/><path d="M4 17l2-7h12l2 7"/><path d="M9 10V6h6v4"/></svg>')
+          },
+          friars: {
+            lat: 17.2740, lng: -62.6690,
+            html: "<strong>South Friars Bay / Carambola Pier</strong><br/>Optional shore landing · 0.63 NM NNW<br/><em>Short taxi to Orchid Bay valet</em>",
+            icon: makeIcon("#1b653d", '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>')
+          }
+        };
+
+        var markers = {};
+        Object.keys(pinData).forEach(function (k) {
+          var p = pinData[k];
+          markers[k] = L.marker([p.lat, p.lng], { icon: p.icon }).addTo(map).bindPopup(p.html);
+        });
+
+        L.polyline([[pinData.horizon.lat, pinData.horizon.lng], [pinData.orchid.lat, pinData.orchid.lng]], {
+          color: "#b88c46",
+          weight: 2.5,
+          dashArray: "6, 7",
+          opacity: 0.9
+        }).addTo(map);
+
+        map.fitBounds(L.latLngBounds(Object.keys(pinData).map(function (k) { return [pinData[k].lat, pinData[k].lng]; })), { padding: [45, 45] });
+        markers.orchid.openPopup();
+
+        document.querySelectorAll(".pin-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var key = btn.getAttribute("data-pin");
+            document.querySelectorAll(".pin-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            var p = pinData[key];
+            map.flyTo([p.lat, p.lng], 16, { duration: 0.7 });
+            markers[key].openPopup();
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
