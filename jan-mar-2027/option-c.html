@@ -127,7 +127,7 @@ footer{max-width:1180px;margin:0 auto;padding:18px 16px 36px;font-size:12px;colo
   <div class="map-card">
     <div id="optMap" class="map-el"></div>
     <div class="map-leg">
-      <span><b style="color:#c87a2b">- - -</b> Water-only route (never crosses land)</span>
+      <span><b style="color:#e06d24">- - -</b> Water-only route (never crosses land)</span>
       <span>🚤 Numbered boat = Anchorage stop</span>
       <span>✈ Pin = Direct US Hub</span>
       <span>⚓ Amber = SXM Maintenance (20 Feb–12 Mar)</span>
@@ -172,22 +172,22 @@ function openLb(src, cap){ document.getElementById('lbImg').src=src; document.ge
 function closeLb(){ document.getElementById('lb').classList.remove('on'); }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
 function setTab(btn, id){ btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('on')}); btn.classList.add('on'); document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on')}); document.getElementById(id).classList.add('on'); }
-var R = {"color":"#c87a2b","name":"Option C · Bahamas Focus (Exumas, Eleuthera & Nassau)","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[18.78,-64.45],[18.85,-66.15],[20.25,-69.5],[21.6,-71.3],[22.3,-73.1],[22.8,-74.4],[23.51,-75.76],[24.175,-76.38],[24.705,-76.825],[25.085,-77.34],[25.44,-76.8],[25.505,-76.645],[24.35,-75.55],[22.85,-74.35],[21.55,-71.25],[20.15,-69.45],[18.82,-66.1],[18.75,-64.35],[18.015,-63.045]],"boats":[[17.008,-61.78,"1","Antigua · AYCM (Crew Delivery Start)","894 NM to Exumas (3.7 d @ 10 kn) / 1,022 NM to Nassau (4.3 d). Strictly >12 NM N of USVI/PR."],[23.51,-75.76,"2","George Town · Exumas (GGT)","Direct MIA (3/day), ATL, CLT, FLL, YYZ, NAS. Leeward Stocking Island ≥6.15 m."],[24.175,-76.38,"3","Staniel Cay & Compass Cay","Exuma Sound deep-water transit · Thunderball Grotto, Big Major Cay & sandbars."],[24.705,-76.825,"4","Highbourne Cay & Exuma Park","Anchor offshore leeward ≥6.15 m (Highbourne Cay Marina max beam 12.0 m < Horizon 12.8 m)."],[25.085,-77.34,"5","Nassau · Albany / Bay Street (NAS)","59 direct routes (20 US states). 60 m berths: Bay Street (152 m), Albany (76 m), Hurricane Hole (128 m)."],[25.505,-76.645,"6","North Eleuthera / Harbour Island (ELH)","45 NM from Nassau (4.5 h @ 10 kn). Anchor offshore ≥6.15 m (Valentines 3.0 m draft too shallow)."]],"airports":[[23.562,-75.878,"GGT","George Town, Exuma (MIA, ATL, CLT, FLL, YYZ, NAS)"],[25.039,-77.466,"NAS","Nassau Intl (59 routes, 20 US states + Odyssey / Jet Nassau FBOs)"],[25.475,-76.683,"ELH","North Eleuthera (MIA, FLL, ATL, CLT, NAS)"],[18.041,-63.109,"SXM","St. Maarten (Post-maintenance 13–14 Mar+ rejoin)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Crew returns 801–928 NM (3.5–4 d @ 10 kn) while owners fly NAS/GGT ~15–16 Feb. Dock Maarten / Great Bay (NO Simpson Bay bridge)."]};
+var R = {"color":"#ff9f5a","name":"Option C · Bahamas Focus (Exumas, Eleuthera & Nassau)","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[18.78,-64.45],[18.85,-66.15],[20.25,-69.5],[21.6,-71.3],[22.3,-73.1],[22.8,-74.4],[23.51,-75.76],[24.175,-76.38],[24.705,-76.825],[25.085,-77.34],[25.44,-76.8],[25.505,-76.645],[24.35,-75.55],[22.85,-74.35],[21.55,-71.25],[20.15,-69.45],[18.82,-66.1],[18.75,-64.35],[18.015,-63.045]],"boats":[[17.008,-61.78,"1","Antigua · AYCM (Crew Delivery Start)","894 NM to Exumas (3.7 d @ 10 kn) / 1,022 NM to Nassau (4.3 d). Strictly >12 NM N of USVI/PR."],[23.51,-75.76,"2","George Town · Exumas (GGT)","Direct MIA (3/day), ATL, CLT, FLL, YYZ, NAS. Leeward Stocking Island ≥6.15 m."],[24.175,-76.38,"3","Staniel Cay & Compass Cay","Exuma Sound deep-water transit · Thunderball Grotto, Big Major Cay & sandbars."],[24.705,-76.825,"4","Highbourne Cay & Exuma Park","Anchor offshore leeward ≥6.15 m (Highbourne Cay Marina max beam 12.0 m < Horizon 12.8 m)."],[25.085,-77.34,"5","Nassau · Albany / Bay Street (NAS)","59 direct routes (20 US states). 60 m berths: Bay Street (152 m), Albany (76 m), Hurricane Hole (128 m)."],[25.505,-76.645,"6","North Eleuthera / Harbour Island (ELH)","45 NM from Nassau (4.5 h @ 10 kn). Anchor offshore ≥6.15 m (Valentines 3.0 m draft too shallow)."]],"airports":[[23.562,-75.878,"GGT","George Town, Exuma (MIA, ATL, CLT, FLL, YYZ, NAS)"],[25.039,-77.466,"NAS","Nassau Intl (59 routes, 20 US states + Odyssey / Jet Nassau FBOs)"],[25.475,-76.683,"ELH","North Eleuthera (MIA, FLL, ATL, CLT, NAS)"],[18.041,-63.109,"SXM","St. Maarten (Post-maintenance 13–14 Mar+ rejoin)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Crew returns 801–928 NM (3.5–4 d @ 10 kn) while owners fly NAS/GGT ~15–16 Feb. Dock Maarten / Great Bay (NO Simpson Bay bridge)."]};
 var m = L.map('optMap', {scrollWheelZoom:false});
 (function(mapObj){
-  var ocean = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'Tiles &copy; Esri &mdash; GEBCO, NOAA, National Geographic', maxZoom:13});
-  var labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:13, opacity:0.9});
+  var imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics', maxZoom:19, maxNativeZoom:18, detectRetina:true});
+  var labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, opacity:0.92});
   var switched = false;
-  ocean.on('tileerror', function(){
+  imagery.on('tileerror', function(){
     if(switched) return; switched = true;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap contributors', maxZoom:18}).addTo(mapObj);
   });
-  ocean.addTo(mapObj);
+  imagery.addTo(mapObj);
   labels.addTo(mapObj);
   setTimeout(function(){ mapObj.invalidateSize(); }, 250);
   window.addEventListener('load', function(){ mapObj.invalidateSize(); });
 })(m);
-L.polyline(R.poly, {color:R.color, weight:4, opacity:0.95, dashArray:'8, 10'}).addTo(m);
+L.polyline(R.poly, {color:R.color, weight:4.5, opacity:0.98, dashArray:'8, 10'}).addTo(m);
 R.boats.forEach(function(b){ L.marker([b[0],b[1]], {icon:boatIcon(R.color, b[2])}).bindPopup('<strong>Stop '+b[2]+' · '+b[3]+'</strong><br>'+b[4]).addTo(m); });
 R.airports.forEach(function(a){ L.marker([a[0],a[1]], {icon:airIcon(a[2])}).bindPopup('<strong>✈ '+a[2]+'</strong><br>'+a[3]).addTo(m); });
 L.marker([R.maint[0],R.maint[1]], {icon:maintIcon(R.maint[2])}).bindPopup('<strong>⚓ '+R.maint[2]+'</strong><br>'+R.maint[3]).addTo(m);

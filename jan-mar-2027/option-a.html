@@ -127,7 +127,7 @@ footer{max-width:1180px;margin:0 auto;padding:18px 16px 36px;font-size:12px;colo
   <div class="map-card">
     <div id="optMap" class="map-el"></div>
     <div class="map-leg">
-      <span><b style="color:#0a7ea4">- - -</b> Water-only route (never crosses land)</span>
+      <span><b style="color:#00a8c6">- - -</b> Water-only route (never crosses land)</span>
       <span>🚤 Numbered boat = Anchorage stop</span>
       <span>✈ Pin = Direct US Hub</span>
       <span>⚓ Amber = SXM Maintenance (20 Feb–12 Mar)</span>
@@ -172,22 +172,22 @@ function openLb(src, cap){ document.getElementById('lbImg').src=src; document.ge
 function closeLb(){ document.getElementById('lb').classList.remove('on'); }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
 function setTab(btn, id){ btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('on')}); btn.classList.add('on'); document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on')}); document.getElementById(id).classList.add('on'); }
-var R = {"color":"#0a7ea4","name":"Option A · Leeward Islands Classic","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[17.16,-62.38],[17.166,-62.655],[17.235,-62.665],[17.34,-62.88],[17.56,-63.04],[17.885,-62.865],[18.13,-63.02],[18.21,-63.105],[18.09,-63.16],[17.995,-63.06],[18.015,-63.045],[17.88,-62.98],[16.32,-61.83],[15.865,-61.6]],"boats":[[17.008,-61.78,"1","Antigua · Falmouth / AYCM","Current itinerary ends 4 Jan. ANU direct US flights (MIA, JFK, EWR, ATL, CLT)."],[17.235,-62.665,"2","St. Kitts · White House Bay","52 NM from Antigua (5.2 h @ 10.0 kn). SKB direct US flights (6 US states). Leeward shelter ≥6.15 m."],[17.166,-62.655,"3","Nevis · Pinney's Beach","6 NM from St. Kitts. Calm west coast, Four Seasons & Sunshine's (NASPA anchoring area)."],[17.885,-62.865,"4","St. Barths · Gustavia / Colombier","41 NM from St. Kitts (4.1 h @ 10.0 kn). Iconic dining, boutiques & leeward anchorages ≥6.15 m."],[18.21,-63.105,"5","Anguilla · Road Bay / Rendezvous","23 NM from St. Barths (2.3 h @ 10.0 kn). Prickly Pear, Crocus Bay & Tintamarre."],[15.865,-61.6,"7","Guadeloupe & Les Saintes (13–14 Mar+)","158 NM south of SXM (~15.8 h @ 10.0 kn). Post-maintenance southbound Caribbean chain."]],"airports":[[17.136,-61.792,"ANU","Antigua · V.C. Bird Intl (MIA, JFK, EWR, ATL, CLT, LGW, YYZ)"],[17.311,-62.718,"SKB","St. Kitts · R.L. Bradshaw Intl (16 routes, 6 US states)"],[18.041,-63.109,"SXM","St. Maarten · Princess Juliana Intl (42 routes, 13 US states)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Philipsburg / Great Bay (Dock Maarten 100 m+ / 5.0 m draft — NO Simpson Bay bridge). Finish 15–20 Feb, disembark ~20 Feb."]};
+var R = {"color":"#38e8ff","name":"Option A · Leeward Islands Classic","poly":[[17.008,-61.78],[16.985,-61.84],[17.03,-61.93],[17.16,-62.38],[17.166,-62.655],[17.235,-62.665],[17.34,-62.88],[17.56,-63.04],[17.885,-62.865],[18.13,-63.02],[18.21,-63.105],[18.09,-63.16],[17.995,-63.06],[18.015,-63.045],[17.88,-62.98],[16.32,-61.83],[15.865,-61.6]],"boats":[[17.008,-61.78,"1","Antigua · Falmouth / AYCM","Current itinerary ends 4 Jan. ANU direct US flights (MIA, JFK, EWR, ATL, CLT)."],[17.235,-62.665,"2","St. Kitts · White House Bay","52 NM from Antigua (5.2 h @ 10.0 kn). SKB direct US flights (6 US states). Leeward shelter ≥6.15 m."],[17.166,-62.655,"3","Nevis · Pinney's Beach","6 NM from St. Kitts. Calm west coast, Four Seasons & Sunshine's (NASPA anchoring area)."],[17.885,-62.865,"4","St. Barths · Gustavia / Colombier","41 NM from St. Kitts (4.1 h @ 10.0 kn). Iconic dining, boutiques & leeward anchorages ≥6.15 m."],[18.21,-63.105,"5","Anguilla · Road Bay / Rendezvous","23 NM from St. Barths (2.3 h @ 10.0 kn). Prickly Pear, Crocus Bay & Tintamarre."],[15.865,-61.6,"7","Guadeloupe & Les Saintes (13–14 Mar+)","158 NM south of SXM (~15.8 h @ 10.0 kn). Post-maintenance southbound Caribbean chain."]],"airports":[[17.136,-61.792,"ANU","Antigua · V.C. Bird Intl (MIA, JFK, EWR, ATL, CLT, LGW, YYZ)"],[17.311,-62.718,"SKB","St. Kitts · R.L. Bradshaw Intl (16 routes, 6 US states)"],[18.041,-63.109,"SXM","St. Maarten · Princess Juliana Intl (42 routes, 13 US states)"]],"maint":[18.015,-63.045,"SXM Maint. 20 Feb–12 Mar","Philipsburg / Great Bay (Dock Maarten 100 m+ / 5.0 m draft — NO Simpson Bay bridge). Finish 15–20 Feb, disembark ~20 Feb."]};
 var m = L.map('optMap', {scrollWheelZoom:false});
 (function(mapObj){
-  var ocean = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {attribution:'Tiles &copy; Esri &mdash; GEBCO, NOAA, National Geographic', maxZoom:13});
-  var labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:13, opacity:0.9});
+  var imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {attribution:'Imagery &copy; Esri, Vantor, Earthstar Geographics', maxZoom:19, maxNativeZoom:18, detectRetina:true});
+  var labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, opacity:0.92});
   var switched = false;
-  ocean.on('tileerror', function(){
+  imagery.on('tileerror', function(){
     if(switched) return; switched = true;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap contributors', maxZoom:18}).addTo(mapObj);
   });
-  ocean.addTo(mapObj);
+  imagery.addTo(mapObj);
   labels.addTo(mapObj);
   setTimeout(function(){ mapObj.invalidateSize(); }, 250);
   window.addEventListener('load', function(){ mapObj.invalidateSize(); });
 })(m);
-L.polyline(R.poly, {color:R.color, weight:4, opacity:0.95, dashArray:'8, 10'}).addTo(m);
+L.polyline(R.poly, {color:R.color, weight:4.5, opacity:0.98, dashArray:'8, 10'}).addTo(m);
 R.boats.forEach(function(b){ L.marker([b[0],b[1]], {icon:boatIcon(R.color, b[2])}).bindPopup('<strong>Stop '+b[2]+' · '+b[3]+'</strong><br>'+b[4]).addTo(m); });
 R.airports.forEach(function(a){ L.marker([a[0],a[1]], {icon:airIcon(a[2])}).bindPopup('<strong>✈ '+a[2]+'</strong><br>'+a[3]).addTo(m); });
 L.marker([R.maint[0],R.maint[1]], {icon:maintIcon(R.maint[2])}).bindPopup('<strong>⚓ '+R.maint[2]+'</strong><br>'+R.maint[3]).addTo(m);
