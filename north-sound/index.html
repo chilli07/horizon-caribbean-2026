@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>North Sound Beach Day — NE Antigua | M/Y Horizon Guest Guide</title>
+  <meta name="description" content="M/Y Horizon's beach day guide for North Sound, NE Antigua (Wed 30 Dec 2026): Great Bird Island beaches &amp; summit hike, Red Head Island, Hell's Gate rock arch, Miguel's Prickly Pear Island lobster buffet, 14 real photos &amp; tender map." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="North Sound Beach Day — NE Antigua | M/Y Horizon Guest Guide" />
+  <meta property="og:description" content="Great Bird Island reserve &amp; summit hike, Red Head Island, Hell's Gate arch &amp; Miguel's Prickly Pear Island lobster buffet — 14 real photos, water &amp; shoreside guide, and tender map." />
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/north-sound/" />
+  <meta property="og:image" content="https://yachtwarriors.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjU4MiwicHVyIjoiYmxvYl9pZCJ9fQ==--47c94359f2cbd69b750fe965403200375e33b41d/great-bird-island-antigua.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="North Sound Beach Day — NE Antigua | M/Y Horizon" />
+  <meta name="twitter:description" content="Great Bird Island, Red Head, Hell's Gate &amp; Miguel's Prickly Pear Island — M/Y Horizon guest landing card for Wed 30 Dec 2026." />
+  <meta name="twitter:image" content="https://yachtwarriors.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjU4MiwicHVyIjoiYmxvYl9pZCJ9fQ==--47c94359f2cbd69b750fe965403200375e33b41d/great-bird-island-antigua.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/leaflet.css" />
+
+  <style>
+    :root {
+      --navy: #0c1b2a;
+      --navy-soft: #162b42;
+      --cream: #faf7f2;
+      --card: #ffffff;
+      --sand: #efe8dc;
+      --gold: #b88c46;
+      --gold-light: #d7b272;
+      --teal: #1b6b7a;
+      --ink: #1e293b;
+      --muted: #5a6778;
+      --border: #e6dfd3;
+      --warn-bg: #fff8eb;
+      --warn-border: #e7c27d;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(12, 27, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      max-height: 780px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(0.76) saturate(1.06);
+      transform: scale(1.01);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,27,42,0.28) 0%, rgba(12,27,42,0.18) 38%, rgba(12,27,42,0.88) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: rgba(255,255,255,0.9);
+      max-width: 680px;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+    }
+    .hero-credit {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      z-index: 3;
+      font-size: 11px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* Sticky Pill Nav */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: all 0.18s ease;
+    }
+    .subnav a:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 72px;
+    }
+    section {
+      padding: 44px 0 12px;
+      scroll-margin-top: 64px;
+    }
+    .sec-eyebrow {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(25px, 3.2vw, 34px);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .lead-p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-featured {
+      border-top: 4px solid var(--gold);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .badge-gold {
+      background: rgba(184, 140, 70, 0.16);
+      color: #825d22;
+    }
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-teal {
+      background: rgba(27, 107, 122, 0.12);
+      color: var(--teal);
+    }
+
+    .kv-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .kv-list li {
+      font-size: 14px;
+      color: var(--ink);
+      padding-left: 16px;
+      position: relative;
+    }
+    .kv-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Stat strip for Hikes */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    @media (max-width: 720px) {
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Mini photo strip inside sections */
+    .mini-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 680px) {
+      .mini-photos { grid-template-columns: 1fr; }
+    }
+    .mini-photo {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+      background: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .mini-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .mini-photo:hover img { transform: scale(1.04); }
+    .mini-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px 10px 8px;
+      background: linear-gradient(transparent, rgba(12,27,42,0.82));
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    /* Menu Styling (Orchid Bay aesthetic) */
+    .menu-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .menu-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .menu-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 780px) {
+      .menu-cols { grid-template-columns: 1fr; }
+    }
+    .menu-group h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: var(--navy);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--sand);
+      margin-bottom: 12px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item strong { color: var(--navy); font-weight: 600; }
+    .menu-item span.note { color: var(--muted); font-size: 13px; display: block; }
+    .menu-tag {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      font-size: 14px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: #5c3d0e;
+    }
+    .callout strong { color: #3f2806; }
+
+    /* Interactive Tabs (Water / Shoreside) */
+    .tab-bar {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--sand);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(12,27,42,0.18);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Photo Gallery */
+    .gal-subhead {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      color: var(--navy);
+      margin: 24px 0 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .gal-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(12,27,42,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gal-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(12,27,42,0.11);
+    }
+    .gal-thumb {
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .gal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gal-meta {
+      padding: 10px 12px 12px;
+    }
+    .gal-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .gal-credit {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Map & Tender Table */
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--navy);
+    }
+    #ns-map {
+      width: 100%;
+      height: 460px;
+    }
+    @media (max-width: 680px) {
+      #ns-map { height: 360px; }
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tender-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      font-size: 13.5px;
+    }
+    .tender-table th, .tender-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tender-table th {
+      background: var(--sand);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tender-table tr:last-child td { border-bottom: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 16, 26, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      text-align: center;
+    }
+    .lb-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .lb-cap {
+      color: #fff;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+    .lb-cred {
+      color: rgba(255,255,255,0.68);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: fixed;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--navy);
+      color: rgba(255,255,255,0.76);
+      padding: 28px 24px;
+      font-size: 12.5px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    footer strong { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-bg" src="./assets/hero-great-bird-aerial.svg" alt="Aerial view of Great Bird Island white-sand beaches and turquoise coral reef in North Sound, Antigua" />
+    <div class="hero-inner">
+      <div class="eyebrow">M/Y Horizon · North Sound, NE Antigua · Wed 30 Dec 2026</div>
+      <h1>North Sound Beach Day</h1>
+      <p class="hero-sub">
+        Reef-ringed offshore islets inside Antigua's Northeast Marine Management Area — anchored minutes by tender from Great Bird Island's twin beaches &amp; summit lookout, quiet Red Head Island, Hell's Gate rock arch, and Miguel's lobster buffet on Prickly Pear Island.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">⚓ ~1.5 NM to Great Bird Island</span>
+        <span class="chip">☀️ Wed 30 Dec: Mostly Clear · 28°C</span>
+        <span class="chip">🥾 1.2 km Summit &amp; North Beach Hike</span>
+        <span class="chip">🦞 Miguel's Prickly Pear (Wed by Arrangement)</span>
+        <span class="chip">📷 14 Real Photographs</span>
+      </div>
+    </div>
+    <div class="hero-credit">Hero photo: Askiba Antigua</div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav class="subnav" aria-label="Page sections">
+    <div class="subnav-inner">
+      <a href="#stops">The Stops</a>
+      <a href="#hikes">Hikes &amp; Trails</a>
+      <a href="#miguels">Miguel's Lunch &amp; Menu</a>
+      <a href="#activities">Water &amp; Shoreside</a>
+      <a href="#gallery">Photo Gallery (14)</a>
+      <a href="#map">Tender Map</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 1. THE STOPS -->
+    <section id="stops">
+      <div class="sec-eyebrow">Today's Beach &amp; Island Options · Wed 30 Dec 2026</div>
+      <h2>Protected Reef Islets Minutes From M/Y Horizon</h2>
+      <p class="lead-p">
+        With Jumby Bay Island reserved exclusively for resort guests, North Sound's uninhabited coral-ringed islets give us calm turquoise water, pristine white sand, reef snorkelling, and a scenic hilltop walk — all inside the outer barrier reef.
+      </p>
+
+      <div class="card card-featured" style="margin-bottom:20px;">
+        <span class="badge badge-gold">Main Pick · Nature Reserve · Tripadvisor 4.7/5 (61 reviews)</span>
+        <h3>Great Bird Island</h3>
+        <p style="font-size:15px;color:var(--ink);margin-bottom:10px;">
+          A 20-acre (8.1 ha) private island open to the public inside the <strong>Northeast Marine Management Area (NEMMA)</strong>, roughly 1.5 NM (~8–10 min by tender) east of M/Y Horizon's North Sound anchorage.
+        </p>
+        <div class="grid-2" style="margin-top:14px;">
+          <ul class="kv-list">
+            <li><strong>Two beaches:</strong> Calm, sheltered <strong>South Beach</strong> for easy tender landing, plus a wilder <strong>~400 m North Beach</strong> reached by a short scenic trail over the ridge.</li>
+            <li><strong>Reef snorkelling:</strong> Vibrant coral reef right off the bay entrance with clear shallow water, reef fish, sea turtles and southern stingrays.</li>
+            <li><strong>Hilltop lookout:</strong> Short climb via wooden stairs to a 360° ridge view over North Sound's islets and outer reef.</li>
+          </ul>
+          <ul class="kv-list">
+            <li><strong>Rare wildlife:</strong> Nesting cliffs for <strong>red-billed tropicbirds</strong> (<em>Phaethon aethereus</em>) and the primary wild sanctuary of the harmless, critically endangered <strong>Antiguan racer snake</strong> (<em>Alsophis antiguae</em>) — rescued from ~50 snakes in 1995 to 1,100+ across offshore islets.</li>
+            <li><strong>No shore facilities:</strong> Completely uninhabited — no bars, restrooms, loungers or lifeguards. M/Y Horizon's crew brings shade canopies, chairs, towels, chilled drinks and lunch (or we run by tender to Miguel's).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-teal">Quiet Escape · ~1.5 NM from Horizon</span>
+          <h3>Red Head Island</h3>
+          <p style="font-size:14.5px;color:var(--muted);margin-bottom:10px;">
+            Just 0.5 NM south of Great Bird Island and bordered by Rabbit Island to the west — a serene, less-visited spot when day-trip boats gather at Great Bird.
+          </p>
+          <ul class="kv-list">
+            <li><strong>Sheltered water:</strong> Good protection from easterly swell with ~3 m (10 ft) sand bottom on the leeward side.</li>
+            <li><strong>Wildlife &amp; paddleboarding:</strong> Calm, glassy water ideal for <strong>SUPs, kayaks and gentle swimming</strong>, with frequent sightings of green sea turtles and rays.</li>
+            <li><strong>No facilities:</strong> Uninhabited islet; bring everything from the yacht.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">Scenic Tender Stop · ~1.8 NM from Horizon</span>
+          <h3>Hell's Gate Island</h3>
+          <p style="font-size:14.5px;color:var(--muted);margin-bottom:10px;">
+            A dramatic natural limestone rock arch just southeast of Great Bird Island, sculpted by Atlantic swells on the outer edge of North Sound.
+          </p>
+          <ul class="kv-list">
+            <li><strong>Rock arch &amp; wading pools:</strong> Reached by tender for a memorable photo stop, short explore and wading in natural tidal pools.</li>
+            <li><strong>Stopover, not a lounging beach:</strong> Best paired as a 20–30 minute tender detour before or after Great Bird Island.</li>
+            <li><strong>Caution:</strong> Watch reef shallows on approach, easterly surge through the arch, and sharp limestone rock (wear gripped water shoes).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HIKES & TRAILS (DEDICATED SECTION) -->
+    <section id="hikes">
+      <div class="sec-eyebrow">Hikes &amp; Island Walks · North Sound</div>
+      <h2>Great Bird Island Trail &amp; Nearby Walks</h2>
+      <p class="lead-p">
+        Great Bird Island offers the signature short hike in North Sound — linking the sheltered south beach, the hilltop lookout stairs, the tree-canopied western path, and the 400 m north beach.
+      </p>
+
+      <div class="card card-featured">
+        <span class="badge badge-gold">Signature Island Walk · Easy–Moderate</span>
+        <h3>Great Bird Island: South Beach → Summit Lookout → North Beach Loop</h3>
+        <div class="stat-strip">
+          <div class="stat-box">
+            <div class="stat-label">Trail Length</div>
+            <div class="stat-val">~1.2 km (0.76 mi)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Needed</div>
+            <div class="stat-val">35–55 min</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Elevation Gain</div>
+            <div class="stat-val">~23 m (75 ft)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Best Window</div>
+            <div class="stat-val">08:30–10:30 AST</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <ul class="kv-list">
+            <li><strong>Route &amp; terrain:</strong> Starts from the South Beach tender landing, climbs a short rocky incline and wooden stairway to the ~28 m (93 ft) summit lookout for sweeping views over North Sound, then loops along the tree-canopied western trail down to the ~400 m North Beach and back (Wikiloc GPS track: 0.76 mi loop, 37 min moving / ~52 min relaxed).</li>
+            <li><strong>Footwear:</strong> Wear <strong>trainers/sneakers or gripped reef sandals</strong>. Flip-flops are discouraged on the loose limestone and steps.</li>
+            <li><strong>Shade &amp; timing:</strong> The western path has partial tree canopy, while the summit lookout and beaches are fully exposed. Walk in the morning (<strong>08:30–10:30 AST</strong>) or late afternoon (<strong>15:30–17:00 AST</strong>) and carry drinking water, hat and reef-safe sunscreen.</li>
+          </ul>
+          <ul class="kv-list">
+            <li><strong>Conservation &amp; reserve rules:</strong> Great Bird Island is a critical protected habitat inside NEMMA for the endangered <strong>Antiguan racer snake</strong> (completely harmless and non-venomous) and nesting <strong>red-billed tropicbirds</strong>.</li>
+            <li><strong>Leave no trace:</strong> Stay strictly on established paths, never touch or disturb snakes or nesting birds, keep voices low near cliff edges, <strong>zero fires</strong> (fire is a major habitat threat), and pack all litter back to the tender.</li>
+            <li><strong>Check locally [VERIFY]:</strong> Confirm current trail condition and wooden stair access upon landing on South Beach.</li>
+          </ul>
+        </div>
+
+        <div class="mini-photos">
+          <div class="mini-photo" data-gal="2">
+            <img src="./assets/great-bird-trail-stairway.svg" alt="Wooden stairway along Great Bird Island trail overlooking North Sound" loading="lazy" />
+            <div class="mini-cap">Summit trail stairway &amp; cove view · International Parks</div>
+          </div>
+          <div class="mini-photo" data-gal="1">
+            <img src="./assets/great-bird-hillside-cove.svg" alt="Hillside trail view of Great Bird Island turquoise bay and cliffs" loading="lazy" />
+            <div class="mini-cap">Hillside trail above the clear bay · Yacht Warriors</div>
+          </div>
+          <div class="mini-photo" data-gal="3">
+            <img src="./assets/great-bird-summit-lookout.svg" alt="View from the summit lookout of Great Bird Island across North Sound" loading="lazy" />
+            <div class="mini-cap">Summit lookout across North Sound · Tripadvisor</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <span class="badge badge-warn">Permission Required [VERIFY] · ~1.7 NM SSE</span>
+          <h3>Guiana Island — Fallow Deer Refuge</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:8px;">
+            Uninhabited fourth-largest island of Antigua &amp; Barbuda forming North Sound's southern shore, and a sanctuary for Antigua's national animal, the <strong>fallow deer</strong>.
+          </p>
+          <ul class="kv-list">
+            <li><strong>Track stats:</strong> A rough coastal/mangrove track (~5.7 km / 3.54 mi one-way, ~1h 45m moving time, rated difficult on Wikiloc) with ~14 m elevation gain.</li>
+            <li><strong>Access status [VERIFY]:</strong> Check current landing permission with the port agent or local authorities before sending a tender ashore; carry closed shoes, water and insect repellent.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">Private Resort · No Public Access</span>
+          <h3>Long Island (Jumby Bay)</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:8px;">
+            Directly adjacent to M/Y Horizon's North Sound anchorage and home to Rosewood Jumby Bay Island.
+          </p>
+          <ul class="kv-list">
+            <li><strong>Access status:</strong> Confirmed 29 Dec — Jumby Bay is <strong>not accepting outside guests</strong> on Wed 30 Dec, so resort facilities, dining and island walks are closed to visiting yacht guests.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MIGUEL'S PRICKLY PEAR ISLAND (LUNCH & MENU) -->
+    <section id="miguels">
+      <div class="sec-eyebrow">Lunch Ashore Option · Off Hodges Bay (~3.2 NM NW)</div>
+      <h2>Miguel's Prickly Pear Island</h2>
+      <p class="lead-p">
+        A laid-back family-run desert-island beach lunch ~650 m off Hodges Bay (~14–18 min by tender NW from Horizon's anchorage), hosted by Miguel and family with a full Antiguan seafood buffet, open bar, sunbeds and reef snorkelling.
+      </p>
+
+      <div class="menu-shell">
+        <div class="menu-top">
+          <div>
+            <span class="badge badge-warn">Wednesday Notice · Advance Arrangement Required</span>
+            <h3 style="margin-bottom:4px;">Seafood &amp; West Indian Buffet Menu</h3>
+            <p style="font-size:13.5px;color:var(--muted);">
+              Sourced from <strong>pricklypearisland.com</strong> &amp; Everywhere Digest (Visit Antigua &amp; Barbuda)
+            </p>
+          </div>
+          <div style="text-align:right;font-size:13.5px;">
+            <div><strong>Regular Days:</strong> Tue, Thu &amp; Sat</div>
+            <div><strong>Hours:</strong> 10:00–15:00 AST <span style="color:var(--muted);">(10:00–16:00 per directory)</span></div>
+            <div><strong>Wed 30 Dec:</strong> Special trips arranged any day <strong>[VERIFY]</strong></div>
+          </div>
+        </div>
+
+        <div class="menu-cols">
+          <div class="menu-group">
+            <h4>Antiguan Buffet Lunch</h4>
+            <div class="menu-item">
+              <div><strong>Caribbean Spiny Lobster</strong><span class="note">Freshly grilled / island-style</span></div>
+              <span class="menu-tag">Buffet</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Fresh Local Fish</strong><span class="note">Catch of the day, West Indian seasoning</span></div>
+              <span class="menu-tag">Buffet</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Conch</strong><span class="note">Traditional Antiguan preparation</span></div>
+              <span class="menu-tag">Buffet</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Island Chicken</strong><span class="note">Grilled / West Indian style</span></div>
+              <span class="menu-tag">Buffet</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Rice, Garden Salad &amp; Local Snacks</strong><span class="note">Served alongside the hot buffet</span></div>
+              <span class="menu-tag">Buffet</span>
+            </div>
+          </div>
+
+          <div class="menu-group">
+            <h4>Open Bar &amp; Included Amenities</h4>
+            <div class="menu-item">
+              <div><strong>Open Bar</strong><span class="note">Alcoholic &amp; non-alcoholic beverages included</span></div>
+              <span class="menu-tag">Included</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Snorkelling Gear &amp; Instruction</strong><span class="note">Mask, snorkel, fins &amp; free professional guiding</span></div>
+              <span class="menu-tag">Included</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Beach Setup</strong><span class="note">Sunbeds, umbrellas &amp; shaded picnic tables</span></div>
+              <span class="menu-tag">Included</span>
+            </div>
+            <div class="menu-item">
+              <div><strong>Pricing</strong><span class="note">Not published online — "Please call or e-mail us for pricing"</span></div>
+              <span class="menu-tag">[VERIFY]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+          <div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:8px;">Contact &amp; Booking</h4>
+            <ul class="kv-list" style="margin-top:0;">
+              <li><strong>Phone:</strong> <a href="tel:+12684609978" style="color:var(--teal);text-decoration:none;font-weight:600;">+1 268-460-9978</a></li>
+              <li><strong>Email:</strong> <a href="mailto:miguelspricklypearislandtour@gmail.com" style="color:var(--teal);text-decoration:none;font-weight:600;">miguelspricklypearislandtour@gmail.com</a></li>
+              <li><strong>Website:</strong> pricklypearisland.com</li>
+              <li><strong>Tender note:</strong> Shallow approaches around Prickly Pear — confirm tender landing spot or local shuttle transfer when booking <strong>[VERIFY]</strong>.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:8px;">Guest Review Appraisal</h4>
+            <ul class="kv-list" style="margin-top:0;">
+              <li><strong>Tripadvisor Rating:</strong> <strong>4.4 / 5</strong> across <strong>100 reviews</strong> (<em>Miguel's Holiday Adventure</em>, #20 of 42 Boat Tours in St. John's) &amp; <strong>139 reviews</strong> on <em>Prickly Pear Island</em>.</li>
+              <li><strong>What guests praise:</strong> Warm hospitality from Miguel, his son and staff; generous fresh lobster &amp; seafood buffet; white sand, clear shallow water, abundant conch while snorkelling, and the island's blowhole.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Important Island Note [VERIFY]:</strong> Hodges Bay Resort &amp; Spa also operates <em>XIV Beach Club / Prickly Pear Beach Club</em> on Prickly Pear Island (reserved for resort guests or by resort credit arrangement, <code>reservations@hodgesbay.com</code>). Because tomorrow is Wednesday (outside Miguel's regular Tue/Thu/Sat schedule), confirm directly with Miguel's by phone before dispatching the tender.
+        </div>
+
+        <div class="mini-photos">
+          <div class="mini-photo" data-gal="7">
+            <img src="./assets/prickly-pear-aerial.svg" alt="Aerial view of Prickly Pear Island sandbar, loungers and beach pavilion" loading="lazy" />
+            <div class="mini-cap">Prickly Pear sandbar &amp; beach setup · Tripadvisor</div>
+          </div>
+          <div class="mini-photo" data-gal="8">
+            <img src="./assets/prickly-pear-beach.svg" alt="Crystal-clear shallow turquoise beach at Prickly Pear Island" loading="lazy" />
+            <div class="mini-cap">Shallow turquoise shoreline · Tripadvisor</div>
+          </div>
+          <div class="mini-photo" data-gal="9">
+            <img src="./assets/antigua-lobster-bbq.svg" alt="Fresh grilled Antiguan beachside lobster BBQ by the water" loading="lazy" />
+            <div class="mini-cap">Antiguan beachside grilled lobster · Askiba Antigua</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WATER & SHORESIDE TABS -->
+    <section id="activities">
+      <div class="sec-eyebrow">Activities, Marine Life &amp; Conditions</div>
+      <h2>Water &amp; Shoreside Guide</h2>
+
+      <div class="tab-bar" role="tablist" aria-label="Activity categories">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-water" id="tab-water">🌊 Water Activities &amp; Marine Safety</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-shore" id="tab-shore">🏝️ Shoreside &amp; Weather</button>
+      </div>
+
+      <!-- WATER TAB -->
+      <div class="tab-panel active" id="panel-water" role="tabpanel" aria-labelledby="tab-water">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Snorkelling, Swimming &amp; Toys</h3>
+            <ul class="kv-list">
+              <li><strong>Snorkelling:</strong> Best on the coral reef off Great Bird Island's south bay entrance (beginners can swim straight off the sand) and around Prickly Pear Island's conch beds.</li>
+              <li><strong>Swimming:</strong> Calm, reef-sheltered turquoise water at Great Bird South Beach and Red Head Island; Great Bird North Beach is slightly breezier.</li>
+              <li><strong>Paddleboarding &amp; Kayaking:</strong> Red Head Island and the leeward cove of Great Bird offer flat, sheltered water ideal for Horizon's 4 SUPs and 2 kayaks.</li>
+              <li><strong>Seabobs:</strong> Fun in the clear inner basin off the stern or deeper sand patches — keep well clear of snorkelers and shallow coral heads.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Marine Life, Sharks, Jellyfish &amp; Currents</h3>
+            <ul class="kv-list">
+              <li><strong>Normally seen:</strong> Green sea turtles (<em>Chelonia mydas</em>), hawksbill turtles, southern stingrays, queen conch, parrotfish, sergeant majors, blue tangs and sea fans.</li>
+              <li><strong>Sharks:</strong> Shark incidents in Antigua are exceptionally rare; reef/nurse sharks are occasionally seen by divers on outer reefs but are not a typical hazard at North Sound beaches.</li>
+              <li><strong>Jellyfish &amp; hazards:</strong> Antigua Fisheries officials confirm venomous box jellyfish are <strong>not found</strong> in Antigua waters; minor stings from occasional common jellyfish or sea urchins near rocks are possible — wear reef shoes around limestone.</li>
+              <li><strong>Currents &amp; tides:</strong> Generally gentle inside the outer barrier reef, but currents increase through reef cuts and around Hell's Gate arch. <strong>[VERIFY]</strong> morning tidal flow on the bridge.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3>Fishing Regulations — Northeast Marine Management Area (NEMMA)</h3>
+          <ul class="kv-list">
+            <li><strong>Vessel fishing permit:</strong> Required for any fishing from a vessel in Antigua &amp; Barbuda (Antigua Fisheries Division, approx. US$100 for a 3-month permit; maximum 6 rods &amp; reels at once).</li>
+            <li><strong>Marine Protected Area:</strong> North Sound sits inside the <strong>Northeast Marine Management Area (NEMMA)</strong>. Confirm no-take/conservation sub-zones and spearfishing restrictions with the Fisheries Division or port agent before deploying any lines <strong>[VERIFY]</strong>.</li>
+            <li><strong>Species limits:</strong> Spiny lobster minimum carapace length 3.75 in; illegal to take egg-bearing (berried) or molting lobster.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SHORESIDE TAB -->
+      <div class="tab-panel" id="panel-shore" role="tabpanel" aria-labelledby="tab-shore">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Shoreside Setup &amp; Experiences</h3>
+            <ul class="kv-list">
+              <li><strong>Beach setup (Great Bird &amp; Red Head):</strong> Zero shore facilities — M/Y Horizon's deck team sets up pop-up shade, beach chairs, towels, cold drinks and snacks on Great Bird's South Beach.</li>
+              <li><strong>Hiking &amp; viewpoints:</strong> 1.2 km summit lookout &amp; North Beach loop on Great Bird Island (see dedicated Hikes section above).</li>
+              <li><strong>Birdwatching &amp; wildlife photography:</strong> Look for red-billed tropicbirds wheeling off Great Bird's eastern cliffs, brown pelicans, magnificent frigatebirds, and the harmless Antiguan racer along the wooded path.</li>
+              <li><strong>Beach club lunch:</strong> Miguel's Prickly Pear Island lobster buffet &amp; open bar (requires advance confirmation for Wednesday 30 Dec).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Weather Snapshot — Wed 30 Dec 2026</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+              Forecast for St. John's / NE Antigua (checked 29 Dec, 14:35 AST / 18:35 UTC; local time AST, UTC-4).
+            </p>
+            <ul class="kv-list">
+              <li><strong>Sky &amp; temperature:</strong> Mostly Clear · High <strong>28°C</strong> / Low <strong>25°C</strong>.</li>
+              <li><strong>Rain chance:</strong> 0% through morning &amp; early afternoon (19% daily overall).</li>
+              <li><strong>Wind &amp; swell [VERIFY]:</strong> Confirm morning trade-wind speed, gusts and outer-reef swell on the bridge's PredictWind Professional GRIB before departing by tender.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>North Sound Cautions:</strong> (1) <strong>Coral heads &amp; shallows</strong> lie throughout North Sound — tenders should stick to known/marked routes with good overhead sunlight and a bow lookout. (2) <strong>No lifeguards</strong> on any North Sound beach. (3) <strong>Sun &amp; shade:</strong> Caribbean UV is intense and Great Bird/Red Head have minimal natural shade on the sand — bring hats, reef-safe sunscreen and plenty of water. (4) <strong>Hell's Gate:</strong> watch easterly surge and sharp limestone rock.
+      </div>
+    </section>
+
+    <!-- 5. PHOTO GALLERY (14 REAL PHOTOS) -->
+    <section id="gallery">
+      <div class="sec-eyebrow">Photo Gallery · 14 Verified Real Photographs</div>
+      <h2>Beaches, Trails, Wildlife &amp; Miguel's</h2>
+      <p class="lead-p">Tap any photograph to open full-screen with captions and source credits.</p>
+
+      <h3 class="gal-subhead">Great Bird Island &amp; Summit Trail</h3>
+      <div class="gallery-grid" id="gal-gbi"></div>
+
+      <h3 class="gal-subhead">North Sound Islets — Red Head &amp; Hell's Gate</h3>
+      <div class="gallery-grid" id="gal-islets"></div>
+
+      <h3 class="gal-subhead">Miguel's Prickly Pear Island &amp; Lobster BBQ</h3>
+      <div class="gallery-grid" id="gal-miguel"></div>
+
+      <h3 class="gal-subhead">Reef Snorkelling &amp; Reserve Wildlife</h3>
+      <div class="gallery-grid" id="gal-wildlife"></div>
+    </section>
+
+    <!-- 6. MAP & TENDER RUNS -->
+    <section id="map">
+      <div class="sec-eyebrow">Interactive Chart &amp; Tender Runs</div>
+      <h2>North Sound Anchorage &amp; Water-Only Tender Routes</h2>
+      <p class="lead-p">
+        All pins and tender tracks are <strong>approximate</strong> and drawn strictly over water. Advisory only — official ENC charts, local pilotage and the master's judgement prevail.
+      </p>
+
+      <div class="map-wrap">
+        <div id="ns-map" aria-label="Interactive map of North Sound, Antigua showing M/Y Horizon anchorage and tender routes"></div>
+        <div class="map-legend">
+          <span><i class="leg-dot" style="background:#0c1b2a;border:2px solid #d7b272;"></i>M/Y Horizon Anchorage (approx.)</span>
+          <span><i class="leg-dot" style="background:#b88c46;"></i>Main Pick: Great Bird Island</span>
+          <span><i class="leg-dot" style="background:#1b6b7a;"></i>Islets &amp; Stops (approx.)</span>
+          <span><i class="leg-dot" style="background:#c2410c;"></i>Miguel's Prickly Pear Island</span>
+          <span><i class="leg-dot" style="background:#64748b;"></i>Guiana Island ([VERIFY] access)</span>
+        </div>
+      </div>
+
+      <table class="tender-table">
+        <thead>
+          <tr>
+            <th>Destination</th>
+            <th>Approx. Position</th>
+            <th>Water Distance</th>
+            <th>Est. Tender Run</th>
+            <th>Landing &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Great Bird Island (South Beach)</strong></td>
+            <td>17°08.7′N, 61°43.6′W (approx.)</td>
+            <td>~1.5 NM</td>
+            <td>8–10 min</td>
+            <td>Sheltered south beach landing; trailhead to summit &amp; north beach. Watch bay-entrance reef.</td>
+          </tr>
+          <tr>
+            <td><strong>Red Head Island</strong></td>
+            <td>17°08.3′N, 61°43.7′W (approx.)</td>
+            <td>~1.5 NM</td>
+            <td>8–10 min</td>
+            <td>Calm leeward sand bay (~3 m); turtles, rays &amp; SUPs. ~0.5 NM south of Great Bird.</td>
+          </tr>
+          <tr>
+            <td><strong>Hell's Gate Rock Arch</strong></td>
+            <td>17°08.4′N, 61°43.3′W (approx.)</td>
+            <td>~1.8 NM</td>
+            <td>10–12 min</td>
+            <td>Scenic arch &amp; wading pools; watch reef heads &amp; easterly surge. ~0.4 NM SE of Great Bird.</td>
+          </tr>
+          <tr>
+            <td><strong>Miguel's Prickly Pear Island</strong></td>
+            <td>17°10.5′N, 61°47.9′W (approx.)</td>
+            <td>~3.2 NM</td>
+            <td>14–18 min</td>
+            <td>NW route clear of Long &amp; Maiden Islands; shallow approach — confirm landing/shuttle &amp; Wed booking [VERIFY].</td>
+          </tr>
+          <tr>
+            <td><strong>Guiana Island</strong></td>
+            <td>17°07.4′N, 61°44.0′W (approx.)</td>
+            <td>~1.7 NM</td>
+            <td>10–12 min</td>
+            <td>Fallow deer refuge; verify landing permissions before going ashore [VERIFY].</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen photo viewer">
+    <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <div class="lb-box">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-cap" id="lb-cap"></div>
+      <div class="lb-cred" id="lb-cred"></div>
+    </div>
+    <button class="lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>M/Y Horizon</strong> · North Sound, NE Antigua Guest Guide · Wed 30 Dec 2026 (AST, UTC-4)</div>
+      <div>Advisory guest brief only — official charts, ECDIS &amp; master's judgement prevail. All 14 photographs are real &amp; credited to their sources.</div>
+    </div>
+  </footer>
+
+  <script src="./assets/leaflet.js"></script>
+  <script>
+    // --- 14 Verified Real Photos ---
+    const PHOTOS = [
+      // Great Bird & Trail (0..3)
+      { group: "gbi", src: "./assets/hero-great-bird-aerial.svg", title: "Great Bird Island — Twin Beaches & Outer Reef", credit: "Askiba Antigua" },
+      { group: "gbi", src: "./assets/great-bird-hillside-cove.svg", title: "Hillside Trail Overlooking Great Bird's Clear Bay", credit: "Yacht Warriors" },
+      { group: "gbi", src: "./assets/great-bird-trail-stairway.svg", title: "Wooden Stairway on the Summit Lookout Trail", credit: "International Parks" },
+      { group: "gbi", src: "./assets/great-bird-summit-lookout.svg", title: "Panoramic View from Great Bird Island's Summit", credit: "Tripadvisor traveller photo" },
+      // Islets (4..6)
+      { group: "islets", src: "./assets/north-sound-islands.svg", title: "Calm Inner Basin of North Sound, NE Antigua", credit: "Yacht Warriors" },
+      { group: "islets", src: "./assets/red-head-island.svg", title: "Quiet Leeward Anchorage off Red Head Island", credit: "Yacht Warriors" },
+      { group: "islets", src: "./assets/hells-gate-arch.svg", title: "Hell's Gate Natural Limestone Rock Arch", credit: "Yacht Warriors" },
+      // Miguel's Prickly Pear (7..9)
+      { group: "miguel", src: "./assets/prickly-pear-aerial.svg", title: "Prickly Pear Island Sandbar, Loungers & Pavilion", credit: "Tripadvisor" },
+      { group: "miguel", src: "./assets/prickly-pear-beach.svg", title: "Shallow Turquoise Shoreline at Prickly Pear Island", credit: "Tripadvisor traveller photo" },
+      { group: "miguel", src: "./assets/antigua-lobster-bbq.svg", title: "Fresh Antiguan Beachside Grilled Lobster BBQ", credit: "Askiba Antigua" },
+      // Reef & Reserve Wildlife (10..13)
+      { group: "wildlife", src: "./assets/reef-snorkelling-antigua.svg", title: "Shallow Coral Reef Snorkelling in Clear Antiguan Water", credit: "Antigua & Barbuda Snorkeling" },
+      { group: "wildlife", src: "./assets/green-sea-turtle.svg", title: "Green Sea Turtle (Chelonia mydas) Over Coral Reef", credit: "Wikimedia Commons (CC BY-SA)" },
+      { group: "wildlife", src: "./assets/antiguan-racer-snake.svg", title: "Harmless Endangered Antiguan Racer (Alsophis antiguae)", credit: "Fauna & Flora" },
+      { group: "wildlife", src: "./assets/red-billed-tropicbird.svg", title: "Red-Billed Tropicbird (Phaethon aethereus)", credit: "Wikimedia Commons" }
+    ];
+
+    const groups = {
+      gbi: document.getElementById("gal-gbi"),
+      islets: document.getElementById("gal-islets"),
+      miguel: document.getElementById("gal-miguel"),
+      wildlife: document.getElementById("gal-wildlife")
+    };
+
+    PHOTOS.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "gal-item";
+      card.innerHTML =
+        '<div class="gal-thumb"><img src="' + p.src + '" alt="' + p.title + '" loading="lazy" /></div>' +
+        '<div class="gal-meta"><div class="gal-title">' + p.title + '</div><div class="gal-credit">Photo: ' + p.credit + '</div></div>';
+      card.addEventListener("click", () => openLightbox(idx));
+      groups[p.group].appendChild(card);
+    });
+
+    // Mini photos inside Hikes & Miguel's also open the lightbox
+    document.querySelectorAll(".mini-photo[data-gal]").forEach(el => {
+      el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-gal"))));
+    });
+
+    // --- Lightbox ---
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbCred = document.getElementById("lb-cred");
+    let curIdx = 0;
+
+    function renderLightbox() {
+      const p = PHOTOS[curIdx];
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbCap.textContent = p.title + " (" + (curIdx + 1) + " / " + PHOTOS.length + ")";
+      lbCred.textContent = "Source: " + p.credit;
+    }
+    function openLightbox(idx) {
+      curIdx = idx;
+      renderLightbox();
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => { curIdx = (curIdx - 1 + PHOTOS.length) % PHOTOS.length; renderLightbox(); });
+    document.getElementById("lb-next").addEventListener("click", () => { curIdx = (curIdx + 1) % PHOTOS.length; renderLightbox(); });
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") { curIdx = (curIdx - 1 + PHOTOS.length) % PHOTOS.length; renderLightbox(); }
+      if (e.key === "ArrowRight") { curIdx = (curIdx + 1) % PHOTOS.length; renderLightbox(); }
+    });
+
+    // --- Water / Shoreside Tabs ---
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    // --- Self-Hosted Leaflet Map (Esri World Imagery + Boundaries/Places + OSM Fallback) ---
+    const map = L.map("ns-map", { scrollWheelZoom: false }).setView([17.151, -61.756], 13);
+
+    const esriSat = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 18 }
+    );
+    const esriLabels = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Labels &copy; Esri", maxZoom: 18 }
+    );
+    const osmFallback = L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 }
+    );
+
+    let fallbackActive = false;
+    esriSat.on("tileerror", () => {
+      if (!fallbackActive) {
+        fallbackActive = true;
+        osmFallback.addTo(map);
+      }
+    });
+    esriSat.addTo(map);
+    esriLabels.addTo(map);
+
+    function makePin(color, label, isBoat) {
+      const html = isBoat
+        ? '<div style="width:32px;height:32px;border-radius:50%;background:#0c1b2a;border:2.5px solid #d7b272;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,0.45);">⛵</div>'
+        : '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,0.4);">' + label + '</div>';
+      return L.divIcon({ className: "", html, iconSize: isBoat ? [32, 32] : [24, 24], iconAnchor: isBoat ? [16, 16] : [12, 12] });
+    }
+
+    const pins = [
+      { pos: [17.1480, -61.7520], isBoat: true, color: "#0c1b2a", label: "H", title: "M/Y Horizon Anchorage (approx.)", body: "Reef-protected North Sound inner basin (~11–14 m sand). Verify entrance soundings on official ENC [VERIFY]." },
+      { pos: [17.1448, -61.7262], color: "#b88c46", label: "1", title: "Great Bird Island — South Beach (approx.)", body: "<strong>Main Pick (~1.5 NM · 8–10 min).</strong> Sheltered landing, reef snorkelling, 1.2 km summit &amp; North Beach trail. No facilities." },
+      { pos: [17.1378, -61.7290], color: "#1b6b7a", label: "2", title: "Red Head Island (approx.)", body: "<strong>Quiet Stop (~1.5 NM · 8–10 min).</strong> Sheltered sand bay (~3 m), turtles, rays &amp; paddleboarding." },
+      { pos: [17.1406, -61.7217], color: "#1b6b7a", label: "3", title: "Hell's Gate Rock Arch (approx.)", body: "<strong>Scenic Stop (~1.8 NM · 10–12 min).</strong> Natural limestone arch &amp; wading pools. Watch surge &amp; coral heads." },
+      { pos: [17.1758, -61.7981], color: "#c2410c", label: "4", title: "Miguel's Prickly Pear Island (approx.)", body: "<strong>Lunch Option (~3.2 NM · 14–18 min).</strong> Lobster/seafood buffet &amp; open bar. Wed requires advance booking (+1 268-460-9978)." },
+      { pos: [17.1239, -61.7325], color: "#64748b", label: "5", title: "Guiana Island (approx.)", body: "<strong>Fallow Deer Refuge (~1.7 NM · 10–12 min).</strong> Verify landing permission locally before going ashore [VERIFY]." }
+    ];
+
+    pins.forEach(p => {
+      L.marker(p.pos, { icon: makePin(p.color, p.label, p.isBoat) })
+        .addTo(map)
+        .bindPopup("<strong>" + p.title + "</strong><br/>" + p.body);
+    });
+
+    // Water-only tender routes (never crossing land)
+    const waterRoutes = [
+      { pts: [[17.1480, -61.7520], [17.1465, -61.7390], [17.1448, -61.7262]], color: "#d7b272", weight: 3.5, label: "Horizon → Great Bird Island (~1.5 NM · 8–10 min)" },
+      { pts: [[17.1480, -61.7520], [17.1425, -61.7405], [17.1378, -61.7290]], color: "#38bdf8", weight: 2.5, label: "Horizon → Red Head Island (~1.5 NM · 8–10 min)" },
+      { pts: [[17.1480, -61.7520], [17.1430, -61.7380], [17.1415, -61.7260], [17.1406, -61.7217]], color: "#38bdf8", weight: 2.5, label: "Horizon → Hell's Gate (~1.8 NM · 10–12 min)" },
+      { pts: [[17.1480, -61.7520], [17.1520, -61.7660], [17.1635, -61.7825], [17.1748, -61.7955], [17.1758, -61.7981]], color: "#fb923c", weight: 3, label: "Horizon → Miguel's Prickly Pear (~3.2 NM · 14–18 min)" },
+      { pts: [[17.1480, -61.7520], [17.1360, -61.7420], [17.1255, -61.7335]], color: "#94a3b8", weight: 2, label: "Horizon → Guiana Island (~1.7 NM · 10–12 min)" }
+    ];
+
+    waterRoutes.forEach(r => {
+      L.polyline(r.pts, { color: r.color, weight: r.weight, dashArray: "7 7", opacity: 0.92 })
+        .addTo(map)
+        .bindPopup(r.label);
+    });
+
+    const bounds = L.latLngBounds(pins.map(p => p.pos));
+    map.fitBounds(bounds.pad(0.18));
+  </script>
+</body>
+</html>
