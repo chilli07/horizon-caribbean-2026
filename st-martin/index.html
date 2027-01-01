@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>⚓</text></svg>" />
+  <title>Ashore in St Martin — Simpson Bay, Marigot & Grand Case | M/Y Horizon Guest Guide</title>
+  <meta name="description" content="M/Y Horizon's guest guide for St Martin / Sint Maarten on New Year's Day, Fri 1 Jan 2027: Simpson Bay, Marigot Bay and Grand Case — restaurants, beach clubs, shopping, what's open today, tender landings and real photos." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ashore in St Martin — Simpson Bay, Marigot & Grand Case | M/Y Horizon Guest Guide" />
+  <meta property="og:description" content="Three anchorage options for Fri 1 Jan 2027: restaurants, beach clubs, shopping, New Year's Day opening status, tender landings and real photos." />
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/st-martin/" />
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/5/52/Grand_Case_Bay_(6543998263).jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/leaflet.css" />
+
+<style>
+    :root {
+      --navy: #0c1b2a;
+      --navy-soft: #162b42;
+      --cream: #faf7f2;
+      --card: #ffffff;
+      --sand: #efe8dc;
+      --gold: #b88c46;
+      --gold-light: #d7b272;
+      --teal: #1b6b7a;
+      --ink: #1e293b;
+      --muted: #5a6778;
+      --border: #e6dfd3;
+      --warn-bg: #fff8eb;
+      --warn-border: #e7c27d;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(12, 27, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      max-height: 780px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: brightness(0.76) saturate(1.06);
+      transform: scale(1.01);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,27,42,0.28) 0%, rgba(12,27,42,0.18) 38%, rgba(12,27,42,0.88) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: rgba(255,255,255,0.9);
+      max-width: 680px;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+    }
+    .hero-credit {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      z-index: 3;
+      font-size: 11px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* Sticky Pill Nav */
+    .subnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .subnav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: all 0.18s ease;
+    }
+    .subnav a:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 72px;
+    }
+    section {
+      padding: 44px 0 12px;
+      scroll-margin-top: 64px;
+    }
+    .sec-eyebrow {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(25px, 3.2vw, 34px);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .lead-p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-featured {
+      border-top: 4px solid var(--gold);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .badge-gold {
+      background: rgba(184, 140, 70, 0.16);
+      color: #825d22;
+    }
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-teal {
+      background: rgba(27, 107, 122, 0.12);
+      color: var(--teal);
+    }
+
+    .kv-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .kv-list li {
+      font-size: 14px;
+      color: var(--ink);
+      padding-left: 16px;
+      position: relative;
+    }
+    .kv-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Stat strip for Hikes */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    @media (max-width: 720px) {
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Mini photo strip inside sections */
+    .mini-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 680px) {
+      .mini-photos { grid-template-columns: 1fr; }
+    }
+    .mini-photo {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+      background: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .mini-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .mini-photo:hover img { transform: scale(1.04); }
+    .mini-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px 10px 8px;
+      background: linear-gradient(transparent, rgba(12,27,42,0.82));
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    /* Menu Styling (Orchid Bay aesthetic) */
+    .menu-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .menu-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .menu-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 780px) {
+      .menu-cols { grid-template-columns: 1fr; }
+    }
+    .menu-group h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: var(--navy);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--sand);
+      margin-bottom: 12px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item strong { color: var(--navy); font-weight: 600; }
+    .menu-item span.note { color: var(--muted); font-size: 13px; display: block; }
+    .menu-tag {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      font-size: 14px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: #5c3d0e;
+    }
+    .callout strong { color: #3f2806; }
+
+    /* Interactive Tabs (Water / Shoreside) */
+    .tab-bar {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--sand);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(12,27,42,0.18);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Photo Gallery */
+    .gal-subhead {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      color: var(--navy);
+      margin: 24px 0 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .gal-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(12,27,42,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gal-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(12,27,42,0.11);
+    }
+    .gal-thumb {
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .gal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gal-meta {
+      padding: 10px 12px 12px;
+    }
+    .gal-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .gal-credit {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Map & Tender Table */
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--navy);
+    }
+    #sm-map {
+      width: 100%;
+      height: 460px;
+    }
+    @media (max-width: 680px) {
+      #sm-map { height: 360px; }
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tender-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      font-size: 13.5px;
+    }
+    .tender-table th, .tender-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tender-table th {
+      background: var(--sand);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .tender-table tr:last-child td { border-bottom: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 16, 26, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      text-align: center;
+    }
+    .lb-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .lb-cap {
+      color: #fff;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+    .lb-cred {
+      color: rgba(255,255,255,0.68);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: fixed;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--navy);
+      color: rgba(255,255,255,0.76);
+      padding: 28px 24px;
+      font-size: 12.5px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    footer strong { color: var(--gold-light); }
+  
+    /* ---- St Martin additions ---- */
+    .view { display: none; }
+    .view.active { display: block; }
+    .subnav a.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .opt-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    @media (max-width: 900px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+    .opt-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(12,27,42,.14); }
+    .opt-card .opt-img { aspect-ratio: 16/10; overflow: hidden; background: var(--navy); position: relative; }
+    .opt-card .opt-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .opt-card .opt-side { position: absolute; left: 12px; top: 12px; background: rgba(12,27,42,.78); color: #fff; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .opt-card .opt-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .opt-card h3 { margin: 0; font-size: 23px; }
+    .opt-card p { font-size: 14px; color: var(--muted); }
+    .opt-card .opt-cta { margin-top: auto; display: inline-block; align-self: flex-start; background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 600; padding: 9px 16px; border-radius: 999px; }
+    .today-line { font-size: 13.5px; color: var(--ink); }
+    .today-line strong { color: var(--navy); }
+
+    .status { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: normal; line-height: 1.35; }
+    .st-open { background: #dcf5e7; color: #146c3a; }
+    .st-closed { background: #fde2e1; color: #9f1d1d; }
+    .st-unk { background: #fef3c7; color: #92400e; }
+    .st-partial { background: #e0f2fe; color: #075985; }
+
+    .vtable-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--card); }
+    table.vtable { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    table.vtable th, table.vtable td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.vtable th { background: var(--sand); color: var(--navy); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+    table.vtable tr:last-child td { border-bottom: none; }
+    table.vtable td a { color: var(--teal); font-weight: 500; }
+    .src { font-size: 12px; color: var(--muted); }
+    .src a { color: var(--teal); }
+
+    .photo-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 6px 0 22px; }
+    @media (max-width: 720px) { .photo-row { grid-template-columns: 1fr; } }
+    .photo-row figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .photo-row a.ph { display: block; aspect-ratio: 16/10; overflow: hidden; background: var(--navy); }
+    .photo-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-row figcaption { padding: 9px 12px 11px; font-size: 12.5px; color: var(--navy); font-weight: 600; }
+    .photo-row figcaption span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .photo-row figcaption a { color: var(--teal); }
+
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+    .subtab { border: 1px solid var(--border); background: var(--card); color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+    .subtab[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    .landing { border-left: 4px solid var(--teal); }
+    .anchor-note { border-left: 4px solid var(--gold); }
+    .callout.alert { background: #fff1f0; border-color: #f1a9a0; }
+    .back-home { display: inline-block; margin-top: 22px; font-size: 13.5px; color: var(--teal); text-decoration: none; font-weight: 600; }
+    .gal-item { cursor: pointer; }
+    .gal-item a.src-link { color: var(--teal); text-decoration: none; }
+    .lb-cred a { color: var(--gold-light); }
+    .legend-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .cmp td, .cmp th { font-size: 13px; }
+    @media (max-width: 680px) {
+      .hero { min-height: 62vh; }
+      main { padding: 12px 16px 56px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-bg" src="./assets/grand-case-beach.svg" alt="Grand Case beach and bay, Saint-Martin" />
+    <div class="hero-inner">
+      <div class="eyebrow">M/Y Horizon · St Martin / Sint Maarten · Fri 1 Jan 2027 · New Year's Day</div>
+      <h1>Ashore in St Martin</h1>
+      <p class="hero-sub">
+        Three anchorage options for today: Simpson Bay on the Dutch side, Marigot Bay and Grand Case on the French side. What is around each one, what is open on New Year's Day, and where the tender lands.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">⚓ 3 anchorage options</span>
+        <span class="chip">🌬️ S–SSE wind 9–12 kn today</span>
+        <span class="chip">🌊 Waves about 0.7–0.8 m</span>
+        <span class="chip">🎆 Marigot fireworks 21:00 AST</span>
+        <span class="chip">📷 33 real photographs</span>
+      </div>
+    </div>
+    <div class="hero-credit">Hero photo: About SXM</div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav class="subnav" aria-label="Page sections">
+    <div class="subnav-inner">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#simpson" data-view="simpson">Simpson Bay</a>
+      <a href="#marigot" data-view="marigot">Marigot</a>
+      <a href="#grandcase" data-view="grandcase">Grand Case</a>
+      <a href="#today" data-view="home">Open today</a>
+      <a href="#map" data-view="home">Anchorages map</a>
+      <a href="#gallery" data-view="home">Gallery</a>
+    </div>
+  </nav>
+
+  <main>
+
+  <!-- ======================= HOME ======================= -->
+  <div class="view active" id="view-home">
+
+    <section id="home">
+      <div class="sec-eyebrow">Choose an anchorage · Fri 1 Jan 2027</div>
+      <h2>Three Places Horizon Could Anchor Today</h2>
+      <p class="lead-p">
+        Tap an anchorage to see its restaurants, beach clubs, shopping, things to do, New Year's Day opening status, water activities and tender landing. One tap from here.
+      </p>
+
+      <div class="opt-grid">
+        <a class="opt-card" href="#simpson" data-view="simpson">
+          <div class="opt-img"><img src="./assets/simpson-bay-beach.svg" alt="Simpson Bay Beach, Sint Maarten" /><span class="opt-side">Dutch side</span></div>
+          <div class="opt-body">
+            <h3>Simpson Bay</h3>
+            <p>Open bay south of Simpson Bay Beach, outside the lagoon. Beach clubs along the sand, Kim Sha Beach, Maho and the airport beach.</p>
+            <p class="today-line"><strong>Open today:</strong> K Like Karakter from 12:00, Buccaneer Beach Bar New Year's dive from 13:00.</p>
+            <span class="opt-cta">See Simpson Bay →</span>
+          </div>
+        </a>
+        <a class="opt-card" href="#marigot" data-view="marigot">
+          <div class="opt-img"><img src="./assets/marigot-bay-from-fort-louis.svg" alt="Marigot Bay seen from Fort Louis" /><span class="opt-side">French side</span></div>
+          <div class="opt-body">
+            <h3>Marigot Bay</h3>
+            <p>Off the Marigot waterfront, Fort Louis and Marina Fort Louis. French capital, market, marina restaurants, Friar's Bay and Nettle Bay nearby.</p>
+            <p class="today-line"><strong>Today:</strong> no venue has published New Year's Day hours. Fireworks off the Marigot seafront at 21:00.</p>
+            <span class="opt-cta">See Marigot →</span>
+          </div>
+        </a>
+        <a class="opt-card" href="#grandcase" data-view="grandcase">
+          <div class="opt-img"><img src="./assets/grand-case-beach.svg" alt="Grand Case beach, Saint-Martin" /><span class="opt-side">French side</span></div>
+          <div class="opt-body">
+            <h3>Grand Case</h3>
+            <p>The gourmet village on the north-west coast: a reef-protected beach, beach restaurants, Creole lolos and fine dining along one boulevard.</p>
+            <p class="today-line"><strong>Open today:</strong> Rainbow Café New Year's Day party from 18:00. Daytime hours not published.</p>
+            <span class="opt-cta">See Grand Case →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="today">
+      <div class="sec-eyebrow">New Year's Day · checked Fri 1 Jan 2027, 07:50 AST (11:50 UTC)</div>
+      <h2>Open Today, and the Day's Conditions</h2>
+
+      <div class="callout alert">
+        <strong>Marigot Bay tonight:</strong> the Port of Saint-Martin (notice of 31 Dec 2026) prohibits anchoring and navigation within 150 m of the fireworks firing pontoon in Baie de Marigot from <strong>Fri 1 Jan 07:00 to Sat 2 Jan 07:00 AST</strong>. The display is at 21:00 and lasts about 10 minutes. The port names Baie de la Potence at Galisbay as the temporary anchorage. The pontoon's exact position is not given in the notice <strong>[VERIFY with Port de Marigot, VHF 16]</strong>. The Grand Case exclusion ran from 31 Dec 12:00 to 1 Jan 06:00 and has ended.
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <h3>Confirmed open on 1 Jan</h3>
+          <ul class="kv-list">
+            <li><strong>K Like Karakter Beach Club, Simpson Bay Beach:</strong> New Year's Day Celebration, 12:00–19:00, DJs. Tables and beach chairs by reservation. (About SXM event listing; The Daily Herald, 31 Dec 2026)</li>
+            <li><strong>Buccaneer Beach Bar, Kim Sha Beach, Simpson Bay:</strong> Nieuwjaarsduik New Year's dive, 13:00–18:00, DJ Jason Miro. Live music with Connis &amp; Friends at 17:00. (About SXM; The Daily Herald, 31 Dec 2026)</li>
+            <li><strong>Rainbow Café, Grand Case:</strong> New Year's Day party with HUGEL, 18:00–02:00, 18+. Tickets from €100 via Shotgun; tables +590 690 88 84 44. Daytime hours for today not stated. (About SXM; The Daily Herald, 31 Dec 2026)</li>
+            <li><strong>Evening events listed for Fri 1 Jan</strong> (The Daily Herald, 31 Dec 2026): Tortuga, Maho Beach, 18:30; Pineapple Pete, Simpson Bay (Welfare Road, lagoon side), 18:30–21:30; Topper's, Cole Bay lagoon, karaoke 20:00; Nowhere Special, Simpson Bay lagoon, 21:00.</li>
+            <li><strong>Marigot seafront:</strong> Collectivity New Year's fireworks at 21:00, with DJs. (Faxinfo, 31 Dec 2026)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Shops on New Year's Day</h3>
+          <ul class="kv-list">
+            <li><strong>Dutch side:</strong> 1 Jan 2027 is an official public holiday. Under the Shop Closure Ordinance, businesses generally must close on public holidays. An exemption lets shops in a designated part of <strong>Philipsburg</strong> open 06:00–18:30 because cruise ships are in port. Outside that zone, ordinary shops are still expected to stay closed. Bars, restaurants, hotels, pharmacies (medicines), petrol stations, bakeries, and stores in hotels, at the airport and on harbour premises may operate. (The Daily Herald, 21 Oct 2026; About SXM, 18 Nov 2026)</li>
+            <li><strong>Simpson Bay / Maho shops:</strong> outside the Philipsburg zone, so expected closed today. Individual shops not checked.</li>
+            <li><strong>French side (Marigot, Grand Case):</strong> 1 Jan is a public holiday (Jour de l'An). No source found today that states whether Marigot or Grand Case shops open. <strong>1 Jan hours unconfirmed, call ahead.</strong> The Marigot market is normally closed on Sundays; today is a Friday, and the big market days are Wednesday and Saturday (About SXM).</li>
+            <li><strong>Marina Fort Louis office:</strong> Sundays and public holidays 08:00–12:00 (Marina Fort Louis services page).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>Weather &amp; Sea Today — Fri 1 Jan 2027</h3>
+        <p class="src" style="margin-bottom:10px;">Open-Meteo: ECMWF IFS 0.25° and NOAA GFS for wind; Open-Meteo Marine for waves. Fetched 1 Jan 2027, 07:51 AST (11:51 UTC). Not PredictWind: check the bridge's PredictWind Professional GRIB before choosing the anchorage.</p>
+        <div class="stat-strip">
+          <div class="stat-box"><div class="stat-label">Wind 08:00–16:00</div><div class="stat-val">9–12 kn S–SSE</div></div>
+          <div class="stat-box"><div class="stat-label">Gusts</div><div class="stat-val">to 16 kn</div></div>
+          <div class="stat-box"><div class="stat-label">Waves</div><div class="stat-val">0.7–0.8 m from E</div></div>
+          <div class="stat-box"><div class="stat-label">Sunrise / Sunset</div><div class="stat-val">06:43 / 17:47</div></div>
+        </div>
+        <ul class="kv-list">
+          <li><strong>Wind:</strong> from about 160°T at 08:00, veering to about 185–190°T by 14:00–16:00, easing to 6–7 kn from the SSW by 21:00. ECMWF and GFS agree within about 2 kn.</li>
+          <li><strong>Swell:</strong> about 0.4 m from the NE (040–065°T), period 6–9 s. Total waves about 0.7–0.8 m from the east in the morning, easing to about 0.65 m by evening.</li>
+          <li><strong>Rain:</strong> none forecast through the day.</li>
+          <li><strong>What it means:</strong> a south to south-easterly wind blows onshore at Simpson Bay, which faces south. At Marigot and Grand Case, on the north-west coast, the same wind blows offshore. Model grids are coarse and do not show the sea inside each bay <strong>[VERIFY on the bridge]</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="vtable-wrap" style="margin-top:20px;">
+        <table class="vtable cmp">
+          <thead><tr><th>Option</th><th>Open today (confirmed)</th><th>Wind today</th><th>Best tender landing</th><th>Watch</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Simpson Bay</strong></td><td>Karakter from 12:00; Buccaneer from 13:00</td><td>S–SSE, onshore</td><td>Beach landing on Simpson Bay Beach <strong>[VERIFY surf]</strong></td><td>Onshore wind and chop for beach landings</td></tr>
+            <tr><td><strong>Marigot Bay</strong></td><td>None confirmed; fireworks 21:00</td><td>S–SSE, offshore</td><td>Marina Fort Louis dock <strong>[VERIFY dinghy permission]</strong></td><td>150 m fireworks exclusion until Sat 07:00</td></tr>
+            <tr><td><strong>Grand Case</strong></td><td>Rainbow Café from 18:00</td><td>S–SSE, offshore</td><td>Public dinghy pontoon <strong>[VERIFY]</strong>, or the beach</td><td>Reef in the bay; no lifeguard</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map">
+      <div class="sec-eyebrow">Anchorages &amp; Tender Landings</div>
+      <h2>Where Horizon Would Anchor</h2>
+      <p class="lead-p">All pins are <strong>approximate</strong>. Advisory only: official ENC charts, ECDIS and the master's judgement prevail. Anchoring minimum depth 6.15 m (3.15 m draft + 3.0 m under-keel clearance). Depths at all three anchorages are unverified <strong>[VERIFY on ENC]</strong>.</p>
+      <div class="map-wrap">
+        <div id="sm-map" aria-label="Map of St Martin showing the three anchorage options"></div>
+        <div class="map-legend">
+          <span><i class="leg-dot" style="background:#0c1b2a;border:2px solid #d7b272;"></i>Where Horizon would anchor (approx.)</span>
+          <span><i class="leg-dot" style="background:#1b6b7a;"></i>Tender landing (approx.)</span>
+          <span><i class="leg-dot" style="background:#c2410c;"></i>Beach clubs, restaurants, sights (approx.)</span>
+        </div>
+      </div>
+      <p class="legend-note">Simpson Bay and Marigot anchorage centres from Horizon's anchorage file (OpenStreetMap bay outlines). Grand Case anchorage placed in Baie de Grand Case off the village beach (OpenStreetMap).</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="sec-eyebrow">Photo Gallery · 33 real photographs</div>
+      <h2>Simpson Bay, Marigot &amp; Grand Case</h2>
+      <p class="lead-p">Tap a photograph to see it full screen. Each photo credit links to its source.</p>
+      <h3 class="gal-subhead">Simpson Bay &amp; the Dutch south-west coast</h3>
+      <div class="gallery-grid" id="gal-simpson"></div>
+      <h3 class="gal-subhead">Marigot &amp; the nearby beaches</h3>
+      <div class="gallery-grid" id="gal-marigot"></div>
+      <h3 class="gal-subhead">Grand Case</h3>
+      <div class="gallery-grid" id="gal-grandcase"></div>
+    </section>
+
+    <!-- MARINE LIFE -->
+    <section id="marine">
+      <div class="sec-eyebrow">Marine Life &amp; Safety · all three anchorages</div>
+      <h2>What's in the Water</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Marine life, sharks &amp; jellyfish</h3>
+          <ul class="kv-list">
+            <li><strong>Normally seen:</strong> reef fish, sea turtles, rays, conch and lobster. The Dutch side's Man of War Shoal Marine Park, south of Philipsburg, lists sharks, sea turtles, rays, reef fish, lobster and conch (Nature Foundation Sint Maarten).</li>
+            <li><strong>Sharks:</strong> reef, tiger and nurse sharks live in Sint Maarten waters (Nature Foundation). On 10 Dec 2020 a swimmer died after a tiger shark attack about 150 m off the shore at Baie Orientale (Orient Bay), on the east coast (Le 97150, 13 Oct 2026). No incident at Simpson Bay, Marigot or Grand Case was found. Avoid swimming in murky water, and at dawn or dusk.</li>
+            <li><strong>Jellyfish:</strong> jellyfish pass through local waters from time to time. The Sint Maarten Nature Foundation recorded box jellyfish ("sea wasps") stings in May 2019 and said they can be fairly common at that time of year (SMN News, 31 May 2019). Wear a rash guard if jellyfish are reported.</li>
+            <li><strong>Other hazards:</strong> sea urchins on shallow rocky shorelines, so wear water shoes near rocks. No lifeguards on Simpson Bay Beach, Grand Case beach or the nearby coves (About SXM).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Currents, tides &amp; guests' main concern</h3>
+          <ul class="kv-list">
+            <li><strong>Currents &amp; tides:</strong> Caribbean tidal range is small. Today's sea is modest (waves about 0.7–0.8 m), but a southerly wind pushes chop onto south-facing shores such as Simpson Bay. <strong>[VERIFY]</strong> local conditions from the tender before swimming.</li>
+            <li><strong>Guests' main concern:</strong> sharks, after the 2020 Orient Bay attack. Reassure guests that attacks are rare, and keep swimming to clear water near the tender.</li>
+            <li><strong>Maho Beach:</strong> never stand behind the airport fence during a take-off. The jet blast can throw people onto the road and has caused a fatal accident (About SXM).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================= SIMPSON BAY ======================= -->
+  <div class="view" id="view-simpson">
+    <section>
+      <div class="sec-eyebrow">Option 1 · Dutch side · outside the lagoon</div>
+      <h2>Simpson Bay</h2>
+      <p class="lead-p">The open bay south of Simpson Bay Beach, where yachts anchor outside the Simpson Bay bridge. Horizon cannot pass the bridge into the lagoon. Beach clubs line Simpson Bay Beach; Kim Sha Beach, Maho and Mullet Bay are close by road or tender.</p>
+
+      <div class="photo-row">
+        <figure><a class="ph" href="https://about-sxm.com/discover/beach-de-simpson-bay/" target="_blank" rel="noopener"><img src="./assets/simpson-bay-beach.svg" alt="Simpson Bay Beach" loading="lazy" /></a><figcaption>Simpson Bay Beach, looking along the sand<span>Photo: <a href="https://about-sxm.com/discover/beach-de-simpson-bay/" target="_blank" rel="noopener">About SXM</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Simpson_Bay_from_Buccaneer_Beach_Bar,_St_Maarten,_Oct_2014_(15707275341).svg" target="_blank" rel="noopener"><img src="./assets/simpson-bay-from-kim-sha.svg" alt="Simpson Bay seen from Buccaneer Beach Bar" loading="lazy" /></a><figcaption>Simpson Bay from Buccaneer Beach Bar, Kim Sha<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Simpson_Bay_from_Buccaneer_Beach_Bar,_St_Maarten,_Oct_2014_(15707275341).svg" target="_blank" rel="noopener">alljengi, Wikimedia Commons, CC BY-SA 2.0</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Simpson_Bay_Beach_(6543951073).svg" target="_blank" rel="noopener"><img src="./assets/simpson-bay-beach-east.svg" alt="Simpson Bay Beach and rocky shore" loading="lazy" /></a><figcaption>Simpson Bay Beach and the rocky eastern shore<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Simpson_Bay_Beach_(6543951073).svg" target="_blank" rel="noopener">Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0</a></span></figcaption></figure>
+      </div>
+
+      <div class="grid-2">
+        <div class="card anchor-note">
+          <span class="badge badge-gold">Where Horizon would anchor</span>
+          <h3>Simpson Bay anchorage (approx.)</h3>
+          <ul class="kv-list">
+            <li><strong>Position:</strong> about 18.032°N, 63.105°W, in the open bay south of Simpson Bay Beach (approx., Horizon anchorage file).</li>
+            <li><strong>Depth, holding, swing room:</strong> not verified for a 60.5 m yacht <strong>[VERIFY on ENC]</strong>. Minimum anchoring depth 6.15 m.</li>
+            <li><strong>Today:</strong> wind S–SSE 9–12 kn, onshore here. Expect some chop and roll <strong>[VERIFY on arrival]</strong>.</li>
+            <li><strong>Fees:</strong> Sint Maarten charges clearance fees, and a fee is charged for vessels staying at anchor (SMMTA clearance page). Amount for Horizon <strong>[VERIFY with agent]</strong>.</li>
+          </ul>
+        </div>
+        <div class="card landing">
+          <span class="badge badge-teal">Tender landing</span>
+          <h3>Best landing: Simpson Bay Beach</h3>
+          <ul class="kv-list">
+            <li><strong>Best option:</strong> beach landing on Simpson Bay Beach in front of the beach clubs (Karakter, Babacool, Mary's Boon). Sand beach; About SXM notes the water gets deep quickly off this beach. Whether a tender may land and be left on the beach <strong>[VERIFY]</strong>.</li>
+            <li><strong>Today:</strong> the S–SSE wind is onshore, so check surf at the beach before landing guests <strong>[VERIFY]</strong>.</li>
+            <li><strong>Kim Sha Beach:</strong> the small town beach at the east end, with Buccaneer Beach Bar. Beach landing <strong>[VERIFY surf and space]</strong>.</li>
+            <li><strong>Docks:</strong> the lagoon docks (Sint Maarten Yacht Club, Nowhere Special, the public dinghy dock) are inside the Simpson Bay bridge. Whether the tender can pass the bridge, and at which opening times, <strong>[VERIFY]</strong>. The Police Dock at the bridge channel is for clearance visits only and must not be left unattended (SMMTA). Bridge opening times today <strong>[VERIFY]</strong>.</li>
+            <li><strong>Permission / booking:</strong> no tender permit found for the beach. Beach club tables and chairs at Karakter can be reserved with the club.</li>
+            <li><strong>Fallback:</strong> if surf makes the beach landing wet or unsafe, land guests at a calmer spot and continue by taxi <strong>[VERIFY taxi rank]</strong>, or move to Marigot or Grand Case, where the wind is offshore today.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Simpson Bay · New Year's Day status</div>
+      <h2>Restaurants, Beach Clubs &amp; Shopping</h2>
+      <div class="vtable-wrap">
+        <table class="vtable">
+          <thead><tr><th>Place</th><th>What it is</th><th>Fri 1 Jan 2027</th><th>Usual hours (not holiday-checked)</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://karakterstmaarten.com/" target="_blank" rel="noopener"><strong>K Like Karakter</strong></a></td><td>Beach club &amp; restaurant, 121 Simpson Bay Road, Simpson Bay Beach</td><td><span class="status st-open">Open 1 Jan, 12:00–19:00</span><br/><span class="src">About SXM event listing; Daily Herald 31 Dec</span></td><td>Daily 10:00–23:00</td><td>+1 721 523 9983</td></tr>
+            <tr><td><a href="https://www.buccaneerbeachbar.com/" target="_blank" rel="noopener"><strong>Buccaneer Beach Bar</strong></a></td><td>Beach bar, 10 Billy Folly Road, Kim Sha Beach</td><td><span class="status st-open">Open 1 Jan, 13:00–18:00</span><br/><span class="src">About SXM event listing; live music 17:00, Daily Herald 31 Dec</span></td><td>Daily 07:30–23:00</td><td>+1 721 523 0401</td></tr>
+            <tr><td><a href="https://about-sxm.com/pineapple-pete/" target="_blank" rel="noopener"><strong>Pineapple Pete</strong></a></td><td>Restaurant &amp; bar, Welfare Road 56, Simpson Bay (lagoon side, by road)</td><td><span class="status st-partial">Open 1 Jan evening, 18:30–21:30</span><br/><span class="src">Daily Herald 31 Dec listing; daytime not stated</span></td><td>Fri 11:00–22:00</td><td>+1 721 544 6030</td></tr>
+            <tr><td><a href="https://tortugamaho.com/" target="_blank" rel="noopener"><strong>Tortuga Maho</strong></a></td><td>Beach bar, Maho Beach (planes)</td><td><span class="status st-partial">Open 1 Jan evening from 18:30</span><br/><span class="src">Daily Herald 31 Dec listing; daytime not stated</span></td><td>Daily 08:00–22:00</td><td>+1 721 522 6246</td></tr>
+            <tr><td><a href="https://marysboon.com/the-boon-restaurant/" target="_blank" rel="noopener"><strong>Mary's Boon</strong></a></td><td>Beach bar &amp; restaurant, west end of Simpson Bay Beach; breakfast from 07:00</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 07:00–22:00</td><td>+1 721 545 7000</td></tr>
+            <tr><td><a href="https://babacoolbeachclub.com/" target="_blank" rel="noopener"><strong>Babacool</strong></a></td><td>Beach club with pool, Simpson Bay Beach</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 10:00–20:00 (own site)</td><td>+1 721 523 8896</td></tr>
+            <tr><td><a href="https://about-sxm.com/kalatua-sxm/" target="_blank" rel="noopener"><strong>Kalatua</strong></a></td><td>Beach restaurant, Mullet Bay</td><td><span class="status st-unk">Reopening unconfirmed, call ahead</span><br/><span class="src">Temporarily closed after a partial fire announced 16 Nov 2026 (Access.sb, 25 Nov 2026); no reopening date found</span></td><td>—</td><td>+1 721 526 8005</td></tr>
+            <tr><td><strong>Simpson Bay / Maho shops</strong></td><td>Shops around Maho Village and the Simpson Bay strip</td><td><span class="status st-closed">Expected closed 1 Jan</span><br/><span class="src">Outside the Philipsburg exemption zone (Daily Herald 21 Oct 2026; About SXM 18 Nov 2026)</span></td><td>—</td><td>—</td></tr>
+            <tr><td><a href="https://about-sxm.com/discover/towns-neighborhoods/philipsburg/" target="_blank" rel="noopener"><strong>Front Street, Philipsburg</strong></a></td><td>Duty-free jewellery, watches, perfume, liquor; by road or taxi</td><td><span class="status st-partial">Shops in the designated area may open 06:00–18:30</span><br/><span class="src">TEATT exemption (Daily Herald 21 Oct 2026). Individual shops not checked</span></td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">"Usual hours" are the regular weekly hours listed by About SXM, checked 1 Jan 2027 about 07:50 AST (11:50 UTC). They do not confirm New Year's Day opening.</p>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Simpson Bay · activities</div>
+      <h2>Water &amp; Shoreside</h2>
+      <div class="subtabs" role="tablist">
+        <button class="subtab" role="tab" aria-selected="true" data-panel="sb-water">🌊 Water Activities &amp; Marine Safety</button>
+        <button class="subtab" role="tab" aria-selected="false" data-panel="sb-shore">🏝️ Shoreside</button>
+      </div>
+      <div class="subpanel active" id="sb-water">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Swimming, snorkelling &amp; toys</h3>
+            <ul class="kv-list">
+              <li><strong>Swimming:</strong> Simpson Bay Beach and Kim Sha Beach. No lifeguards (About SXM).</li>
+              <li><strong>Snorkelling:</strong> Mullet Bay, along the rocks (About SXM), a tender or taxi trip west.</li>
+              <li><strong>Paddleboard, kayak, Seabob, jet ski:</strong> operators and hire on 1 Jan <strong>[VERIFY]</strong>. Kalatua at Mullet Bay advertised Seabob, Fliteboard and kayaks, but its reopening is unconfirmed.</li>
+              <li><strong>Plane spotting:</strong> Maho Beach, by tender or taxi. Wide-body jets usually arrive between late morning and mid-afternoon (About SXM).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fishing</h3>
+            <ul class="kv-list">
+              <li><strong>Rules:</strong> Dutch-side recreational fishing rules and any permit for a visiting yacht were not confirmed today <strong>[VERIFY with the agent or Nature Foundation Sint Maarten]</strong>.</li>
+              <li><strong>Marine park:</strong> Man of War Shoal Marine Park lies south of Philipsburg, away from Simpson Bay (Nature Foundation).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="subpanel" id="sb-shore">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Beach clubs &amp; restaurants</h3>
+            <ul class="kv-list">
+              <li><strong>K Like Karakter</strong> and <strong>Babacool</strong> on Simpson Bay Beach; <strong>Mary's Boon</strong> at the quieter west end, sunbeds and umbrellas complimentary with a meal or drinks (About SXM).</li>
+              <li><strong>Buccaneer Beach Bar</strong> on Kim Sha Beach.</li>
+              <li><strong>Maho Village:</strong> bars and restaurants around Casino Royale, lively at night (About SXM).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Shopping, hotels &amp; sights</h3>
+            <ul class="kv-list">
+              <li><strong>Shopping:</strong> Maho Village and Simpson Bay shops, expected closed today. Front Street, Philipsburg, is the duty-free shopping street; shops in the designated area may open today.</li>
+              <li><strong>Hotels:</strong> Mary’s Boon Beach Resort, Simpson Bay Resort Marina &amp; Spa, The Morgan Resort &amp; Spa and Sonesta Maho Beach Resort (About SXM).</li>
+              <li><strong>Beaches nearby:</strong> Mullet Bay and Cupecoy (cliffs, sunset). Cupecoy is clothing-optional (About SXM).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="back-home" href="#home" data-view="home">← Back to the three options</a>
+    </section>
+  </div>
+
+  <!-- ======================= MARIGOT ======================= -->
+  <div class="view" id="view-marigot">
+    <section>
+      <div class="sec-eyebrow">Option 2 · French side</div>
+      <h2>Marigot Bay</h2>
+      <p class="lead-p">Off the Marigot waterfront and Marina Fort Louis, below Fort Louis. The French capital: waterfront market, marina restaurants and boutiques, with Friar's Bay and Nettle Bay close by.</p>
+
+      <div class="callout alert">
+        <strong>Today:</strong> anchoring and navigation are prohibited within 150 m of the fireworks firing pontoon in Baie de Marigot from Fri 1 Jan 07:00 to Sat 2 Jan 07:00 AST. Display at 21:00. Temporary anchorage named by the port: Baie de la Potence, Galisbay. Pontoon position <strong>[VERIFY with Port de Marigot]</strong>.
+      </div>
+
+      <div class="photo-row" style="margin-top:20px;">
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Fort_Louis_Marigot_View_(6546074117).svg" target="_blank" rel="noopener"><img src="./assets/marigot-bay-from-fort-louis.svg" alt="Marigot and the bay from Fort Louis" loading="lazy" /></a><figcaption>Marigot and the bay from Fort Louis<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Fort_Louis_Marigot_View_(6546074117).svg" target="_blank" rel="noopener">Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Fort_Louis_in_Saint-Martin.svg" target="_blank" rel="noopener"><img src="./assets/fort-louis-marigot.svg" alt="Fort Louis, Marigot" loading="lazy" /></a><figcaption>Fort Louis above Marigot<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Fort_Louis_in_Saint-Martin.svg" target="_blank" rel="noopener">Christine Warner Hawks, Wikimedia Commons, CC BY 2.0</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Marigot_Market_(16278947766).svg" target="_blank" rel="noopener"><img src="./assets/marigot-market.svg" alt="Marigot waterfront market" loading="lazy" /></a><figcaption>Marigot waterfront market<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Marigot_Market_(16278947766).svg" target="_blank" rel="noopener">Paul Sableman, Wikimedia Commons, CC BY 2.0</a></span></figcaption></figure>
+      </div>
+
+      <div class="grid-2">
+        <div class="card anchor-note">
+          <span class="badge badge-gold">Where Horizon would anchor</span>
+          <h3>Marigot Bay (approx.)</h3>
+          <ul class="kv-list">
+            <li><strong>Position:</strong> about 18.066°N, 63.093°W, off the waterfront (approx., Horizon anchorage file). OpenStreetMap marks small-craft anchorages at 18.060°N, 63.090°W and 18.066°N, 63.092°W.</li>
+            <li><strong>Depth, holding, swing room:</strong> not verified for 60.5 m <strong>[VERIFY on ENC]</strong>. Position to confirm with Port de Marigot.</li>
+            <li><strong>Today:</strong> keep outside the 150 m fireworks exclusion. Wind S–SSE, offshore here.</li>
+            <li><strong>Fees:</strong> the port lists an anchorage fee in Marigot Bay (Port de Marigot). Whether it applies to a private yacht of this size <strong>[VERIFY]</strong>.</li>
+          </ul>
+        </div>
+        <div class="card landing">
+          <span class="badge badge-teal">Tender landing</span>
+          <h3>Best landing: Marina Fort Louis dock</h3>
+          <ul class="kv-list">
+            <li><strong>Best option:</strong> the Marina Fort Louis dock, beside the market and below Fort Louis, inside the marina and out of any surf. The marina offers "VHF and dinghy assistance upon arrival" (Marina Fort Louis services page).</li>
+            <li><strong>Permission / fee:</strong> dinghy dock permission and any fee <strong>[VERIFY with Marina Fort Louis, VHF 16]</strong>. Marina office on public holidays 08:00–12:00.</li>
+            <li><strong>Night:</strong> lighting on the dock <strong>[VERIFY]</strong>. Tonight's fireworks are on the Marigot seafront at 21:00.</li>
+            <li><strong>Fallback:</strong> Friar's Bay beach, north of Marigot, a sheltered cove with a beach bar; then taxi into Marigot. Beach landing conditions <strong>[VERIFY]</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Marigot · New Year's Day status</div>
+      <h2>Restaurants, Beach Clubs &amp; Shopping</h2>
+      <div class="vtable-wrap">
+        <table class="vtable">
+          <thead><tr><th>Place</th><th>What it is</th><th>Fri 1 Jan 2027</th><th>Usual hours (not holiday-checked)</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://about-sxm.com/le-grand-st-martin/" target="_blank" rel="noopener"><strong>Le Grand St Martin</strong></a></td><td>Waterfront lunch spot near Marina Fort Louis; French and Creole food</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Mon–Sat 10:00–17:00, Sun closed</td><td>+590 690 54 36 79</td></tr>
+            <tr><td><a href="https://baratie.sx/" target="_blank" rel="noopener"><strong>Baratié SXM</strong></a></td><td>Caribbean fusion brunch &amp; lunch, Rue Léopold Hyman</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Mon–Sat 08:00–16:00, Sun 08:00–15:00</td><td>+590 690 06 58 68</td></tr>
+            <tr><td><a href="https://about-sxm.com/kalos/" target="_blank" rel="noopener"><strong>Kalos</strong></a></td><td>Greek &amp; Mediterranean beach lounge, Nettle Bay</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Thu–Mon 11:00–23:00, Tue–Wed closed</td><td>+1 438 401 1720</td></tr>
+            <tr><td><a href="https://about-sxm.com/mezza-luna/" target="_blank" rel="noopener"><strong>Mezza Luna</strong></a></td><td>Italian, on the sand at the Nettle Bay Beach Club</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Mon–Sat 09:00–21:30, Sun closed</td><td>+590 690 73 19 18</td></tr>
+            <tr><td><a href="https://about-sxm.com/the-jazz-spot/" target="_blank" rel="noopener"><strong>The Jazz Spot</strong></a></td><td>Jazz speakeasy, Marina Royale</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Wed–Sat 18:00–23:00</td><td>+590 690 06 35 80</td></tr>
+            <tr><td><strong>Marigot waterfront market</strong></td><td>Spices, fruit, flavoured rums, crafts</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span><br/><span class="src">Normally closed Sundays; big days Wed &amp; Sat (About SXM)</span></td><td>—</td><td>—</td></tr>
+            <tr><td><strong>Marina Royale boutiques</strong></td><td>Fashion and jewellery shops, café terraces</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>—</td><td>—</td></tr>
+            <tr><td><strong>Marigot seafront fireworks</strong></td><td>Collectivity New Year's display, with DJs</td><td><span class="status st-open">Tonight, 21:00</span><br/><span class="src">Faxinfo, 31 Dec 2026; Le Pélican, 30 Dec 2026</span></td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">No Marigot restaurant or shop published New Year's Day hours in the sources checked on 1 Jan 2027 (About SXM venue pages, About SXM events, The Daily Herald listings of 31 Dec 2026). Usual hours are About SXM listings.</p>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Marigot · activities</div>
+      <h2>Water &amp; Shoreside</h2>
+      <div class="subtabs" role="tablist">
+        <button class="subtab" role="tab" aria-selected="true" data-panel="mg-water">🌊 Water Activities &amp; Marine Safety</button>
+        <button class="subtab" role="tab" aria-selected="false" data-panel="mg-shore">🏝️ Shoreside</button>
+      </div>
+      <div class="subpanel active" id="mg-water">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Swimming, beaches &amp; toys</h3>
+            <ul class="kv-list">
+              <li><strong>Swimming:</strong> Friar's Bay, a sheltered cove north of Marigot, is the nicest nearby beach for swimming. Nettle Bay is handy for sunset. Galisbay is mostly a town beach (About SXM).</li>
+              <li><strong>Jet ski:</strong> Jet Paradise runs jet ski tours from Marina Royale, around the lagoon or to Maho (About SXM). 1 Jan operation <strong>[VERIFY]</strong>.</li>
+              <li><strong>Paddleboard, kayak, Seabob:</strong> from Horizon's own toys, conditions permitting. Hire on 1 Jan <strong>[VERIFY]</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fishing</h3>
+            <ul class="kv-list">
+              <li><strong>Réserve Naturelle:</strong> the French side's nature reserve lies north of Marigot. Fishing rules inside and outside the reserve <strong>[VERIFY with Réserve Naturelle de Saint-Martin]</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="subpanel" id="mg-shore">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Sights &amp; shopping</h3>
+            <ul class="kv-list">
+              <li><strong>Fort Louis:</strong> built in 1789; 91 steps to the view over Marigot Bay, the marina and Anguilla. Free, little shade (About SXM).</li>
+              <li><strong>Market &amp; Marina Royale:</strong> waterfront stalls and marina boutiques. New Year's Day opening unconfirmed.</li>
+              <li><strong>Marigot ferry terminal:</strong> public ferries to Anguilla; passport required (About SXM).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Nearby beaches &amp; hotels</h3>
+            <ul class="kv-list">
+              <li><strong>Friar's Bay:</strong> beach bars Kali's and Friar's Bay Beach Café (Horizon itinerary brief, 23 Dec 2026). 1 Jan hours unconfirmed.</li>
+              <li><strong>Nettle Bay:</strong> beach restaurants Kalos and Mezza Luna; Hommage Hotel &amp; Residences (About SXM).</li>
+              <li><strong>Sandy Ground bridge:</strong> opens at set times; the road is closed for 10–20 minutes (About SXM).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="back-home" href="#home" data-view="home">← Back to the three options</a>
+    </section>
+  </div>
+
+  <!-- ======================= GRAND CASE ======================= -->
+  <div class="view" id="view-grandcase">
+    <section>
+      <div class="sec-eyebrow">Option 3 · French side</div>
+      <h2>Grand Case</h2>
+      <p class="lead-p">A former fishing village on the north-west coast, called the gourmet capital of the Caribbean by the tourist office. A reef-protected beach, beach restaurants, Creole lolos and fine dining along one boulevard (About SXM).</p>
+
+      <div class="photo-row">
+        <figure><a class="ph" href="https://about-sxm.com/discover/beach-grand-case/" target="_blank" rel="noopener"><img src="./assets/grand-case-beach.svg" alt="Grand Case beach" loading="lazy" /></a><figcaption>Grand Case beach<span>Photo: <a href="https://about-sxm.com/discover/beach-grand-case/" target="_blank" rel="noopener">About SXM</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Grand_Case_Boats_(6543974723).svg" target="_blank" rel="noopener"><img src="./assets/grand-case-dinghy-pier.svg" alt="Boats and pier at Grand Case" loading="lazy" /></a><figcaption>Boats and the pier off Grand Case<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Case_Boats_(6543974723).svg" target="_blank" rel="noopener">Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0</a></span></figcaption></figure>
+        <figure><a class="ph" href="https://commons.wikimedia.org/wiki/File:Grand_Case_Bay_(6543998263).svg" target="_blank" rel="noopener"><img src="./assets/grand-case-bay.svg" alt="Grand Case Bay with boats at anchor" loading="lazy" /></a><figcaption>Grand Case Bay, boats at anchor<span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Case_Bay_(6543998263).svg" target="_blank" rel="noopener">Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0</a></span></figcaption></figure>
+      </div>
+
+      <div class="grid-2">
+        <div class="card anchor-note">
+          <span class="badge badge-gold">Where Horizon would anchor</span>
+          <h3>Baie de Grand Case (approx.)</h3>
+          <ul class="kv-list">
+            <li><strong>Position:</strong> about 18.107°N, 63.059°W, off the village beach (approx., OpenStreetMap bay outline).</li>
+            <li><strong>Shelter:</strong> protected from north-westerly to north-easterly swell by Anguilla, and reasonably comfortable in the trade winds (Boatnews, Nov 2024). Today the wind is S–SSE, offshore.</li>
+            <li><strong>Depth, holding, swing room:</strong> not verified for 60.5 m <strong>[VERIFY on ENC]</strong>. Watch the reef in the bay.</li>
+            <li><strong>Fireworks:</strong> the Grand Case exclusion ended at 06:00 today (Port of Saint-Martin).</li>
+          </ul>
+        </div>
+        <div class="card landing">
+          <span class="badge badge-teal">Tender landing</span>
+          <h3>Best landing: Grand Case dinghy pontoon</h3>
+          <ul class="kv-list">
+            <li><strong>Best option:</strong> the dinghy pontoon, described as convenient and easily accessible (Boatnews, Nov 2024). Current condition <strong>[VERIFY]</strong>. Permission or fee <strong>[VERIFY]</strong>.</li>
+            <li><strong>Alternative:</strong> beach landing on Grand Case beach, sand, in front of the beach restaurants. The beach is protected by a reef (About SXM); watch reef patches on the tender approach <strong>[VERIFY]</strong>.</li>
+            <li><strong>Night:</strong> pontoon lighting <strong>[VERIFY]</strong>. Rainbow Café's party runs from 18:00.</li>
+            <li><strong>Fallback:</strong> if the pontoon is unusable, beach landing on Grand Case beach in calm conditions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Grand Case · New Year's Day status</div>
+      <h2>Restaurants, Beach Clubs &amp; Shopping</h2>
+      <div class="vtable-wrap">
+        <table class="vtable">
+          <thead><tr><th>Place</th><th>What it is</th><th>Fri 1 Jan 2027</th><th>Usual hours (not holiday-checked)</th><th>Phone</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://rainbowcafesxm.com" target="_blank" rel="noopener"><strong>Rainbow Café</strong></a></td><td>Beach restaurant &amp; cocktail bar, 176 Boulevard de Grand Case</td><td><span class="status st-open">Open 1 Jan, party 18:00–02:00</span><br/><span class="src">About SXM event listing; Daily Herald 31 Dec. Daytime not stated</span></td><td>Daily 08:00–23:00 (own site)</td><td>+590 690 88 84 44</td></tr>
+            <tr><td><a href="https://about-sxm.com/captain-frenchy/" target="_blank" rel="noopener"><strong>Captain Frenchy</strong></a></td><td>Beach bar, French food &amp; seafood</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Fri 08:00–22:00</td><td>+590 690 50 21 64</td></tr>
+            <tr><td><a href="https://grandcasebeachclub.com/dining/" target="_blank" rel="noopener"><strong>Sunset Café</strong></a></td><td>Grand Case Beach Club, Petite Plage; breakfast, lunch &amp; dinner</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily from 07:30 (own site)</td><td>+590 690 88 66 68</td></tr>
+            <tr><td><a href="https://about-sxm.com/la-cantine-sxm/" target="_blank" rel="noopener"><strong>La Cantine SXM</strong></a></td><td>Breakfast &amp; lunch, homemade food</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Fri 06:00–16:00</td><td>+590 690 16 20 30</td></tr>
+            <tr><td><a href="https://about-sxm.com/cynthia-talk-of-the-town/" target="_blank" rel="noopener"><strong>Cynthia's Talk of the Town</strong></a></td><td>Creole lolo, beach side of the boulevard</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 11:00–22:00</td><td>+590 690 77 03 68</td></tr>
+            <tr><td><a href="https://about-sxm.com/lolos-ribs-shack/" target="_blank" rel="noopener"><strong>Lolo's Ribs Shack</strong></a></td><td>Creole lolo, ribs, grill &amp; seafood</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 11:00–22:00</td><td>+590 690 88 08 97</td></tr>
+            <tr><td><a href="https://about-sxm.com/korner-sxm/" target="_blank" rel="noopener"><strong>Korner SXM</strong></a></td><td>Beach bar bistro, start of the boulevard</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 12:00–23:00</td><td>+590 691 26 28 41</td></tr>
+            <tr><td><a href="https://about-sxm.com/le-pressoir/" target="_blank" rel="noopener"><strong>Le Pressoir</strong></a></td><td>French fine dining, 1871 Creole house</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Mon–Sat from 17:00, Sun closed</td><td>+590 690 52 75 95</td></tr>
+            <tr><td><a href="https://about-sxm.com/bistrot-caraibes/" target="_blank" rel="noopener"><strong>Bistrot Caraïbes</strong></a></td><td>French bistro, lobster</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Daily 18:00–22:00</td><td>+590 690 53 61 44</td></tr>
+            <tr><td><a href="https://about-sxm.com/lauberge-gourmande/" target="_blank" rel="noopener"><strong>L'Auberge Gourmande</strong></a></td><td>French cuisine, Creole house</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Tue–Sun 18:00–22:00, Mon closed</td><td>+590 690 58 07 16</td></tr>
+            <tr><td><a href="https://about-sxm.com/spiga/" target="_blank" rel="noopener"><strong>Spiga</strong></a></td><td>Italian fine dining, Route de l'Espérance</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>Mon–Sat 17:30–22:00, Sun closed</td><td>+590 690 61 10 82</td></tr>
+            <tr><td><strong>Grand Case boutiques</strong></td><td>Shops along the boulevard</td><td><span class="status st-unk">1 Jan hours unconfirmed, call ahead</span></td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">Fine-dining restaurants in Grand Case usually open for dinner only, and book several days ahead in high season (About SXM). Usual hours are About SXM listings unless marked "own site".</p>
+    </section>
+
+    <section>
+      <div class="sec-eyebrow">Grand Case · activities</div>
+      <h2>Water &amp; Shoreside</h2>
+      <div class="subtabs" role="tablist">
+        <button class="subtab" role="tab" aria-selected="true" data-panel="gc-water">🌊 Water Activities &amp; Marine Safety</button>
+        <button class="subtab" role="tab" aria-selected="false" data-panel="gc-shore">🏝️ Shoreside</button>
+      </div>
+      <div class="subpanel active" id="gc-water">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Swimming, snorkelling &amp; toys</h3>
+            <ul class="kv-list">
+              <li><strong>Swimming:</strong> Grand Case beach is protected by a reef, so the water is often calm. No lifeguard (About SXM).</li>
+              <li><strong>Snorkelling:</strong> Creole Rock in the bay, inside the Nature Reserve, reached by boat; and near the rocks of Petite Plage when the sea is calm (About SXM).</li>
+              <li><strong>Boat trips:</strong> Scoobi Charters runs a full-day catamaran trip stopping at Creole Rock after Tintamarre and Pinel (About SXM). 1 Jan departures <strong>[VERIFY]</strong>.</li>
+              <li><strong>Paddleboard, kayak, Seabob:</strong> from Horizon's own toys in the calm bay, conditions permitting.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fishing</h3>
+            <ul class="kv-list">
+              <li><strong>Réserve Naturelle:</strong> Creole Rock is inside the Nature Reserve (About SXM). Fishing rules in the reserve <strong>[VERIFY with Réserve Naturelle de Saint-Martin]</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="subpanel" id="gc-shore">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Beach clubs, lolos &amp; dining</h3>
+            <ul class="kv-list">
+              <li><strong>Beach restaurants:</strong> Rainbow Café, Captain Frenchy, Korner SXM, JAVA SXM.</li>
+              <li><strong>Lolos:</strong> open-air Creole grills, best known Cynthia's Talk of the Town and Lolo's Ribs Shack; lunchtime, no reservation (About SXM).</li>
+              <li><strong>Petite Plage:</strong> quieter cove north of the village, with Grand Case Beach Club and Sunset Café.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Walks, shopping &amp; hotels</h3>
+            <ul class="kv-list">
+              <li><strong>Happy Bay:</strong> wild cove, a 10–15 minute trail from Friar's Bay, no facilities (About SXM).</li>
+              <li><strong>Shopping:</strong> boutiques along the boulevard. New Year's Day opening unconfirmed.</li>
+              <li><strong>Hotels:</strong> Grand Case Beach Club, Le Temps des Cerises, L'Esplanade, Le Petit Hotel (About SXM).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="back-home" href="#home" data-view="home">← Back to the three options</a>
+    </section>
+  </div>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen photo viewer">
+    <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <div class="lb-box">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-cap" id="lb-cap"></div>
+      <div class="lb-cred" id="lb-cred"></div>
+    </div>
+    <button class="lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>M/Y Horizon</strong> · St Martin / Sint Maarten Guest Guide · Fri 1 Jan 2027 (AST, UTC-4)</div>
+      <div>Advisory guest brief only. Official charts, ECDIS and the master's judgement prevail. All photographs are real and credited to their sources. Opening status checked 1 Jan 2027, morning AST.</div>
+    </div>
+  </footer>
+
+  <script src="./assets/leaflet.js"></script>
+  <script>
+    // --- Views: home + one per anchorage ---
+    const VIEWS = ["home", "simpson", "marigot", "grandcase"];
+    function showView(name, anchor) {
+      if (!VIEWS.includes(name)) name = "home";
+      VIEWS.forEach(v => document.getElementById("view-" + v).classList.toggle("active", v === name));
+      document.querySelectorAll(".subnav a[data-view]").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("data-view") === name && !["today","map","gallery"].includes((a.getAttribute("href")||"").slice(1)));
+      });
+      if (name === "home" && mapReady) setTimeout(() => map.invalidateSize(), 60);
+      const target = anchor && document.getElementById(anchor);
+      if (target && name === "home" && anchor !== "home") target.scrollIntoView({ behavior: "smooth" });
+      else window.scrollTo({ top: 0 });
+    }
+    function route() {
+      const h = (location.hash || "#home").slice(1);
+      if (VIEWS.includes(h)) showView(h);
+      else if (["today", "map", "gallery", "marine"].includes(h)) showView("home", h);
+      else showView("home");
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-view]");
+      if (!a) return;
+      e.preventDefault();
+      const v = a.getAttribute("data-view");
+      const anchor = (a.getAttribute("href") || "").slice(1);
+      history.replaceState(null, "", "#" + anchor);
+      if (VIEWS.includes(anchor)) showView(anchor);
+      else showView(v, anchor);
+    });
+    window.addEventListener("hashchange", route);
+
+    // --- Sub-tabs (water / shoreside) ---
+    document.querySelectorAll(".subtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const group = btn.parentElement;
+        group.querySelectorAll(".subtab").forEach(b => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const panel = document.getElementById(btn.getAttribute("data-panel"));
+        panel.parentElement.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
+        panel.classList.add("active");
+      });
+    });
+
+    // --- Gallery: real photos with credits ---
+    const C = "https://commons.wikimedia.org/wiki/File:";
+    const A = "https://about-sxm.com/";
+    const PHOTOS = [
+      { g: "simpson", src: "./assets/simpson-bay-beach.svg", title: "Simpson Bay Beach", credit: "About SXM", link: A + "discover/beach-de-simpson-bay/" },
+      { g: "simpson", src: "./assets/simpson-bay-from-kim-sha.svg", title: "Simpson Bay from Buccaneer Beach Bar, Kim Sha", credit: "alljengi, Wikimedia Commons, CC BY-SA 2.0", link: C + "Simpson_Bay_from_Buccaneer_Beach_Bar,_St_Maarten,_Oct_2014_(15707275341).svg" },
+      { g: "simpson", src: "./assets/simpson-bay-beach-east.svg", title: "Simpson Bay Beach and the rocky eastern shore", credit: "Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0", link: C + "Simpson_Bay_Beach_(6543951073).svg" },
+      { g: "simpson", src: "./assets/kim-sha-beach.svg", title: "Kim Sha Beach, Simpson Bay", credit: "About SXM", link: A + "discover/beach-de-kim-sha/" },
+      { g: "simpson", src: "./assets/karakter.svg", title: "K Like Karakter beach club, Simpson Bay Beach", credit: "About SXM", link: A + "karakter/" },
+      { g: "simpson", src: "./assets/buccaneer.svg", title: "Buccaneer Beach Bar, Kim Sha Beach", credit: "About SXM", link: A + "buccaneer-beach-bar/" },
+      { g: "simpson", src: "./assets/babacool.svg", title: "Babacool beach club, Simpson Bay Beach", credit: "About SXM", link: A + "babacool/" },
+      { g: "simpson", src: "./assets/marys-boon.svg", title: "Mary's Boon, west end of Simpson Bay Beach", credit: "About SXM", link: A + "marys-boon/" },
+      { g: "simpson", src: "./assets/maho-beach.svg", title: "Maho Beach and the aircraft overhead", credit: "About SXM", link: A + "discover/beach-de-maho/" },
+      { g: "simpson", src: "./assets/tortuga-maho.svg", title: "Tortuga beach bar, Maho Beach", credit: "About SXM", link: A + "tortuga/" },
+      { g: "simpson", src: "./assets/mullet-bay.svg", title: "Mullet Bay", credit: "About SXM", link: A + "discover/beach-de-mullet-bay/" },
+
+      { g: "marigot", src: "./assets/marigot-bay-from-fort-louis.svg", title: "Marigot and the bay from Fort Louis", credit: "Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0", link: C + "Fort_Louis_Marigot_View_(6546074117).svg" },
+      { g: "marigot", src: "./assets/fort-louis-marigot.svg", title: "Fort Louis above Marigot", credit: "Christine Warner Hawks, Wikimedia Commons, CC BY 2.0", link: C + "Fort_Louis_in_Saint-Martin.svg" },
+      { g: "marigot", src: "./assets/marigot-market.svg", title: "Marigot waterfront market", credit: "Paul Sableman, Wikimedia Commons, CC BY 2.0", link: C + "Marigot_Market_(16278947766).svg" },
+      { g: "marigot", src: "./assets/marigot-market-stalls.svg", title: "Marigot market with Fort Louis behind", credit: "Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0", link: C + "Marigot_Market_with_Fort_Louis_(6546067085).svg" },
+      { g: "marigot", src: "./assets/le-grand-st-martin.svg", title: "Le Grand St Martin, Marigot waterfront", credit: "About SXM", link: A + "le-grand-st-martin/" },
+      { g: "marigot", src: "./assets/baratie.svg", title: "Baratié SXM, Marigot", credit: "About SXM", link: A + "baratie-sxm/" },
+      { g: "marigot", src: "./assets/friars-bay.svg", title: "Friar's Bay, north of Marigot", credit: "About SXM", link: A + "discover/beach-friars-bay/" },
+      { g: "marigot", src: "./assets/nettle-bay.svg", title: "Nettle Bay", credit: "About SXM", link: A + "discover/beach-de-baie-nettle/" },
+      { g: "marigot", src: "./assets/kalos-nettle-bay.svg", title: "Kalos beach lounge, Nettle Bay", credit: "About SXM", link: A + "kalos/" },
+
+      { g: "grandcase", src: "./assets/grand-case-beach.svg", title: "Grand Case beach", credit: "About SXM", link: A + "discover/beach-grand-case/" },
+      { g: "grandcase", src: "./assets/grand-case-bay.svg", title: "Grand Case Bay, boats at anchor", credit: "Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0", link: C + "Grand_Case_Bay_(6543998263).svg" },
+      { g: "grandcase", src: "./assets/grand-case-dinghy-pier.svg", title: "Boats and the pier off Grand Case", credit: "Richie Diesterheft, Wikimedia Commons, CC BY-SA 2.0", link: C + "Grand_Case_Boats_(6543974723).svg" },
+      { g: "grandcase", src: "./assets/grand-case-shore.svg", title: "The beach in Grand Case", credit: "Paul Sableman, Wikimedia Commons, CC BY 2.0", link: C + "The_Beach_in_Grand_Case_(16072064057).svg" },
+      { g: "grandcase", src: "./assets/grand-case-beach-palms.svg", title: "Plage de Grand Case", credit: "Filbar29, Wikimedia Commons, CC BY-SA 3.0", link: C + "Plage_de_Grand_Case,_Saint-Martin.JPG" },
+      { g: "grandcase", src: "./assets/petite-plage.svg", title: "Petite Plage, north of Grand Case", credit: "About SXM", link: A + "discover/beach-de-petite-plage/" },
+      { g: "grandcase", src: "./assets/grand-case-beach-club.svg", title: "Grand Case Beach Club", credit: "About SXM", link: A + "hotel/grand-case-beach-club/" },
+      { g: "grandcase", src: "./assets/rainbow-cafe.svg", title: "Rainbow Café, Grand Case", credit: "About SXM", link: A + "rainbow-cafe/" },
+      { g: "grandcase", src: "./assets/captain-frenchy.svg", title: "Captain Frenchy, Grand Case", credit: "About SXM", link: A + "captain-frenchy/" },
+      { g: "grandcase", src: "./assets/sunset-cafe.svg", title: "Sunset Café, Grand Case Beach Club", credit: "About SXM", link: A + "sunset-cafe/" },
+      { g: "grandcase", src: "./assets/cynthias-lolo.svg", title: "Cynthia's Talk of the Town lolo, Grand Case", credit: "About SXM", link: A + "cynthia-talk-of-the-town/" },
+      { g: "grandcase", src: "./assets/le-pressoir.svg", title: "Le Pressoir, Grand Case", credit: "About SXM", link: A + "le-pressoir/" },
+      { g: "grandcase", src: "./assets/happy-bay.svg", title: "Happy Bay", credit: "About SXM", link: A + "discover/beach-de-happy-bay/" }
+    ];
+    const galIds = { simpson: "gal-simpson", marigot: "gal-marigot", grandcase: "gal-grandcase" };
+    PHOTOS.forEach((p, idx) => {
+      const card = document.createElement("div");
+      card.className = "gal-item";
+      card.innerHTML = '<div class="gal-thumb"><img src="' + p.src + '" alt="' + p.title + '" loading="lazy" /></div>' +
+        '<div class="gal-meta"><div class="gal-title">' + p.title + '</div><div class="gal-credit">Photo: <a class="src-link" href="' + p.link + '" target="_blank" rel="noopener">' + p.credit + '</a></div></div>';
+      card.addEventListener("click", (e) => { if (e.target.closest("a")) return; openLightbox(idx); });
+      document.getElementById(galIds[p.g]).appendChild(card);
+    });
+    document.querySelectorAll(".photo-row img").forEach(img => {
+      img.parentElement.addEventListener("click", (e) => {
+        const i = PHOTOS.findIndex(p => p.src === img.getAttribute("src"));
+        if (i >= 0) { e.preventDefault(); openLightbox(i); }
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbCred = document.getElementById("lb-cred");
+    let curIdx = 0;
+    function renderLightbox() {
+      const p = PHOTOS[curIdx];
+      lbImg.src = p.src; lbImg.alt = p.title;
+      lbCap.textContent = p.title + " (" + (curIdx + 1) + " / " + PHOTOS.length + ")";
+      lbCred.innerHTML = 'Source: <a href="' + p.link + '" target="_blank" rel="noopener">' + p.credit + '</a>';
+    }
+    function openLightbox(i) { curIdx = i; renderLightbox(); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeLightbox() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+    function step(d) { curIdx = (curIdx + d + PHOTOS.length) % PHOTOS.length; renderLightbox(); }
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => step(-1));
+    document.getElementById("lb-next").addEventListener("click", () => step(1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+
+    // --- Map ---
+    let mapReady = false;
+    const map = L.map("sm-map", { scrollWheelZoom: false }).setView([18.07, -63.08], 12);
+    const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 18 });
+    const esriLabels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { attribution: "Labels &copy; Esri", maxZoom: 18 });
+    const osmFallback = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap contributors", maxZoom: 18 });
+    let fallbackActive = false;
+    esriSat.on("tileerror", () => { if (!fallbackActive) { fallbackActive = true; osmFallback.addTo(map); } });
+    esriSat.addTo(map);
+    esriLabels.addTo(map);
+
+    function makePin(color, label, isBoat) {
+      const size = isBoat ? 34 : 26;
+      const html = isBoat
+        ? '<div style="width:34px;height:34px;border-radius:50%;background:#0c1b2a;border:3px solid #d7b272;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.45);">⚓</div>'
+        : '<div style="width:26px;height:26px;border-radius:50%;background:' + color + ';border:2px solid #fff;color:#fff;font:600 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4);">' + label + '</div>';
+      return L.divIcon({ html: html, className: "", iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+    }
+    const pins = [
+      { pos: [18.0320, -63.1050], boat: true, title: "Simpson Bay anchorage (approx.)", body: "Where Horizon would anchor, outside the lagoon. Depth [VERIFY on ENC]." },
+      { pos: [18.0660, -63.0930], boat: true, title: "Marigot Bay anchorage (approx.)", body: "Where Horizon would anchor. 150 m fireworks exclusion until Sat 2 Jan 07:00 AST; pontoon position [VERIFY]." },
+      { pos: [18.1070, -63.0590], boat: true, title: "Grand Case anchorage (approx.)", body: "Where Horizon would anchor, off the village beach. Depth and reef [VERIFY on ENC]." },
+      { pos: [18.0370, -63.1060], color: "#1b6b7a", label: "L", title: "Simpson Bay Beach landing (approx.)", body: "Beach landing in front of the beach clubs [VERIFY surf]." },
+      { pos: [18.0699, -63.0878], color: "#1b6b7a", label: "L", title: "Marina Fort Louis (approx.)", body: "Marina dock for tenders. Dinghy permission [VERIFY]." },
+      { pos: [18.1035, -63.0559], color: "#1b6b7a", label: "L", title: "Grand Case pier (approx.)", body: "Dinghy pontoon [VERIFY condition]." },
+      { pos: [18.0365, -63.1120], color: "#c2410c", label: "K", title: "K Like Karakter (approx.)", body: "Open 1 Jan, 12:00–19:00." },
+      { pos: [18.0400, -63.0940], color: "#c2410c", label: "B", title: "Buccaneer Beach Bar, Kim Sha (approx.)", body: "Open 1 Jan, 13:00–18:00." },
+      { pos: [18.1030, -63.0560], color: "#c2410c", label: "R", title: "Rainbow Café, Grand Case (approx.)", body: "Open 1 Jan, party 18:00–02:00." },
+      { pos: [18.0730, -63.0850], color: "#c2410c", label: "F", title: "Fort Louis, Marigot (approx.)", body: "Viewpoint over Marigot Bay." }
+    ];
+    pins.forEach(p => {
+      L.marker(p.pos, { icon: makePin(p.color, p.label, p.boat) }).addTo(map)
+        .bindPopup("<strong>" + p.title + "</strong><br/>" + p.body);
+    });
+    map.fitBounds(L.latLngBounds(pins.map(p => p.pos)).pad(0.15));
+    mapReady = true;
+
+    route();
+  </script>
+</body>
+</html>
