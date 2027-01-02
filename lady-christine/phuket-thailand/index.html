@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thailand — Phuket, Phang Nga Bay &amp; Southern Andaman — M/Y Lady Christine Showcase Itinerary</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--navy:#0b2540;--navy2:#13385c;--sea:#0a7ea4;--gold:#c89d54;--sand:#f6f1e7;--ink:#1d2733;--mut:#5b6672;--card:#fff;--line:#e3ddd0;--warn:#fff7e6;--warnb:#e0a83b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+a{color:var(--sea);text-decoration:none} a:hover{text-decoration:underline}
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,37,64,.25)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85}
+header.top .back{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+header.top .back:hover{background:rgba(255,255,255,.25);text-decoration:none}
+.hero-banner{position:relative;height:360px;overflow:hidden;background:var(--navy)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,37,64,.88) 0%,rgba(11,37,64,.28) 55%,rgba(11,37,64,.1) 100%);display:flex;align-items:flex-end;padding:24px 20px}
+.hero-inner{max-width:1160px;width:100%;margin:0 auto;color:#fff}
+.hero-inner .kicker{display:inline-block;background:rgba(200,157,84,.92);color:#0b2540;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.hero-inner h2{margin:0 0 6px;font-size:30px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero-inner p{margin:0;max-width:820px;font-size:14.5px;opacity:.94}
+.credit-pill{position:absolute;top:12px;right:14px;background:rgba(11,37,64,.7);color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+.credit-pill a{color:#cdefff}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:40;overflow-x:auto}
+nav.tabs .tabbar{max-width:1160px;margin:0 auto;display:flex;gap:6px;padding:8px 16px}
+nav.tabs button{background:transparent;border:1px solid transparent;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button:hover{background:var(--sand);color:var(--navy)}
+nav.tabs button.active{background:var(--navy);color:#fff}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
+.panel{display:none} .panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,37,64,.05)}
+.card h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.specs-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 18px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.spec .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
+.spec .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:2px}
+#map{height:440px;width:100%;border-radius:12px;border:1px solid var(--line);z-index:1}
+.map-note{font-size:12px;color:var(--mut);margin-top:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.cal-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 9px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.cal-btn:hover{border-color:var(--sea)}
+.cal-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal-btn .dnum{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;opacity:.75}
+.cal-btn .dstop{font-size:13px;font-weight:700;margin-top:2px;display:block;line-height:1.25}
+.day-card{display:none} .day-card.active{display:block}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.day-head h3{margin:0;font-size:21px;color:var(--navy)}
+.pill{display:inline-block;background:#e8f4f8;color:#0a5c78;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:99px}
+.pill-approx{background:#fff4d6;color:#7a5200}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.subbox{background:#faf8f3;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.subbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--sea)}
+.subbox p{margin:0;font-size:14px}
+table.season{width:100%;border-collapse:collapse;font-size:13.5px}
+table.season th,table.season td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.season th{background:#f2ece0;color:var(--navy);font-weight:700}
+.warn-box{background:var(--warn);border-left:4px solid var(--warnb);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gal-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal-item img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-cap{padding:10px 13px;font-size:13px}
+.gal-cap b{display:block;color:var(--navy);margin-bottom:3px}
+.gal-cap small{color:var(--mut);font-size:11.5px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;text-decoration:none;color:inherit}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,37,64,.12);border-color:var(--sea);text-decoration:none}
+.hub-card img{width:100%;height:190px;object-fit:cover;display:block}
+.hub-card .body{padding:15px 16px;flex:1;display:flex;flex-direction:column}
+.hub-card .meta{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sea);font-weight:700}
+.hub-card h3{margin:4px 0 6px;font-size:18px;color:var(--navy)}
+.hub-card p{margin:0 0 12px;font-size:13.5px;color:var(--mut);flex:1}
+.btn-open{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px;align-self:flex-start}
+.queued-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.qcard{background:#fff;border:1px dashed #cfc6b4;border-radius:12px;padding:14px 16px}
+.qcard .badge{display:inline-block;background:#eee6d6;color:#5a4d36;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.qcard h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.qcard .qmeta{font-size:12px;color:var(--sea);font-weight:600;margin-bottom:5px}
+.qcard p{margin:0;font-size:12.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px;border-top:1px solid var(--line);margin-top:24px}
+@media print{
+  header.top,nav.tabs,.cal-grid,.back{display:none!important}
+  .panel,.day-card{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .hero-banner{height:240px}
+  #map{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>Thailand — Phuket, Phang Nga Bay &amp; Southern Andaman</h1>
+      <div class="sub">M/Y Lady Christine Reference Itinerary · Southeast Asia · Andaman Sea · 11 Days · ~380 NM</div>
+    </div>
+  </div>
+  <a class="back" href="../">← All Lady Christine Itineraries</a>
+</header>
+
+<section class="hero-banner">
+  <img src="../assets/phuket_phangnga.svg" alt="Thailand — Phuket, Phang Nga Bay &amp; Southern Andaman">
+  <div class="credit-pill">Photo: <a href="https://en.wikipedia.org/wiki/Phang_Nga_Bay" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></div>
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <span class="kicker">Southeast Asia · Andaman Sea · Best Nov–Apr (NE Dry Monsoon)</span>
+      <h2>Thailand — Phuket, Phang Nga Bay &amp; Southern Andaman</h2>
+      <p>Two-phase Andaman Sea showcase from Lady Christine&#x27;s Phuket tour: Phase 1 (~80 NM) weaves through the towering limestone karsts, emerald lagoons, and quiet rice-field islands of Phang Nga Bay and Krabi; Phase 2 (~300 NM) pushes south past Ko Phi Phi, the Emerald Cave of Ko Muk, and pristine coral atolls of Ko Rok all the way to Ko Lipe and Tarutao Marine National Park.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="active" onclick="showTab('home',this)">Home &amp; Route Map</button>
+    <button onclick="showTab('days',this)">Day-by-Day Calendar</button>
+    <button onclick="showTab('water',this)">Water Activities</button>
+    <button onclick="showTab('shore',this)">Shoreside</button>
+    <button onclick="showTab('marine',this)">Marine Life &amp; Safety</button>
+    <button onclick="showTab('gallery',this)">Photo Gallery</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-home" class="panel active">
+    <div class="specs-strip">
+      <div class="spec"><div class="lbl">Vessel Profile</div><div class="val">68.0 m · 1,608 GT</div></div>
+      <div class="spec"><div class="lbl">Draft &amp; Min Depth</div><div class="val">3.60 m (≥ 6.6 m UKC)</div></div>
+      <div class="spec"><div class="lbl">Cruise Speed</div><div class="val">12.5 kn · 11 Days · ~380 NM</div></div>
+      <div class="spec"><div class="lbl">Tenders</div><div class="val">21 &amp; 25 ft Castoldi Jet</div></div>
+      <div class="spec"><div class="lbl">Best Season</div><div class="val">Nov–Apr (NE Dry Monsoon)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Route Map (Water-Only Waypoints)</h3>
+      <div id="map"></div>
+      <div class="map-note">Blue line shows an advisory water-only route avoiding land. Click any boat icon to see stop details or jump to that day. Official charts, ECDIS, and Master's judgement prevail.</div>
+    </div>
+
+    <div class="card">
+      <h3>Seasonal Wind, Swell &amp; Cruising Windows</h3>
+      <table class="season">
+        <thead><tr><th>Season</th><th>Prevailing Wind</th><th>Typical Swell</th><th>Anchorage Guidance</th></tr></thead>
+        <tbody><tr><td><b>Nov–Apr (NE Monsoon — Prime)</b></td><td>NE–E 8–16 kn</td><td>0.5–1.0 m calm Andaman seas; flat inside Phang Nga Bay</td><td>Clear skies, top underwater visibility, and smooth leeward west-coast anchorages (Phi Phi, Ko Rok, Ko Lipe, Racha).</td></tr><tr><td><b>May–Oct (SW Monsoon — Off-season)</b></td><td>SW–W 15–28 kn with squalls</td><td>1.5–3.0 m SW swell on west-facing coasts</td><td>Many Andaman national parks (Similans, Ko Rok, Tarutao outer islands) close mid-May to mid-Oct [VERIFY Thai DNP dates]. Phang Nga Bay remains sheltered.</td></tr></tbody>
+      </table>
+      <div class="warn-box"><b>Clearance &amp; Permits:</b> Thai Customs, Immigration &amp; Harbour Master entry/exit at Phuket (Ao Chalong / Yacht Haven / Ao Po Grand Marina). National Park entry fees apply per guest &amp; vessel at Ao Phang Nga, Than Bok Khorani (Ko Hong), Hat Noppharat Thara–Mu Ko Phi Phi, Mu Ko Lanta (Ko Rok), and Tarutao Marine National Parks [VERIFY current DNP superyacht fees with Phuket agent].</div>
+    </div>
+  </section>
+
+  <section id="tab-days" class="panel">
+    <div class="card">
+      <h3>Select a Day</h3>
+      <div class="cal-grid"><button class="cal-btn active" onclick="showDay(0)" id="cbtn-0"><span class="dnum">Day 1</span><span class="dstop">Ko Kai &amp; Ko Tub (Krabi)</span></button><button class="cal-btn" onclick="showDay(1)" id="cbtn-1"><span class="dnum">Day 2</span><span class="dstop">Krabi — Ao Nang &amp; Railay / Phra Nang Cape</span></button><button class="cal-btn" onclick="showDay(2)" id="cbtn-2"><span class="dnum">Day 3</span><span class="dstop">Koh Yao Noi &amp; Koh Yao Yai</span></button><button class="cal-btn" onclick="showDay(3)" id="cbtn-3"><span class="dnum">Day 4</span><span class="dstop">Mu Ko Hong (Hong Island Lagoon)</span></button><button class="cal-btn" onclick="showDay(4)" id="cbtn-4"><span class="dnum">Day 5</span><span class="dstop">Northern Phang Nga Bay Karsts &amp; Mangrove River</span></button><button class="cal-btn" onclick="showDay(5)" id="cbtn-5"><span class="dnum">Day 6</span><span class="dstop">Ko Phi Phi Don &amp; Ko Phi Phi Leh</span></button><button class="cal-btn" onclick="showDay(6)" id="cbtn-6"><span class="dnum">Day 7</span><span class="dstop">Mu Ko Phetra — Ko Muk (Emerald Cave), Ko Ngai &amp; Ko Kradan</span></button><button class="cal-btn" onclick="showDay(7)" id="cbtn-7"><span class="dnum">Day 8</span><span class="dstop">Ko Rok Noi &amp; Ko Rok Yai</span></button><button class="cal-btn" onclick="showDay(8)" id="cbtn-8"><span class="dnum">Day 9</span><span class="dstop">Ko Lipe (Adang Archipelago)</span></button><button class="cal-btn" onclick="showDay(9)" id="cbtn-9"><span class="dnum">Day 10</span><span class="dstop">Ko Tarutao Marine National Park</span></button><button class="cal-btn" onclick="showDay(10)" id="cbtn-10"><span class="dnum">Day 11</span><span class="dstop">Ko Hi / Phuket Return</span></button></div>
+    </div>
+    <div class="card day-card active" id="day-0">
+  <div class="day-head">
+    <h3>Day 1: Phuket Embarkation → Ko Kai &amp; Ko Tub (Krabi)</h3>
+    <div><span class="pill">24 NM · ~2h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Embark off Phuket (Ao Po / east coast) and cruise east across Phang Nga Bay to Ko Kai &amp; Ko Tub. Anchor well clear of the shallow sandbar in 10–14 m sand/mud (≥ 6.6 m min depth); calm in NE monsoon.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to Ko Kai / Ko Tub white-sand spit; arrive late afternoon or hit the beach at 07:30 before Krabi day-boats arrive. Fallback: Ao Nang / Krabi pier.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Iconic white sandbar linking the islets at low tide, crystal snorkelling, tranquil sunset anchorage.</p></div>
+</div><div class="card day-card" id="day-1">
+  <div class="day-head">
+    <h3>Day 2: Krabi — Ao Nang &amp; Railay / Phra Nang Cape</h3>
+    <div><span class="pill">6 NM · ~0h 30m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off Phra Nang / Railay West in 9–12 m sand/mud well outside the buoyed swim area. Sheltered in NE winds; watch shallow approaches near the limestone headlands.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Designated tender/longtail landing zone on Railay West or Phra Nang Beach (watch tidal drop on the flat sand). Rayavadee dining guests can coordinate resort landing [VERIFY].</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Soaring limestone cliffs, Phra Nang Princess Cave shrine, rock-climbing viewpoints, and dramatic Krabi sunset.</p></div>
+</div><div class="card day-card" id="day-2">
+  <div class="day-head">
+    <h3>Day 3: Koh Yao Noi &amp; Koh Yao Yai</h3>
+    <div><span class="pill">16 NM · ~1h 20m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off the eastern coast of Koh Yao Noi near Tha Khao / Six Senses in 10–14 m mud/sand with panoramic views across Phang Nga&#x27;s limestone karsts.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Manoh Pier or Tha Khao Pier (protected concrete piers — check tide height for guest steps) or Six Senses Yao Noi private jetty by dining/spa reservation [VERIFY].</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Quiet 9 km e-bike loop around Koh Yao Noi&#x27;s rice paddies and coastal villages, local coffee stops, optional Six Senses spa or cliffside lunch.</p></div>
+</div><div class="card day-card" id="day-3">
+  <div class="day-head">
+    <h3>Day 4: Mu Ko Hong (Hong Island Lagoon)</h3>
+    <div><span class="pill">6 NM · ~0h 30m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off the east side of Ko Hong in 12–16 m sand/mud outside national park mooring buoys. Sheltered in NE trades.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Floating plastic pier on Ko Hong main bay (DNP national park fee payable [VERIFY]); enter the hidden emerald inner lagoon by kayak or shallow tender on mid-to-high tide only (07:30–09:30 beats crowds).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Entering the sheer-walled emerald &#x27;hong&#x27; (room) lagoon, reef snorkelling, and panoramic 360° viewpoint stairs.</p></div>
+</div><div class="card day-card" id="day-4">
+  <div class="day-head">
+    <h3>Day 5: Northern Phang Nga Bay Karsts &amp; Mangrove River</h3>
+    <div><span class="pill">18 NM · ~1h 30m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor in the deeper central channel south of Ko Panak / Ko Hong (Phang Nga) in 9–12 m mud — northern Phang Nga Bay shoals sharply (&lt; 5 m), so Lady Christine (3.60 m draft) stays in charted deep water and explores north by tender/longtail.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>6–10 NM scenic tender or chartered local longtail excursion into the tidal sea-caves (&#x27;hongs&#x27;) and mangrove rivers at high tide (07:00–10:00). Fallback: Ao Po Grand Marina.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Paddling through cathedral-like limestone sea caves, towering karst spires, and tranquil morning mangrove waterways.</p></div>
+</div><div class="card day-card" id="day-5">
+  <div class="day-head">
+    <h3>Day 6: Bamboo Island → Ko Phi Phi Don &amp; Ko Phi Phi Leh</h3>
+    <div><span class="pill">34 NM · ~2h 45m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning stop off Bamboo Island (12–16 m sand; stay well outside reef), then overnight off Loh Samah / Tonsai or Phi Phi Leh east side (15–22 m; use designated yacht zones — no anchoring inside Maya Bay).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Maya Bay entry is strictly via Loh Samah Bay floating pontoon on the rear side of Phi Phi Leh + short boardwalk (DNP rules prohibit swimming/anchoring in Maya Bay [VERIFY]). Fallback: Tonsai Pier on Phi Phi Don.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Dramatic cliffs of Maya Bay &amp; Pileh Lagoon, snorkelling with blacktip reef sharks, and Bida Islands diving.</p></div>
+</div><div class="card day-card" id="day-6">
+  <div class="day-head">
+    <h3>Day 7: Mu Ko Phetra — Ko Muk (Emerald Cave), Ko Ngai &amp; Ko Kradan</h3>
+    <div><span class="pill">36 NM · ~3h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off the east side of Ko Kradan or west side of Ko Muk in 10–15 m sand (watch fringing coral reefs — keep ≥ 10 m depth for 68 m swing room).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Swim/kayak through the 80 m dark sea tunnel into Ko Muk&#x27;s hidden Emerald Cave (Morakot Cave) at mid-to-low tide with a guide &amp; waterproof torches. Easy beach landings at Ko Kradan in calm NE weather.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Swimming into the sun-lit secret beach inside Emerald Cave, powdery white sand and shallow house reef at Ko Kradan.</p></div>
+</div><div class="card day-card" id="day-7">
+  <div class="day-head">
+    <h3>Day 8: Ko Rok Noi &amp; Ko Rok Yai</h3>
+    <div><span class="pill">24 NM · ~2h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor in the deep channel / leeward side between Ko Rok Noi and Ko Rok Yai in 14–20 m sand, clear of coral heads and park moorings (strictly national park — no fishing).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Smooth sandy beach landing at Ko Rok Yai ranger station bay (DNP fee [VERIFY]); superb snorkelling directly from tender over pristine hard coral gardens.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Widely regarded as the finest snorkelling in the Thai Andaman — crystal visibility, monitor lizards on the beach, and complete solitude after 15:00.</p></div>
+</div><div class="card day-card" id="day-8">
+  <div class="day-head">
+    <h3>Day 9: Ko Bulon Lae → Ko Lipe (Adang Archipelago)</h3>
+    <div><span class="pill">52 NM · ~4h 15m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning pass by tranquil Ko Bulon Lae, continuing south to Ko Lipe / Ko Adang. Anchor off Pattaya Beach or Sunset Beach / Ko Adang leeward shore in 12–18 m sand outside buoyed swim zones.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Pattaya Beach or Sunrise Beach sandy landings (watch longtail traffic); fallback: floating pontoon on Pattaya Beach (seasonal).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Maldives-clear water at Thailand&#x27;s southernmost island chain, coral-reef snorkelling off Ko Adang, lively evening stroll on Walking Street.</p></div>
+</div><div class="card day-card" id="day-9">
+  <div class="day-head">
+    <h3>Day 10: Ko Tarutao Marine National Park</h3>
+    <div><span class="pill">26 NM · ~2h 05m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off Ao Pante Malacca or Ao Son on the west coast of Ko Tarutao in 10–14 m sand/mud. Unspoilt 51-island rainforest national park with minimal boat traffic.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Ao Pante Malacca concrete pier (ranger headquarters; watch low tide) or sandy landing at Ao Son. Guided park truck/bike excursions ashore.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Primeval jungle coastline, hornbills and dusky langurs, Crocodile Cave mangrove kayak tour, and total wilderness serenity.</p></div>
+</div><div class="card day-card" id="day-10">
+  <div class="day-head">
+    <h3>Day 11: Ko Racha Yai &amp; Ko Racha Noi → Ko Hi / Phuket Return</h3>
+    <div><span class="pill">80 NM · ~6h 30m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Overnight/early passage north to Ko Racha Yai (anchor off Siam Bay or Ter Bay in 14–20 m sand, depending on wind), then short hop to Ko Hi / Mai Thon (12–16 m sand) for final lunch/dinner and Phuket disembarkation.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Floating pontoon in Patok Bay (Ko Racha Yai — swells if W wind; switch to Ter Bay on east side). Final tender drop at Ao Chalong Pier or Ao Po Grand Marina for HKT airport transfers.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Final crystal-water swim at Ko Racha Yai, easy staging off Ko Hi/Mai Thon for Phuket fine dining and airport departure.</p></div>
+</div>
+  </section>
+
+  <section id="tab-water" class="panel">
+    <div class="card">
+      <h3>Water Activities — Diving, Snorkelling, Fishing &amp; Toys</h3>
+      <div class="two-col"><div class="subbox"><h4>Snorkelling</h4><p>Ko Rok Noi &amp; Ko Rok Yai (clownfish gardens &amp; hard corals), Bamboo Island &amp; Bida Islands (Phi Phi), Ko Hong emerald lagoon, Ko Kradan reef, and Ko Lipe / Adang-Rawi reefs.</p></div><div class="subbox"><h4>Scuba Diving</h4><p>Hin Daeng &amp; Hin Muang (deep pinnacles near Ko Rok — manta rays &amp; whale sharks in season), King Cruiser / Shark Point / Anemone Reef, Bida Nok, and Ko Racha Noi south tip.</p></div><div class="subbox"><h4>Fishing</h4><p>Andaman Sea trolling for sailfish (best Nov–Mar around Racha &amp; Phi Phi), giant trevally (GT), king mackerel, and dorado. Strictly NO fishing inside Thai Marine National Parks [VERIFY park boundaries with agent/guide].</p></div><div class="subbox"><h4>Water Toys &amp; Kayaking</h4><p>Sea kayaking through tidal limestone sea-caves (&#x27;hongs&#x27;) in Phang Nga Bay and Ko Hong lagoon is a signature highlight. Flat morning water suits paddleboards and Seabobs; note jet-ski restrictions in Thai national parks [VERIFY].</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-shore" class="panel">
+    <div class="card">
+      <h3>Shoreside — Beach Clubs, Dining, Resorts &amp; Excursions</h3>
+      <div class="two-col"><div class="subbox"><h4>Islands &amp; Culture</h4><p>Koh Yao Noi e-bike loop (9 km quiet ring road through emerald rice paddies, rubber plantations, and local coffee stops), Railay &amp; Phra Nang Cape rock-climbing cliffs and cave shrine.</p></div><div class="subbox"><h4>Resorts &amp; Dining</h4><p>Six Senses Yao Noi (cliffside dining &amp; spa, tender landing by reservation), Rayavadee (Railay/Phra Nang), Phuket fine dining &amp; beach clubs (Ao Po / Surin / Cape Panwa), and Walking Street dining on Ko Lipe.</p></div><div class="subbox"><h4>Mangrove &amp; River Excursions</h4><p>Early-morning (07:00–10:00) high-tide longtail or tender river cruise deep into northern Phang Nga Bay mangroves before day-tripper boats arrive.</p></div><div class="subbox"><h4>Logistics</h4><p>Phuket International Airport (HKT) is 25–35 min from Ao Po Grand Marina and Yacht Haven Marina (note Yacht Haven channel is tide-dependent for 3.60 m draft — verify tidal window).</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-marine" class="panel">
+    <div class="card">
+      <h3>What's in the Water &amp; Guest Safety Brief</h3>
+      <div class="two-col">
+        <div class="subbox"><h4>Marine Life Normally Seen</h4><p>Blacktip reef sharks, leopard (zebra) sharks, green &amp; hawksbill turtles, blue-spotted ribbontail rays, clownfish (anemonefish), moray eels, barracuda, and seasonal whale sharks &amp; manta rays on offshore pinnacles.</p></div>
+        <div class="subbox"><h4>Shark History &amp; Realistic Risk</h4><p>Shy blacktip reef sharks and docile leopard sharks are common around Phi Phi, Ko Rok, and Racha — a highlight for snorkellers and divers. Unprovoked bites on swimmers are virtually unheard of in the Andaman Sea.</p></div>
+        <div class="subbox"><h4>Jellyfish &amp; Stinging Marine Life</h4><p>Box jellyfish (Chironex) and Portuguese man-o&#x27;-war are occasionally reported in Thai waters, especially during/after the SW monsoon (May–Oct) or near shallow muddy beaches. Wear stinger suits if jellyfish are sighted and carry vinegar on tenders.</p></div>
+        <div class="subbox"><h4>Currents &amp; Tides</h4><p>Significant semi-diurnal tidal range (2.0–3.2 m in Phang Nga Bay!). Plan northern Phang Nga Bay hongs, Ko Hong lagoon, and Ko Muk Emerald Cave around high-to-mid tide; strong tidal streams (1.5–3 kn) run between islands.</p></div>
+      </div>
+      <div class="warn-box"><b>Guests' Primary Concern (Sea &amp; Land):</b> Sea: High-season day-tripper speedboat traffic (10:00–15:30) at Maya Bay, Ko Hong, and Phang Nga — beat crowds with early-morning (07:00–09:30) or late-afternoon tender visits. Also watch shallow uncharted mudbanks in northern Phang Nga Bay and seasonal jellyfish. Land: Tropical heat/hydration and cheeky macaque monkeys at Railay/Phi Phi.</div>
+    </div>
+  </section>
+
+  <section id="tab-gallery" class="panel">
+    <div class="card">
+      <h3>Real Location Photography (Credited Sources)</h3>
+      <div class="gallery-grid"><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Phang_Nga_Bay" target="_blank" rel="noopener"><img src="../assets/phuket_phangnga.svg" alt="Phang Nga Bay limestone karsts" loading="lazy"></a>
+  <div class="gal-cap"><b>Phang Nga Bay limestone karsts</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Phang_Nga_Bay" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Railay_Beach" target="_blank" rel="noopener"><img src="../assets/phuket_railay.svg" alt="Railay &amp; Phra Nang Cape, Krabi" loading="lazy"></a>
+  <div class="gal-cap"><b>Railay &amp; Phra Nang Cape, Krabi</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Railay_Beach" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Ko_Phi_Phi_Le" target="_blank" rel="noopener"><img src="../assets/phuket_phiphi.svg" alt="Maya Bay, Ko Phi Phi Leh" loading="lazy"></a>
+  <div class="gal-cap"><b>Maya Bay, Ko Phi Phi Leh</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Ko_Phi_Phi_Le" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Krabi_province" target="_blank" rel="noopener"><img src="../assets/phuket_kohhong.svg" alt="Krabi &amp; Mu Ko Hong limestone islands" loading="lazy"></a>
+  <div class="gal-cap"><b>Krabi &amp; Mu Ko Hong limestone islands</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Krabi_province" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Ko_Lipe" target="_blank" rel="noopener"><img src="../assets/phuket_kolipe.svg" alt="Ko Lipe turquoise anchorage" loading="lazy"></a>
+  <div class="gal-cap"><b>Ko Lipe turquoise anchorage</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Ko_Lipe" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Tarutao_National_Park" target="_blank" rel="noopener"><img src="../assets/phuket_tarutao.svg" alt="Ko Tarutao Marine National Park" loading="lazy"></a>
+  <div class="gal-cap"><b>Ko Tarutao Marine National Park</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Tarutao_National_Park" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Reference &amp; showcase itinerary adapted from M/Y Lady Christine archives (all private names removed). Navigation, anchorages, and seasonal notes are advisory only — verify current charts, depths, permits, and local regulations prior to passage.
+</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='home' && window._map) setTimeout(()=>window._map.invalidateSize(), 120);
+}
+function showDay(idx){
+  document.querySelectorAll('.day-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.cal-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+idx).classList.add('active');
+  document.getElementById('cbtn-'+idx).classList.add('active');
+}
+function jumpDay(idx){
+  const btns = document.querySelectorAll('nav.tabs button');
+  showTab('days', btns[1]);
+  showDay(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(typeof L !== 'undefined'){
+  const map = L.map('map').setView([7.45, 98.85], 8);
+  window._map = map;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+  }).addTo(map);
+  const route = [[8.065, 98.445], [7.96, 98.66], [7.965, 98.81], [8.005, 98.838], [8.105, 98.635], [8.08, 98.685], [8.235, 98.525], [8.145, 98.555], [7.815, 98.785], [7.685, 98.77], [7.405, 99.18], [7.375, 99.295], [7.22, 99.065], [6.835, 99.535], [6.485, 99.305], [6.62, 99.62], [6.88, 99.12], [7.595, 98.375], [7.765, 98.465], [7.955, 98.455]];
+  const poly = L.polyline(route, {color:'#0a7ea4', weight:3.5, opacity:0.9, dashArray:'7 5'}).addTo(map);
+  const stops = [{"day": 1, "title": "Phuket Embarkation \u2192 Ko Kai & Ko Tub (Krabi)", "leg": "24 NM \u00b7 ~2h 00m", "lat": 7.96, "lon": 98.81, "approx": true}, {"day": 2, "title": "Krabi \u2014 Ao Nang & Railay / Phra Nang Cape", "leg": "6 NM \u00b7 ~0h 30m", "lat": 8.005, "lon": 98.838, "approx": true}, {"day": 3, "title": "Koh Yao Noi & Koh Yao Yai", "leg": "16 NM \u00b7 ~1h 20m", "lat": 8.105, "lon": 98.635, "approx": true}, {"day": 4, "title": "Mu Ko Hong (Hong Island Lagoon)", "leg": "6 NM \u00b7 ~0h 30m", "lat": 8.08, "lon": 98.685, "approx": true}, {"day": 5, "title": "Northern Phang Nga Bay Karsts & Mangrove River", "leg": "18 NM \u00b7 ~1h 30m", "lat": 8.235, "lon": 98.525, "approx": true}, {"day": 6, "title": "Bamboo Island \u2192 Ko Phi Phi Don & Ko Phi Phi Leh", "leg": "34 NM \u00b7 ~2h 45m", "lat": 7.685, "lon": 98.77, "approx": true}, {"day": 7, "title": "Mu Ko Phetra \u2014 Ko Muk (Emerald Cave), Ko Ngai & Ko Kradan", "leg": "36 NM \u00b7 ~3h 00m", "lat": 7.375, "lon": 99.295, "approx": true}, {"day": 8, "title": "Ko Rok Noi & Ko Rok Yai", "leg": "24 NM \u00b7 ~2h 00m", "lat": 7.22, "lon": 99.065, "approx": true}, {"day": 9, "title": "Ko Bulon Lae \u2192 Ko Lipe (Adang Archipelago)", "leg": "52 NM \u00b7 ~4h 15m", "lat": 6.485, "lon": 99.305, "approx": true}, {"day": 10, "title": "Ko Tarutao Marine National Park", "leg": "26 NM \u00b7 ~2h 05m", "lat": 6.62, "lon": 99.62, "approx": true}, {"day": 11, "title": "Ko Racha Yai & Ko Racha Noi \u2192 Ko Hi / Phuket Return", "leg": "80 NM \u00b7 ~6h 30m", "lat": 7.595, "lon": 98.375, "approx": true}];
+  const boatIcon = (day) => L.divIcon({
+    className: 'boat-pin',
+    html: '<div style="background:#0b2540;color:#fff;border:2px solid #c89d54;border-radius:99px;padding:3px 7px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)">⛵ D'+day+'</div>',
+    iconSize: [44, 24], iconAnchor: [22, 12]
+  });
+  stops.forEach((s, i) => {
+    L.marker([s.lat, s.lon], {icon: boatIcon(s.day)}).addTo(map)
+      .bindPopup('<b>Day '+s.day+': '+s.title+'</b><br>'+s.leg+(s.approx?' <i>(pin approx.)</i>':'')+'<br><a href="javascript:jumpDay('+i+')">Open day brief →</a>');
+  });
+  map.fitBounds(poly.getBounds().pad(0.12));
+}
+</script>
+</body>
+</html>

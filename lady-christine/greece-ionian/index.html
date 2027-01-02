@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greece — Ionian Islands (Corfu to Ithaca) — M/Y Lady Christine Showcase Itinerary</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--navy:#0b2540;--navy2:#13385c;--sea:#0a7ea4;--gold:#c89d54;--sand:#f6f1e7;--ink:#1d2733;--mut:#5b6672;--card:#fff;--line:#e3ddd0;--warn:#fff7e6;--warnb:#e0a83b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+a{color:var(--sea);text-decoration:none} a:hover{text-decoration:underline}
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,37,64,.25)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85}
+header.top .back{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+header.top .back:hover{background:rgba(255,255,255,.25);text-decoration:none}
+.hero-banner{position:relative;height:360px;overflow:hidden;background:var(--navy)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,37,64,.88) 0%,rgba(11,37,64,.28) 55%,rgba(11,37,64,.1) 100%);display:flex;align-items:flex-end;padding:24px 20px}
+.hero-inner{max-width:1160px;width:100%;margin:0 auto;color:#fff}
+.hero-inner .kicker{display:inline-block;background:rgba(200,157,84,.92);color:#0b2540;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.hero-inner h2{margin:0 0 6px;font-size:30px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero-inner p{margin:0;max-width:820px;font-size:14.5px;opacity:.94}
+.credit-pill{position:absolute;top:12px;right:14px;background:rgba(11,37,64,.7);color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+.credit-pill a{color:#cdefff}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:40;overflow-x:auto}
+nav.tabs .tabbar{max-width:1160px;margin:0 auto;display:flex;gap:6px;padding:8px 16px}
+nav.tabs button{background:transparent;border:1px solid transparent;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button:hover{background:var(--sand);color:var(--navy)}
+nav.tabs button.active{background:var(--navy);color:#fff}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
+.panel{display:none} .panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,37,64,.05)}
+.card h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.specs-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 18px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.spec .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
+.spec .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:2px}
+#map{height:440px;width:100%;border-radius:12px;border:1px solid var(--line);z-index:1}
+.map-note{font-size:12px;color:var(--mut);margin-top:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.cal-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 9px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.cal-btn:hover{border-color:var(--sea)}
+.cal-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal-btn .dnum{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;opacity:.75}
+.cal-btn .dstop{font-size:13px;font-weight:700;margin-top:2px;display:block;line-height:1.25}
+.day-card{display:none} .day-card.active{display:block}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.day-head h3{margin:0;font-size:21px;color:var(--navy)}
+.pill{display:inline-block;background:#e8f4f8;color:#0a5c78;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:99px}
+.pill-approx{background:#fff4d6;color:#7a5200}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.subbox{background:#faf8f3;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.subbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--sea)}
+.subbox p{margin:0;font-size:14px}
+table.season{width:100%;border-collapse:collapse;font-size:13.5px}
+table.season th,table.season td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.season th{background:#f2ece0;color:var(--navy);font-weight:700}
+.warn-box{background:var(--warn);border-left:4px solid var(--warnb);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gal-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal-item img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-cap{padding:10px 13px;font-size:13px}
+.gal-cap b{display:block;color:var(--navy);margin-bottom:3px}
+.gal-cap small{color:var(--mut);font-size:11.5px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;text-decoration:none;color:inherit}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,37,64,.12);border-color:var(--sea);text-decoration:none}
+.hub-card img{width:100%;height:190px;object-fit:cover;display:block}
+.hub-card .body{padding:15px 16px;flex:1;display:flex;flex-direction:column}
+.hub-card .meta{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sea);font-weight:700}
+.hub-card h3{margin:4px 0 6px;font-size:18px;color:var(--navy)}
+.hub-card p{margin:0 0 12px;font-size:13.5px;color:var(--mut);flex:1}
+.btn-open{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px;align-self:flex-start}
+.queued-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.qcard{background:#fff;border:1px dashed #cfc6b4;border-radius:12px;padding:14px 16px}
+.qcard .badge{display:inline-block;background:#eee6d6;color:#5a4d36;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.qcard h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.qcard .qmeta{font-size:12px;color:var(--sea);font-weight:600;margin-bottom:5px}
+.qcard p{margin:0;font-size:12.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px;border-top:1px solid var(--line);margin-top:24px}
+@media print{
+  header.top,nav.tabs,.cal-grid,.back{display:none!important}
+  .panel,.day-card{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .hero-banner{height:240px}
+  #map{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>Greece — Ionian Islands (Corfu to Ithaca)</h1>
+      <div class="sub">M/Y Lady Christine Reference Itinerary · Eastern Mediterranean · Ionian Sea · 7 Days · ~125 NM</div>
+    </div>
+  </div>
+  <a class="back" href="../">← All Lady Christine Itineraries</a>
+</header>
+
+<section class="hero-banner">
+  <img src="../assets/greece_corfu.svg" alt="Greece — Ionian Islands (Corfu to Ithaca)">
+  <div class="credit-pill">Photo: <a href="https://en.wikipedia.org/wiki/Old_Fortress,_Corfu" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></div>
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <span class="kicker">Eastern Mediterranean · Ionian Sea · Best May–Oct (Gentle NW Maistro Winds)</span>
+      <h2>Greece — Ionian Islands (Corfu to Ithaca)</h2>
+      <p>Classic 7-day Ionian Islands voyage from Corfu Old Town down through the emerald bays of Syvota, Paxos, and Antipaxos, routing around the dramatic white-cliff west coast of Lefkada (clear of the 2.5 m Lefkas canal), into the sheltered inlets of Meganisi, cosmopolitan Fiskardo on Kefalonia, and mythical Ithaca.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="active" onclick="showTab('home',this)">Home &amp; Route Map</button>
+    <button onclick="showTab('days',this)">Day-by-Day Calendar</button>
+    <button onclick="showTab('water',this)">Water Activities</button>
+    <button onclick="showTab('shore',this)">Shoreside</button>
+    <button onclick="showTab('marine',this)">Marine Life &amp; Safety</button>
+    <button onclick="showTab('gallery',this)">Photo Gallery</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-home" class="panel active">
+    <div class="specs-strip">
+      <div class="spec"><div class="lbl">Vessel Profile</div><div class="val">68.0 m · 1,608 GT</div></div>
+      <div class="spec"><div class="lbl">Draft &amp; Min Depth</div><div class="val">3.60 m (≥ 6.6 m UKC)</div></div>
+      <div class="spec"><div class="lbl">Cruise Speed</div><div class="val">12.5 kn · 7 Days · ~125 NM</div></div>
+      <div class="spec"><div class="lbl">Tenders</div><div class="val">21 &amp; 25 ft Castoldi Jet</div></div>
+      <div class="spec"><div class="lbl">Best Season</div><div class="val">May–Oct (Gentle NW Maistro Winds)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Route Map (Water-Only Waypoints)</h3>
+      <div id="map"></div>
+      <div class="map-note">Blue line shows an advisory water-only route avoiding land. Click any boat icon to see stop details or jump to that day. Official charts, ECDIS, and Master's judgement prevail.</div>
+    </div>
+
+    <div class="card">
+      <h3>Seasonal Wind, Swell &amp; Cruising Windows</h3>
+      <table class="season">
+        <thead><tr><th>Season</th><th>Prevailing Wind</th><th>Typical Swell</th><th>Anchorage Guidance</th></tr></thead>
+        <tbody><tr><td><b>Jun–Sep (Peak Summer Maistro)</b></td><td>NW 10–18 kn afternoons; calm mornings</td><td>0.3–0.8 m sheltered Ionian Sea; light NW chop on exposed W Lefkada coast</td><td>Far gentler than the Aegean Meltemi; mornings are glassy for watersports and west-coast beach stops (Porto Katsiki, Antipaxos).</td></tr><tr><td><b>May &amp; Oct (Shoulder)</b></td><td>Variable 6–14 kn (occasional SE Sirocco)</td><td>0.3–1.0 m; warm sea into Oct</td><td>Uncrowded harbours (Gaios, Fiskardo), lush green hills, ideal for hiking and biking ashore.</td></tr><tr><td><b>Nov–Apr (Off-season)</b></td><td>SE–SW gales &amp; winter rain</td><td>1.5–3.0 m</td><td>Winter lay-up season; most island tavernas and beach clubs closed.</td></tr></tbody>
+      </table>
+      <div class="warn-box"><b>Clearance &amp; Permits:</b> EU/Schengen vessel; Greek e-TEPAI cruising tax and Transit Log / Charter License (if applicable) managed via Greek yacht agent (Corfu / Gouvia). Berth reservations at NAOK Yacht Club (Corfu) and town quays (Gaios, Fiskardo) must be arranged well ahead in peak summer [VERIFY current Greek DEKPA/e-TEPAI rules with agent].</div>
+    </div>
+  </section>
+
+  <section id="tab-days" class="panel">
+    <div class="card">
+      <h3>Select a Day</h3>
+      <div class="cal-grid"><button class="cal-btn active" onclick="showDay(0)" id="cbtn-0"><span class="dnum">Day 1</span><span class="dstop">Corfu — NAOK Yacht Club &amp; Old Town</span></button><button class="cal-btn" onclick="showDay(1)" id="cbtn-1"><span class="dnum">Day 2</span><span class="dstop">Syvota Archipelago</span></button><button class="cal-btn" onclick="showDay(2)" id="cbtn-2"><span class="dnum">Day 3</span><span class="dstop">Paxos (Longos &amp; Gaios)</span></button><button class="cal-btn" onclick="showDay(3)" id="cbtn-3"><span class="dnum">Day 4</span><span class="dstop">West Coast of Lefkada</span></button><button class="cal-btn" onclick="showDay(4)" id="cbtn-4"><span class="dnum">Day 5</span><span class="dstop">Meganisi</span></button><button class="cal-btn" onclick="showDay(5)" id="cbtn-5"><span class="dnum">Day 6</span><span class="dstop">Fiskardo, Kefalonia</span></button><button class="cal-btn" onclick="showDay(6)" id="cbtn-6"><span class="dnum">Day 7</span><span class="dstop">Ithaca (Afales Bay &amp; Kioni)</span></button></div>
+    </div>
+    <div class="card day-card active" id="day-0">
+  <div class="day-head">
+    <h3>Day 1: Corfu — NAOK Yacht Club &amp; Old Town</h3>
+    <div><span class="pill">Embarkation · 0 NM</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Stern-to berth at NAOK Yacht Club (Garitsa Bay, directly beneath Corfu Old Fortress; pre-book berth through Greek agent for 68 m / 3.60 m draft [VERIFY]) or anchor off Garitsa Bay in 8–12 m mud/weed.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Direct gangway step-off at NAOK Yacht Club (walking distance to Old Town &amp; Old Fortress). Fallback if anchored: NAOK tender pontoon or Gouvia Marina (15 min to Corfu Airport, CFU).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>VIP guided tour of Corfu Old Fortress, stroll through UNESCO Old Town, Church of St Spyridon, and Liston promenade.</p></div>
+</div><div class="card day-card" id="day-1">
+  <div class="day-head">
+    <h3>Day 2: Corfu → Syvota Archipelago</h3>
+    <div><span class="pill">18.4 NM · ~1h 30m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Afternoon cruise SE to Syvota (Mourtos) mainland archipelago. Anchor in 10–15 m sand/mud in the lee of Agios Nikolaos / Mourtemeno islets with stern lines ashore to rocks (classic Greek style) or swing free in deeper outer bay.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Short flat-water Castoldi tender run into Syvota village harbour quay (tavernas &amp; boutiques) or secluded turquoise pocket beaches.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Emerald cove swimming between pine-clad islets, relaxed watersports afternoon, sunset dinner on deck or in Syvota harbour.</p></div>
+</div><div class="card day-card" id="day-2">
+  <div class="day-head">
+    <h3>Day 3: Syvota → Paxos (Longos &amp; Gaios)</h3>
+    <div><span class="pill">11.6 NM · ~1h 00m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Cruise south to Paxos; daytime anchorage off Longos Bay (12–18 m sand, clear turquoise water) and afternoon/evening off Gaios (anchor outside the narrow channel in 12–16 m sand — Gaios inner channel is tight for 68 m LOA).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Direct tender run into Gaios waterfront promenade (sheltered, well-lit quay; easy guest step-off) or Longos jetty for lunch.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Olive-grove hillsides, tender cruise to Paxos west-coast Blue Caves in calm morning weather, evening stroll along Gaios promenade.</p></div>
+</div><div class="card day-card" id="day-3">
+  <div class="day-head">
+    <h3>Day 4: Paxos → Antipaxos → West Coast of Lefkada</h3>
+    <div><span class="pill">51.2 NM · ~4h 10m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning 5.4 NM hop to Antipaxos (Voutoumi / Vrika Bay — 10–14 m white sand, morning calm before afternoon NW breeze). Afternoon 45.8 NM passage south along the WEST coast of Lefkada (NOTE: Lefkas Canal has only ~2.5 m depth — impassable for 3.60 m draft!). Anchor off Vasiliki / south Lefkada in 10–15 m sand for overnight shelter.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Antipaxos: Castoldi tender drop near Voutoumi beach (outside swim buoys) for morning swim. West Lefkada (Porto Katsiki / Egremni): calm-weather photo/swim stop only; fallback overnight dock at Vasiliki.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Caribbean-blue waters of Antipaxos, dramatic white limestone cliffs of Porto Katsiki &amp; Egremni, sheltered evening in southern Lefkada.</p></div>
+</div><div class="card day-card" id="day-4">
+  <div class="day-head">
+    <h3>Day 5: Lefkada → Skorpios → Meganisi</h3>
+    <div><span class="pill">12.7 NM · ~1h 05m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning cruise past Skorpios (private island — observe no-landing exclusion zone) into the deep, fjord-like bays of northern Meganisi (Vathy / Abelike / Port Atheni, 12–20 m mud/sand; anchor + stern lines ashore for rock-solid shelter).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Sheltered tender landings at Vathy or Spartochori harbour quays (picturesque hilltop village reached by steps or taxi) plus Papanikolis sea cave exploration.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Scenic pass by Skorpios, crystal-clear fjord bays of Meganisi, full afternoon of jet skis, Seabobs, and waterskiing.</p></div>
+</div><div class="card day-card" id="day-5">
+  <div class="day-head">
+    <h3>Day 6: Meganisi → Fiskardo, Kefalonia</h3>
+    <div><span class="pill">23.0 NM · ~1h 55m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning watersports around Meganisi &amp; Atokos islet, then cruise SW to northern Kefalonia. Anchor off Fiskardo / Emblisi Bay (14–20 m sand/mud; Fiskardo town quay is busy in peak summer — anchor outside or reserve superyacht stern-to spot via agent [VERIFY]).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Short tender run right into Fiskardo&#x27;s Venetian harbour quay (well-lit, sheltered). Next morning: pre-arranged private car from Fiskardo to Melissani Cave (~45 min scenic drive).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Cosmopolitan Venetian harbour of Fiskardo, boutique shopping, coastal biking, upscale waterfront dinner, and next-morning VIP tour to Melissani Underground Lake Cave.</p></div>
+</div><div class="card day-card" id="day-6">
+  <div class="day-head">
+    <h3>Day 7: Kefalonia → Ithaca (Afales Bay &amp; Kioni)</h3>
+    <div><span class="pill">10.0 NM · ~0h 50m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Short hop across the Ithaca Channel to Afales Bay (north Ithaca, 12–18 m sand, sheltered from S/E — watch NW swell) or Polis / Kioni / Vathy Bay (excellent all-round shelter in 12–18 m mud/sand).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Sheltered quay landings at picturesque Kioni or Vathy (capital of Ithaca); seamless airport transfers can be arranged via Kefalonia (EFL) or Preveza/Aktion (PVK).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Mythical island of Odysseus, morning swim in the blue-green waters of Afales Bay, charming harbour lunch in Kioni.</p></div>
+</div>
+  </section>
+
+  <section id="tab-water" class="panel">
+    <div class="card">
+      <h3>Water Activities — Diving, Snorkelling, Fishing &amp; Toys</h3>
+      <div class="two-col"><div class="subbox"><h4>Snorkelling &amp; Caves</h4><p>Blue Caves &amp; sea arches on the west coast of Paxos, crystal-clear Voutoumi &amp; Vrika beaches on Antipaxos, Papanikolis sea cave on Meganisi, and sheltered coves around Atokos and Ithaca.</p></div><div class="subbox"><h4>Scuba Diving</h4><p>Kefalonia underwater caverns &amp; reefs (Fiskardo area), Corfu paleokastritsa walls, and Paxos limestone drop-offs with local dive centres.</p></div><div class="subbox"><h4>Fishing</h4><p>Ionian coastal trolling for amberjack, dentex, sea bream, and small tuna (summer–autumn). Check Greek recreational fishing rules and Posidonia / marine protected areas [VERIFY].</p></div><div class="subbox"><h4>Water Toys</h4><p>Glassy Ionian mornings in Syvota, Meganisi bays, and Afales Bay (Ithaca) are prime for jet skis, Seabobs, waterskiing, paddleboards, and tender cave explorations (strictly outside swim buoys and harbour zones).</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-shore" class="panel">
+    <div class="card">
+      <h3>Shoreside — Beach Clubs, Dining, Resorts &amp; Excursions</h3>
+      <div class="two-col"><div class="subbox"><h4>Historic Towns &amp; Culture</h4><p>UNESCO-listed Corfu Old Town &amp; Old Fortress (Church of St Spyridon, Liston arcade), Venetian pastel waterfront of Fiskardo (Kefalonia), and traditional stone villages of Paxos (Gaios, Lakka, Longos).</p></div><div class="subbox"><h4>Natural Wonders</h4><p>VIP private tour to Melissani Underground Lake Cave (Kefalonia — best around midday when sunbeams illuminate the subterranean turquoise lake) and Drogarati Cave.</p></div><div class="subbox"><h4>Dining &amp; Promenade</h4><p>Waterfront Greek tavernas in Gaios and Longos (Paxos), upscale seafood dining at Tassia&#x27;s &amp; waterfront bistros in Fiskardo, and hillside sunset views over Kioni or Frikes (Ithaca).</p></div><div class="subbox"><h4>Active Ashore</h4><p>Cycling and coastal walking trails from Fiskardo through cypress forests, e-biking on Paxos olive-grove lanes, and cliffside beach visits at Porto Katsiki / Egremni (Lefkada).</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-marine" class="panel">
+    <div class="card">
+      <h3>What's in the Water &amp; Guest Safety Brief</h3>
+      <div class="two-col">
+        <div class="subbox"><h4>Marine Life Normally Seen</h4><p>Mediterranean sea bream, damselfish, ornate wrasse, octopus, loggerhead sea turtles (Caretta caretta, especially around Kefalonia and southern Ionian), bottlenose dolphins, and rare Mediterranean monk seals in remote sea caves.</p></div>
+        <div class="subbox"><h4>Shark History &amp; Realistic Risk</h4><p>Negligible risk — large predatory sharks are extremely rare in the Ionian Sea. Guests can swim and snorkel with complete peace of mind.</p></div>
+        <div class="subbox"><h4>Jellyfish &amp; Stinging Marine Life</h4><p>Occasional mauve stingers (Pelagia noctiluca) or harmless fried-egg jellyfish drift in late summer; check the water before jumping in during onshore breezes.</p></div>
+        <div class="subbox"><h4>Currents &amp; Tides</h4><p>Minimal tidal range (~0.1–0.3 m) and very weak currents; afternoon NW Maistro sea breeze (13:00–18:00) is the main factor for anchorage shelter and stern-to lines.</p></div>
+      </div>
+      <div class="warn-box"><b>Guests' Primary Concern (Sea &amp; Land):</b> Sea: Afternoon NW Maistro gusts and tight stern-to rock-mooring spaces in popular Ionian coves (Syvota, Meganisi, Fiskardo) — plus Posidonia seagrass protection (anchor on sand) and the 2.5 m Lefkas Canal limit (68 m / 3.60 m draft MUST route west of Lefkada!). Land: Midday summer heat and narrow island roads.</div>
+    </div>
+  </section>
+
+  <section id="tab-gallery" class="panel">
+    <div class="card">
+      <h3>Real Location Photography (Credited Sources)</h3>
+      <div class="gallery-grid"><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Old_Fortress,_Corfu" target="_blank" rel="noopener"><img src="../assets/greece_corfu.svg" alt="Corfu Old Fortress &amp; Garitsa Bay" loading="lazy"></a>
+  <div class="gal-cap"><b>Corfu Old Fortress &amp; Garitsa Bay</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Old_Fortress,_Corfu" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Syvota" target="_blank" rel="noopener"><img src="../assets/greece_syvota.svg" alt="Syvota archipelago bays" loading="lazy"></a>
+  <div class="gal-cap"><b>Syvota archipelago bays</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Syvota" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Paxos" target="_blank" rel="noopener"><img src="../assets/greece_paxos.svg" alt="Gaios &amp; Longos, Paxos" loading="lazy"></a>
+  <div class="gal-cap"><b>Gaios &amp; Longos, Paxos</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Paxos" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Antipaxos" target="_blank" rel="noopener"><img src="../assets/greece_antipaxos.svg" alt="Antipaxos crystal anchorage" loading="lazy"></a>
+  <div class="gal-cap"><b>Antipaxos crystal anchorage</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Antipaxos" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://commons.wikimedia.org/wiki/File:Lefkada_kosta.jpg" target="_blank" rel="noopener"><img src="../assets/greece_lefkada.svg" alt="Porto Katsiki, west coast of Lefkada" loading="lazy"></a>
+  <div class="gal-cap"><b>Porto Katsiki, west coast of Lefkada</b><small>Credit: <a href="https://commons.wikimedia.org/wiki/File:Lefkada_kosta.jpg" target="_blank" rel="noopener">Moumouza at English Wikipedia (Public domain)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Fiskardo" target="_blank" rel="noopener"><img src="../assets/greece_fiskardo.svg" alt="Fiskardo harbour, Kefalonia" loading="lazy"></a>
+  <div class="gal-cap"><b>Fiskardo harbour, Kefalonia</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Fiskardo" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://commons.wikimedia.org/wiki/File:Kefallonia_IthakiWW.jpg" target="_blank" rel="noopener"><img src="../assets/greece_ithaca.svg" alt="Ithaca Ionian coastline" loading="lazy"></a>
+  <div class="gal-cap"><b>Ithaca Ionian coastline</b><small>Credit: <a href="https://commons.wikimedia.org/wiki/File:Kefallonia_IthakiWW.jpg" target="_blank" rel="noopener">Wikimedia Commons (Public domain)</a></small></div>
+</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Reference &amp; showcase itinerary adapted from M/Y Lady Christine archives (all private names removed). Navigation, anchorages, and seasonal notes are advisory only — verify current charts, depths, permits, and local regulations prior to passage.
+</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='home' && window._map) setTimeout(()=>window._map.invalidateSize(), 120);
+}
+function showDay(idx){
+  document.querySelectorAll('.day-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.cal-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+idx).classList.add('active');
+  document.getElementById('cbtn-'+idx).classList.add('active');
+}
+function jumpDay(idx){
+  const btns = document.querySelectorAll('nav.tabs button');
+  showTab('days', btns[1]);
+  showDay(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(typeof L !== 'undefined'){
+  const map = L.map('map').setView([38.98, 20.38], 8);
+  window._map = map;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+  }).addTo(map);
+  const route = [[39.6203, 19.9267], [39.4085, 20.2186], [39.4087, 20.2037], [39.2275, 20.1645], [39.2049, 20.2027], [39.1565, 20.2342], [39.1343, 20.2638], [38.85, 20.52], [38.6288, 20.5963], [38.5641, 20.6401], [38.5891, 20.6976], [38.67, 20.7614], [38.6858, 20.8412], [38.6, 20.805], [38.458, 20.585], [38.472, 20.655]];
+  const poly = L.polyline(route, {color:'#0a7ea4', weight:3.5, opacity:0.9, dashArray:'7 5'}).addTo(map);
+  const stops = [{"day": 1, "title": "Corfu \u2014 NAOK Yacht Club & Old Town", "leg": "Embarkation \u00b7 0 NM", "lat": 39.6203, "lon": 19.9267, "approx": false}, {"day": 2, "title": "Corfu \u2192 Syvota Archipelago", "leg": "18.4 NM \u00b7 ~1h 30m", "lat": 39.4071, "lon": 20.2194, "approx": false}, {"day": 3, "title": "Syvota \u2192 Paxos (Longos & Gaios)", "leg": "11.6 NM \u00b7 ~1h 00m", "lat": 39.2271, "lon": 20.1646, "approx": false}, {"day": 4, "title": "Paxos \u2192 Antipaxos \u2192 West Coast of Lefkada", "leg": "51.2 NM \u00b7 ~4h 10m", "lat": 38.6288, "lon": 20.5963, "approx": false}, {"day": 5, "title": "Lefkada \u2192 Skorpios \u2192 Meganisi", "leg": "12.7 NM \u00b7 ~1h 05m", "lat": 38.67, "lon": 20.7614, "approx": false}, {"day": 6, "title": "Meganisi \u2192 Fiskardo, Kefalonia", "leg": "23.0 NM \u00b7 ~1h 55m", "lat": 38.4534, "lon": 20.5864, "approx": false}, {"day": 7, "title": "Kefalonia \u2192 Ithaca (Afales Bay & Kioni)", "leg": "10.0 NM \u00b7 ~0h 50m", "lat": 38.472, "lon": 20.655, "approx": true}];
+  const boatIcon = (day) => L.divIcon({
+    className: 'boat-pin',
+    html: '<div style="background:#0b2540;color:#fff;border:2px solid #c89d54;border-radius:99px;padding:3px 7px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)">⛵ D'+day+'</div>',
+    iconSize: [44, 24], iconAnchor: [22, 12]
+  });
+  stops.forEach((s, i) => {
+    L.marker([s.lat, s.lon], {icon: boatIcon(s.day)}).addTo(map)
+      .bindPopup('<b>Day '+s.day+': '+s.title+'</b><br>'+s.leg+(s.approx?' <i>(pin approx.)</i>':'')+'<br><a href="javascript:jumpDay('+i+')">Open day brief →</a>');
+  });
+  map.fitBounds(poly.getBounds().pad(0.12));
+}
+</script>
+</body>
+</html>
