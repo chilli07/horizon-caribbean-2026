@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>British Virgin Islands — 10-Day Island Hop — M/Y Lady Christine Showcase Itinerary</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--navy:#0b2540;--navy2:#13385c;--sea:#0a7ea4;--gold:#c89d54;--sand:#f6f1e7;--ink:#1d2733;--mut:#5b6672;--card:#fff;--line:#e3ddd0;--warn:#fff7e6;--warnb:#e0a83b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+a{color:var(--sea);text-decoration:none} a:hover{text-decoration:underline}
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,37,64,.25)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85}
+header.top .back{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+header.top .back:hover{background:rgba(255,255,255,.25);text-decoration:none}
+.hero-banner{position:relative;height:360px;overflow:hidden;background:var(--navy)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,37,64,.88) 0%,rgba(11,37,64,.28) 55%,rgba(11,37,64,.1) 100%);display:flex;align-items:flex-end;padding:24px 20px}
+.hero-inner{max-width:1160px;width:100%;margin:0 auto;color:#fff}
+.hero-inner .kicker{display:inline-block;background:rgba(200,157,84,.92);color:#0b2540;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.hero-inner h2{margin:0 0 6px;font-size:30px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero-inner p{margin:0;max-width:820px;font-size:14.5px;opacity:.94}
+.credit-pill{position:absolute;top:12px;right:14px;background:rgba(11,37,64,.7);color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+.credit-pill a{color:#cdefff}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:40;overflow-x:auto}
+nav.tabs .tabbar{max-width:1160px;margin:0 auto;display:flex;gap:6px;padding:8px 16px}
+nav.tabs button{background:transparent;border:1px solid transparent;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button:hover{background:var(--sand);color:var(--navy)}
+nav.tabs button.active{background:var(--navy);color:#fff}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
+.panel{display:none} .panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,37,64,.05)}
+.card h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.specs-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 18px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.spec .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
+.spec .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:2px}
+#map{height:440px;width:100%;border-radius:12px;border:1px solid var(--line);z-index:1}
+.map-note{font-size:12px;color:var(--mut);margin-top:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.cal-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 9px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.cal-btn:hover{border-color:var(--sea)}
+.cal-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal-btn .dnum{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;opacity:.75}
+.cal-btn .dstop{font-size:13px;font-weight:700;margin-top:2px;display:block;line-height:1.25}
+.day-card{display:none} .day-card.active{display:block}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.day-head h3{margin:0;font-size:21px;color:var(--navy)}
+.pill{display:inline-block;background:#e8f4f8;color:#0a5c78;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:99px}
+.pill-approx{background:#fff4d6;color:#7a5200}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.subbox{background:#faf8f3;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.subbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--sea)}
+.subbox p{margin:0;font-size:14px}
+table.season{width:100%;border-collapse:collapse;font-size:13.5px}
+table.season th,table.season td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.season th{background:#f2ece0;color:var(--navy);font-weight:700}
+.warn-box{background:var(--warn);border-left:4px solid var(--warnb);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gal-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal-item img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-cap{padding:10px 13px;font-size:13px}
+.gal-cap b{display:block;color:var(--navy);margin-bottom:3px}
+.gal-cap small{color:var(--mut);font-size:11.5px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;text-decoration:none;color:inherit}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,37,64,.12);border-color:var(--sea);text-decoration:none}
+.hub-card img{width:100%;height:190px;object-fit:cover;display:block}
+.hub-card .body{padding:15px 16px;flex:1;display:flex;flex-direction:column}
+.hub-card .meta{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sea);font-weight:700}
+.hub-card h3{margin:4px 0 6px;font-size:18px;color:var(--navy)}
+.hub-card p{margin:0 0 12px;font-size:13.5px;color:var(--mut);flex:1}
+.btn-open{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px;align-self:flex-start}
+.queued-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.qcard{background:#fff;border:1px dashed #cfc6b4;border-radius:12px;padding:14px 16px}
+.qcard .badge{display:inline-block;background:#eee6d6;color:#5a4d36;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.qcard h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.qcard .qmeta{font-size:12px;color:var(--sea);font-weight:600;margin-bottom:5px}
+.qcard p{margin:0;font-size:12.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px;border-top:1px solid var(--line);margin-top:24px}
+@media print{
+  header.top,nav.tabs,.cal-grid,.back{display:none!important}
+  .panel,.day-card{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .hero-banner{height:240px}
+  #map{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>British Virgin Islands — 10-Day Island Hop</h1>
+      <div class="sub">M/Y Lady Christine Reference Itinerary · Caribbean · Leeward Islands · 10 Days · 73 NM</div>
+    </div>
+  </div>
+  <a class="back" href="../">← All Lady Christine Itineraries</a>
+</header>
+
+<section class="hero-banner">
+  <img src="../assets/bvi_baths.svg" alt="British Virgin Islands — 10-Day Island Hop">
+  <div class="credit-pill">Photo: <a href="https://en.wikipedia.org/wiki/The_Baths" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></div>
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <span class="kicker">Caribbean · Leeward Islands · Best Nov–May (Dry Trade-Wind Season)</span>
+      <h2>British Virgin Islands — 10-Day Island Hop</h2>
+      <p>Classic 10-day, 73 NM leeward island-hop across the British Virgin Islands from Beef Island through Tortola&#x27;s north shore, Jost Van Dyke, Norman and Peter Islands, Cooper Island, Virgin Gorda&#x27;s Baths and North Sound, Great Camanoe, and Guana Island. Short 3–11 NM daytime hops leave every afternoon free for reef snorkelling, beach clubs, and sheltered anchorages.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="active" onclick="showTab('home',this)">Home &amp; Route Map</button>
+    <button onclick="showTab('days',this)">Day-by-Day Calendar</button>
+    <button onclick="showTab('water',this)">Water Activities</button>
+    <button onclick="showTab('shore',this)">Shoreside</button>
+    <button onclick="showTab('marine',this)">Marine Life &amp; Safety</button>
+    <button onclick="showTab('gallery',this)">Photo Gallery</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-home" class="panel active">
+    <div class="specs-strip">
+      <div class="spec"><div class="lbl">Vessel Profile</div><div class="val">68.0 m · 1,608 GT</div></div>
+      <div class="spec"><div class="lbl">Draft &amp; Min Depth</div><div class="val">3.60 m (≥ 6.6 m UKC)</div></div>
+      <div class="spec"><div class="lbl">Cruise Speed</div><div class="val">12.5 kn · 10 Days · 73 NM</div></div>
+      <div class="spec"><div class="lbl">Tenders</div><div class="val">21 &amp; 25 ft Castoldi Jet</div></div>
+      <div class="spec"><div class="lbl">Best Season</div><div class="val">Nov–May (Dry Trade-Wind Season)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Route Map (Water-Only Waypoints)</h3>
+      <div id="map"></div>
+      <div class="map-note">Blue line shows an advisory water-only route avoiding land. Click any boat icon to see stop details or jump to that day. Official charts, ECDIS, and Master's judgement prevail.</div>
+    </div>
+
+    <div class="card">
+      <h3>Seasonal Wind, Swell &amp; Cruising Windows</h3>
+      <table class="season">
+        <thead><tr><th>Season</th><th>Prevailing Wind</th><th>Typical Swell</th><th>Anchorage Guidance</th></tr></thead>
+        <tbody><tr><td><b>Dec–Apr (Peak Winter Trades)</b></td><td>ENE–ESE 12–20 kn</td><td>1.0–2.0 m NE–E open-water swell; occasional winter N groundswell</td><td>Favour leeward S/W bays (The Bight, Great Harbour, North Sound, Cam Bay); avoid exposed N-shore bays during N groundswell.</td></tr><tr><td><b>May–Jun (Early Summer)</b></td><td>E–ESE 10–15 kn</td><td>0.6–1.2 m E swell; calmer north shores</td><td>Excellent visibility and calmer landings at White Bay, Brewers Bay, and The Baths.</td></tr><tr><td><b>Jul–Nov (Hurricane Season)</b></td><td>E–SE 8–15 kn (tropical systems possible)</td><td>Variable; watch NHC outlooks</td><td>Off-season for superyacht cruising; many beach clubs close Aug–Oct [VERIFY].</td></tr></tbody>
+      </table>
+      <div class="warn-box"><b>Clearance &amp; Permits:</b> BVI Customs &amp; Immigration entry/exit required at West End (Soper&#x27;s Hole), Road Town, or Spanish Town; National Parks Trust (NPT) mooring &amp; cruising permit required for reef sites such as The Indians and The Baths [VERIFY current BVI cruising permit &amp; NPT fee schedule with local agent].</div>
+    </div>
+  </section>
+
+  <section id="tab-days" class="panel">
+    <div class="card">
+      <h3>Select a Day</h3>
+      <div class="cal-grid"><button class="cal-btn active" onclick="showDay(0)" id="cbtn-0"><span class="dnum">Day 1</span><span class="dstop">Brewers Bay, Tortola</span></button><button class="cal-btn" onclick="showDay(1)" id="cbtn-1"><span class="dnum">Day 2</span><span class="dstop">Long Bay, Tortola</span></button><button class="cal-btn" onclick="showDay(2)" id="cbtn-2"><span class="dnum">Day 3</span><span class="dstop">White Bay, Jost Van Dyke</span></button><button class="cal-btn" onclick="showDay(3)" id="cbtn-3"><span class="dnum">Day 4</span><span class="dstop">The Bight, Norman Island</span></button><button class="cal-btn" onclick="showDay(4)" id="cbtn-4"><span class="dnum">Day 5</span><span class="dstop">Great Harbour &amp; Deadman&#x27;s Bay, Peter Island</span></button><button class="cal-btn" onclick="showDay(5)" id="cbtn-5"><span class="dnum">Day 6</span><span class="dstop">The Baths, Virgin Gorda</span></button><button class="cal-btn" onclick="showDay(6)" id="cbtn-6"><span class="dnum">Day 7</span><span class="dstop">Virgin Gorda North Sound</span></button><button class="cal-btn" onclick="showDay(7)" id="cbtn-7"><span class="dnum">Day 8</span><span class="dstop">Cam Bay, Great Camanoe</span></button><button class="cal-btn" onclick="showDay(8)" id="cbtn-8"><span class="dnum">Day 9</span><span class="dstop">White Bay, Guana Island</span></button><button class="cal-btn" onclick="showDay(9)" id="cbtn-9"><span class="dnum">Day 10</span><span class="dstop">Beef Island Disembarkation</span></button></div>
+    </div>
+    <div class="card day-card active" id="day-0">
+  <div class="day-head">
+    <h3>Day 1: Beef Island → Brewers Bay, Tortola</h3>
+    <div><span class="pill">11 NM · ~1h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Embarkation off Beef Island / Trellis Bay, then short coastal hop to Brewers Bay (NW Tortola). Anchor outside the reef in 10–15 m sand (well above 6.6 m min depth for 3.60 m draft); good E–SE trade-wind shelter, open to N/NW winter swell — if N swell is running, shift to Norman Island or Soper&#x27;s Hole.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi jet tender pickup at Trellis Bay dock (5 min from EIS airport; coordinate port clearance/dock slot with BVI agent). At Brewers Bay, beach landing on the sandy central/western end inside the reef gap; fallback: Cane Garden Bay dinghy dock or Road Town.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Smooth airport-to-yacht embarkation, first swim in clear turquoise water at Brewers Bay, quiet sunset cocktails away from town.</p></div>
+</div><div class="card day-card" id="day-1">
+  <div class="day-head">
+    <h3>Day 2: Brewers Bay → Cane Garden Bay → Long Bay, Tortola</h3>
+    <div><span class="pill">5 NM · ~0h 25m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning stop off Cane Garden Bay (8–12 m sand outside mooring field), afternoon hop to Long Bay (West End Tortola, 10–14 m sand). Both favour E–SE trades; monitor for N groundswell.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Cane Garden Bay public dinghy dock (watch swim buoys); Long Bay beach landing only in settled swell — fallback: Soper&#x27;s Hole Marina (West End) sheltered pontoon dock.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Callwood Rum Distillery, crescent palm beach at Cane Garden Bay, afternoon watersports and sunset off Long Bay.</p></div>
+</div><div class="card day-card" id="day-2">
+  <div class="day-head">
+    <h3>Day 3: Long Bay → Sandy Spit → White Bay, Jost Van Dyke</h3>
+    <div><span class="pill">7 NM · ~0h 35m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning stop off Sandy Spit (east end of Jost Van Dyke, 12–16 m sand, daytime only), then move around to White Bay (SW JVD). Anchor outside the reef in 12–18 m sand with ample 68 m swing room; watch reef heads.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Sandy Spit: gentle leeward sand-spit landing in calm weather. White Bay: reef-pass entry into the lagoon (watch surf/swell) to sandy beach near Soggy Dollar Bar. Fallback: Great Harbour (JVD) sheltered customs/ferry dock + 5-min taxi over the hill.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Postcard desert-island sandbar at Sandy Spit, iconic afternoon at White Bay beach bars, stargazing overnight anchorage.</p></div>
+</div><div class="card day-card" id="day-3">
+  <div class="day-head">
+    <h3>Day 4: White Bay → The Indians → The Bight, Norman Island</h3>
+    <div><span class="pill">8 NM · ~0h 40m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning snorkel stop off The Indians (yacht stands off / drifts or uses deep water outside NPT day buoys — never anchor on coral), then anchor in The Bight, Norman Island (10–15 m sand/mud outside mooring field). One of the BVI&#x27;s best all-round sheltered overnight anchorages.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Pirates Bight restaurant dinghy dock (sheltered, well-lit, easy guest step-off; reserve dinner table ahead). The Caves &amp; The Indians reached in 5 min by Castoldi tender.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>World-class coral pinnacle snorkelling at The Indians, exploring the sea caves of Norman Island, sunset drinks and dinner ashore at Pirates Bight.</p></div>
+</div><div class="card day-card" id="day-4">
+  <div class="day-head">
+    <h3>Day 5: The Bight → Great Harbour &amp; Deadman&#x27;s Bay, Peter Island</h3>
+    <div><span class="pill">4 NM · ~0h 25m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Short morning hop to Great Harbour on the north side of Peter Island (12–18 m sand/mud, deep and very well sheltered from E–SE trades with generous 68 m swing room). Optional daytime stop off Deadman&#x27;s Bay.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Peter Island Resort marina/dock in Sprat Bay (prior reservation/permission required for non-resident guests [VERIFY]); sandy beach landing at Deadman&#x27;s Bay in settled weather. Fallback: Road Town.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Quiet deep-water harbour ideal for full toy deployment (Seabobs, paddleboards, kayaks), crescent beach walk at Deadman&#x27;s Bay.</p></div>
+</div><div class="card day-card" id="day-5">
+  <div class="day-head">
+    <h3>Day 6: Peter Island → Cooper Island → The Baths, Virgin Gorda</h3>
+    <div><span class="pill">10 NM · ~0h 50m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning stop off Manchioneel Bay, Cooper Island (12–15 m sand outside moorings; seagrass/turtle habitat — anchor strictly on sand). Afternoon hop to The Baths / Spring Bay (Virgin Gorda, 12–16 m sand off the boulders; daytime or settled overnight only — roll risk if N/W swell).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Cooper Island Beach Club dinghy dock (reserve lunch ahead). At The Baths, use NPT dinghy mooring line and swim/wade ashore (no tenders onto the swim beach); fallback for dry step-off: Virgin Gorda Yacht Harbour (Spanish Town) + 10-min taxi to The Baths top trail.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Turtle snorkelling at Cistern Point, rum tasting &amp; lunch at Cooper Island, exploring the monumental granite grottos and tidal pools of The Baths.</p></div>
+</div><div class="card day-card" id="day-6">
+  <div class="day-head">
+    <h3>Day 7: The Baths → Virgin Gorda North Sound</h3>
+    <div><span class="pill">9 NM · ~0h 45m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Scenic passage north into Virgin Gorda North Sound (enter via well-charted main northern channel with ≥ 10 m depth — verify chart depths for 3.60 m draft). Anchor in 10–14 m sand/mud off Bitter End / Prickly Pear; superb 360° reef shelter.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Bitter End Yacht Club, Saba Rock, and Oil Nut Bay all offer sheltered private docks (confirm tender permission &amp; dining reservations ahead). Easy, flat-water tender runs day and night.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Protected playground for watersports, lunch at Saba Rock, Bitter End promenade, and sunset cocktails in the Sound.</p></div>
+</div><div class="card day-card" id="day-7">
+  <div class="day-head">
+    <h3>Day 8: North Sound → The Dogs → Cam Bay, Great Camanoe</h3>
+    <div><span class="pill">10 NM · ~0h 55m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning dive/snorkel stop off George Dog &amp; Great Dog (stand off or use deep water outside reef — NPT park rules apply), then anchor in Lee Bay / Cam Bay off Great Camanoe (10–14 m sand, sheltered from E trades).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to Lee Bay / Cam Bay sandy shore for beach exploration; fallback: Marina Cay or Trellis Bay dock nearby.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>The Chimney &amp; Coral Gardens snorkelling at The Dogs, unspoilt marine-park bay and quiet anchor night off Great Camanoe.</p></div>
+</div><div class="card day-card" id="day-8">
+  <div class="day-head">
+    <h3>Day 9: Cam Bay → White Bay, Guana Island</h3>
+    <div><span class="pill">3 NM · ~0h 20m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Very short hop to White Bay on the SW leeward side of Guana Island (10–14 m sand, excellent shelter in E–NE trades; respect Monkey Point marine reserve on the southern tip).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>White Bay beach is open below the high-water mark; note Guana Island itself is a private resort island — inland access requires prior resort permission [VERIFY]. Monkey Point snorkel run is 3 min by tender.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Final full day of snorkelling with turtles and schooling baitfish at Monkey Point, beach picnic, and farewell dinner on board.</p></div>
+</div><div class="card day-card" id="day-9">
+  <div class="day-head">
+    <h3>Day 10: Guana Island → Beef Island Disembarkation</h3>
+    <div><span class="pill">6 NM · ~0h 35m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Easy morning cruise back to Beef Island / Trellis Bay anchorage (10–14 m sand outside mooring field) for guest disembarkation.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender transfer to Trellis Bay dock (5 min to Terrance B. Lettsome Airport, EIS); confirm baggage van and outward clearance with BVI agent.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Leisurely breakfast underway, effortless 5-minute airport transfer from Trellis Bay.</p></div>
+</div>
+  </section>
+
+  <section id="tab-water" class="panel">
+    <div class="card">
+      <h3>Water Activities — Diving, Snorkelling, Fishing &amp; Toys</h3>
+      <div class="two-col"><div class="subbox"><h4>Snorkelling</h4><p>The Indians (coral pinnacles off Norman Island), The Caves at Norman Island, The Baths granite boulders (Virgin Gorda), The Dogs (George Dog &amp; Chimney), Monkey Point on Guana Island, and Cistern Point at Cooper Island.</p></div><div class="subbox"><h4>Scuba Diving</h4><p>RMS Rhone wreck (Salt Island — iconic Caribbean wreck dive), The Chimney &amp; Coral Gardens at The Dogs, and Blonde Rock near Peter Island. Rendezvous dive guides recommended [VERIFY NPT dive permit].</p></div><div class="subbox"><h4>Fishing</h4><p>Inshore tarpon/bonefish flats (Anegada/North Sound with licensed guide) and offshore pelagic trolling (mahi-mahi, wahoo, blackfin tuna Nov–May) on the North Drop. BVI recreational fishing permit required for non-belongers [VERIFY BVI Dept. of Agriculture &amp; Fisheries].</p></div><div class="subbox"><h4>Water Toys &amp; Swimming</h4><p>Calm morning conditions in The Bight, Great Harbour, North Sound, and White Bay (Guana) suit Seabobs, paddleboards, kayaks, and wake/towables outside swimming/mooring zones. Respect BVI no-wake &amp; swim-buoyed zones.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-shore" class="panel">
+    <div class="card">
+      <h3>Shoreside — Beach Clubs, Dining, Resorts &amp; Excursions</h3>
+      <div class="two-col"><div class="subbox"><h4>Beach Clubs &amp; Bars</h4><p>Soggy Dollar Bar &amp; Hendo&#x27;s Hideout (White Bay, Jost Van Dyke), Pirates Bight &amp; Willy T (The Bight, Norman Island), Cooper Island Beach Club (rum bar &amp; microbrewery), Saba Rock &amp; Bitter End Yacht Club (Virgin Gorda North Sound).</p></div><div class="subbox"><h4>Resorts &amp; Dining</h4><p>Rosewood Little Dix Bay (Virgin Gorda), Oil Nut Bay (Virgin Gorda — tender/heli access by reservation), Peter Island Resort (Deadman&#x27;s Bay), and Trellis Bay artisan village (Beef Island).</p></div><div class="subbox"><h4>Hikes &amp; Landmarks</h4><p>The Baths boulder trail to Devil&#x27;s Bay (Virgin Gorda), Gorda Peak National Park trail, Bubbly Pool hike (East Jost Van Dyke), and Cane Garden Bay Callwood Rum Distillery (Tortola).</p></div><div class="subbox"><h4>Transfers &amp; Logistics</h4><p>Terrance B. Lettsome International Airport (EIS) on Beef Island sits 5 minutes from Trellis Bay for smooth embarkation/disembarkation; West End (Tortola) ferry terminal links to St Thomas.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-marine" class="panel">
+    <div class="card">
+      <h3>What's in the Water &amp; Guest Safety Brief</h3>
+      <div class="two-col">
+        <div class="subbox"><h4>Marine Life Normally Seen</h4><p>Green and hawksbill sea turtles (especially at Monkey Point, Maho, and Cooper Island), southern stingrays, spotted eagle rays, nurse sharks, tarpon, French angelfish, parrotfish, sergeant majors, and vibrant sea fans.</p></div>
+        <div class="subbox"><h4>Shark History &amp; Realistic Risk</h4><p>Nurse sharks (docile bottom-dwellers) and occasional Caribbean reef sharks are seen on outer reefs like The Dogs and The Indians. Unprovoked shark bites in the BVI are extremely rare; avoid swimming at dusk/dawn near baitfish or spear-fishing areas.</p></div>
+        <div class="subbox"><h4>Jellyfish &amp; Stinging Marine Life</h4><p>Generally uncommon; occasional moon jellies and seasonal thimble jellyfish (&#x27;sea lice&#x27; larvae, Mar–Jun) or rare Portuguese man-o&#x27;-war on windward/northern beaches after strong onshore winds.</p></div>
+        <div class="subbox"><h4>Currents &amp; Tides</h4><p>Micro-tidal range (~0.3–0.5 m). Noticeable tidal sets (1–2 kn) run through Sir Francis Drake Channel cuts such as The Dogs, Round Rock Passage, and West End/Thatch Island Cut.</p></div>
+      </div>
+      <div class="warn-box"><b>Guests' Primary Concern (Sea &amp; Land):</b> Sea: North groundswell (Nov–Mar) can turn north-facing beaches (Brewers Bay, Cane Garden Bay, White Bay JVD, The Baths) into heavy shorebreak for tender beach landings. Land: Strong tropical UV sun, slippery wet boulders at The Baths, and manchineel trees near beaches (avoid touching sap/fruit).</div>
+    </div>
+  </section>
+
+  <section id="tab-gallery" class="panel">
+    <div class="card">
+      <h3>Real Location Photography (Credited Sources)</h3>
+      <div class="gallery-grid"><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/The_Baths" target="_blank" rel="noopener"><img src="../assets/bvi_baths.svg" alt="The Baths, Virgin Gorda" loading="lazy"></a>
+  <div class="gal-cap"><b>The Baths, Virgin Gorda</b><small>Credit: <a href="https://en.wikipedia.org/wiki/The_Baths" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Jost_Van_Dyke" target="_blank" rel="noopener"><img src="../assets/bvi_whitebay.svg" alt="White Bay, Jost Van Dyke" loading="lazy"></a>
+  <div class="gal-cap"><b>White Bay, Jost Van Dyke</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Jost_Van_Dyke" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Norman_Island" target="_blank" rel="noopener"><img src="../assets/bvi_norman.svg" alt="The Bight, Norman Island" loading="lazy"></a>
+  <div class="gal-cap"><b>The Bight, Norman Island</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Norman_Island" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Virgin_Gorda" target="_blank" rel="noopener"><img src="../assets/bvi_gorda.svg" alt="Virgin Gorda North Sound" loading="lazy"></a>
+  <div class="gal-cap"><b>Virgin Gorda North Sound</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Virgin_Gorda" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Peter_Island" target="_blank" rel="noopener"><img src="../assets/bvi_peter.svg" alt="Peter Island &amp; Deadman&#x27;s Bay" loading="lazy"></a>
+  <div class="gal-cap"><b>Peter Island &amp; Deadman&#x27;s Bay</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Peter_Island" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Tortola" target="_blank" rel="noopener"><img src="../assets/bvi_tortola.svg" alt="Tortola north coast &amp; Brewers Bay" loading="lazy"></a>
+  <div class="gal-cap"><b>Tortola north coast &amp; Brewers Bay</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Tortola" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Reference &amp; showcase itinerary adapted from M/Y Lady Christine archives (all private names removed). Navigation, anchorages, and seasonal notes are advisory only — verify current charts, depths, permits, and local regulations prior to passage.
+</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='home' && window._map) setTimeout(()=>window._map.invalidateSize(), 120);
+}
+function showDay(idx){
+  document.querySelectorAll('.day-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.cal-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+idx).classList.add('active');
+  document.getElementById('cbtn-'+idx).classList.add('active');
+}
+function jumpDay(idx){
+  const btns = document.querySelectorAll('nav.tabs button');
+  showTab('days', btns[1]);
+  showDay(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(typeof L !== 'undefined'){
+  const map = L.map('map').setView([18.43, -64.54], 11);
+  window._map = map;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+  }).addTo(map);
+  const route = [[18.448, -64.534], [18.468, -64.545], [18.472, -64.595], [18.458, -64.652], [18.452, -64.664], [18.432, -64.685], [18.426, -64.696], [18.435, -64.718], [18.452, -64.711], [18.442, -64.748], [18.436, -64.762], [18.415, -64.755], [18.375, -64.69], [18.332, -64.629], [18.318, -64.618], [18.335, -64.602], [18.356, -64.578], [18.378, -64.525], [18.382, -64.513], [18.415, -64.462], [18.431, -64.447], [18.465, -64.458], [18.51, -64.405], [18.504, -64.365], [18.498, -64.395], [18.485, -64.462], [18.476, -64.533], [18.478, -64.576], [18.468, -64.555], [18.448, -64.534]];
+  const poly = L.polyline(route, {color:'#0a7ea4', weight:3.5, opacity:0.9, dashArray:'7 5'}).addTo(map);
+  const stops = [{"day": 1, "title": "Beef Island \u2192 Brewers Bay, Tortola", "leg": "11 NM \u00b7 ~1h 00m", "lat": 18.448, "lon": -64.652, "approx": true}, {"day": 2, "title": "Brewers Bay \u2192 Cane Garden Bay \u2192 Long Bay, Tortola", "leg": "5 NM \u00b7 ~0h 25m", "lat": 18.426, "lon": -64.696, "approx": true}, {"day": 3, "title": "Long Bay \u2192 Sandy Spit \u2192 White Bay, Jost Van Dyke", "leg": "7 NM \u00b7 ~0h 35m", "lat": 18.442, "lon": -64.756, "approx": true}, {"day": 4, "title": "White Bay \u2192 The Indians \u2192 The Bight, Norman Island", "leg": "8 NM \u00b7 ~0h 40m", "lat": 18.318, "lon": -64.618, "approx": true}, {"day": 5, "title": "The Bight \u2192 Great Harbour & Deadman's Bay, Peter Island", "leg": "4 NM \u00b7 ~0h 25m", "lat": 18.356, "lon": -64.578, "approx": true}, {"day": 6, "title": "Peter Island \u2192 Cooper Island \u2192 The Baths, Virgin Gorda", "leg": "10 NM \u00b7 ~0h 50m", "lat": 18.431, "lon": -64.447, "approx": true}, {"day": 7, "title": "The Baths \u2192 Virgin Gorda North Sound", "leg": "9 NM \u00b7 ~0h 45m", "lat": 18.504, "lon": -64.365, "approx": true}, {"day": 8, "title": "North Sound \u2192 The Dogs \u2192 Cam Bay, Great Camanoe", "leg": "10 NM \u00b7 ~0h 55m", "lat": 18.476, "lon": -64.533, "approx": true}, {"day": 9, "title": "Cam Bay \u2192 White Bay, Guana Island", "leg": "3 NM \u00b7 ~0h 20m", "lat": 18.478, "lon": -64.576, "approx": true}, {"day": 10, "title": "Guana Island \u2192 Beef Island Disembarkation", "leg": "6 NM \u00b7 ~0h 35m", "lat": 18.448, "lon": -64.534, "approx": true}];
+  const boatIcon = (day) => L.divIcon({
+    className: 'boat-pin',
+    html: '<div style="background:#0b2540;color:#fff;border:2px solid #c89d54;border-radius:99px;padding:3px 7px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)">⛵ D'+day+'</div>',
+    iconSize: [44, 24], iconAnchor: [22, 12]
+  });
+  stops.forEach((s, i) => {
+    L.marker([s.lat, s.lon], {icon: boatIcon(s.day)}).addTo(map)
+      .bindPopup('<b>Day '+s.day+': '+s.title+'</b><br>'+s.leg+(s.approx?' <i>(pin approx.)</i>':'')+'<br><a href="javascript:jumpDay('+i+')">Open day brief →</a>');
+  });
+  map.fitBounds(poly.getBounds().pad(0.12));
+}
+</script>
+</body>
+</html>

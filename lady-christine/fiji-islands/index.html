@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiji — Mamanuca, Yasawa &amp; Lau Group Expedition — M/Y Lady Christine Showcase Itinerary</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--navy:#0b2540;--navy2:#13385c;--sea:#0a7ea4;--gold:#c89d54;--sand:#f6f1e7;--ink:#1d2733;--mut:#5b6672;--card:#fff;--line:#e3ddd0;--warn:#fff7e6;--warnb:#e0a83b}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+a{color:var(--sea);text-decoration:none} a:hover{text-decoration:underline}
+header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(11,37,64,.25)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85}
+header.top .back{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+header.top .back:hover{background:rgba(255,255,255,.25);text-decoration:none}
+.hero-banner{position:relative;height:360px;overflow:hidden;background:var(--navy)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,37,64,.88) 0%,rgba(11,37,64,.28) 55%,rgba(11,37,64,.1) 100%);display:flex;align-items:flex-end;padding:24px 20px}
+.hero-inner{max-width:1160px;width:100%;margin:0 auto;color:#fff}
+.hero-inner .kicker{display:inline-block;background:rgba(200,157,84,.92);color:#0b2540;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.hero-inner h2{margin:0 0 6px;font-size:30px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero-inner p{margin:0;max-width:820px;font-size:14.5px;opacity:.94}
+.credit-pill{position:absolute;top:12px;right:14px;background:rgba(11,37,64,.7);color:#fff;font-size:11px;padding:4px 9px;border-radius:6px;backdrop-filter:blur(4px)}
+.credit-pill a{color:#cdefff}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:40;overflow-x:auto}
+nav.tabs .tabbar{max-width:1160px;margin:0 auto;display:flex;gap:6px;padding:8px 16px}
+nav.tabs button{background:transparent;border:1px solid transparent;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap;transition:.15s}
+nav.tabs button:hover{background:var(--sand);color:var(--navy)}
+nav.tabs button.active{background:var(--navy);color:#fff}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
+.panel{display:none} .panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(11,37,64,.05)}
+.card h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.specs-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 18px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.spec .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
+.spec .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:2px}
+#map{height:440px;width:100%;border-radius:12px;border:1px solid var(--line);z-index:1}
+.map-note{font-size:12px;color:var(--mut);margin-top:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:16px}
+.cal-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 9px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+.cal-btn:hover{border-color:var(--sea)}
+.cal-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal-btn .dnum{font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:700;opacity:.75}
+.cal-btn .dstop{font-size:13px;font-weight:700;margin-top:2px;display:block;line-height:1.25}
+.day-card{display:none} .day-card.active{display:block}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.day-head h3{margin:0;font-size:21px;color:var(--navy)}
+.pill{display:inline-block;background:#e8f4f8;color:#0a5c78;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:99px}
+.pill-approx{background:#fff4d6;color:#7a5200}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.subbox{background:#faf8f3;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.subbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--sea)}
+.subbox p{margin:0;font-size:14px}
+table.season{width:100%;border-collapse:collapse;font-size:13.5px}
+table.season th,table.season td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.season th{background:#f2ece0;color:var(--navy);font-weight:700}
+.warn-box{background:var(--warn);border-left:4px solid var(--warnb);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.gal-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal-item img{width:100%;height:210px;object-fit:cover;display:block}
+.gal-cap{padding:10px 13px;font-size:13px}
+.gal-cap b{display:block;color:var(--navy);margin-bottom:3px}
+.gal-cap small{color:var(--mut);font-size:11.5px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s;text-decoration:none;color:inherit}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,37,64,.12);border-color:var(--sea);text-decoration:none}
+.hub-card img{width:100%;height:190px;object-fit:cover;display:block}
+.hub-card .body{padding:15px 16px;flex:1;display:flex;flex-direction:column}
+.hub-card .meta{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sea);font-weight:700}
+.hub-card h3{margin:4px 0 6px;font-size:18px;color:var(--navy)}
+.hub-card p{margin:0 0 12px;font-size:13.5px;color:var(--mut);flex:1}
+.btn-open{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px;align-self:flex-start}
+.queued-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.qcard{background:#fff;border:1px dashed #cfc6b4;border-radius:12px;padding:14px 16px}
+.qcard .badge{display:inline-block;background:#eee6d6;color:#5a4d36;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.qcard h4{margin:0 0 4px;font-size:15.5px;color:var(--navy)}
+.qcard .qmeta{font-size:12px;color:var(--sea);font-weight:600;margin-bottom:5px}
+.qcard p{margin:0;font-size:12.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 16px;border-top:1px solid var(--line);margin-top:24px}
+@media print{
+  header.top,nav.tabs,.cal-grid,.back{display:none!important}
+  .panel,.day-card{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .hero-banner{height:240px}
+  #map{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>Fiji — Mamanuca, Yasawa &amp; Lau Group Expedition</h1>
+      <div class="sub">M/Y Lady Christine Reference Itinerary · South Pacific · Fiji Archipelago · 15 Days · ~420 NM</div>
+    </div>
+  </div>
+  <a class="back" href="../">← All Lady Christine Itineraries</a>
+</header>
+
+<section class="hero-banner">
+  <img src="../assets/fiji_mamanuca.svg" alt="Fiji — Mamanuca, Yasawa &amp; Lau Group Expedition">
+  <div class="credit-pill">Photo: <a href="https://en.wikipedia.org/wiki/Mamanuca_Islands" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></div>
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <span class="kicker">South Pacific · Fiji Archipelago · Best May–Oct (Dry SE Trade-Wind Season)</span>
+      <h2>Fiji — Mamanuca, Yasawa &amp; Lau Group Expedition</h2>
+      <p>Flagship 15-day Fijian superyacht voyage combining the volcanic peaks, Blue Lagoon, manta-ray channel, and Sawa-i-Lau limestone caves of the Mamanuca &amp; Yasawa chains with the lush waterfalls of Taveuni, remote limestone-mushroom Bay of Islands at Vanua Balavu (Northern Lau), and Beqa Lagoon&#x27;s famous shark dive.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="tabbar">
+    <button class="active" onclick="showTab('home',this)">Home &amp; Route Map</button>
+    <button onclick="showTab('days',this)">Day-by-Day Calendar</button>
+    <button onclick="showTab('water',this)">Water Activities</button>
+    <button onclick="showTab('shore',this)">Shoreside</button>
+    <button onclick="showTab('marine',this)">Marine Life &amp; Safety</button>
+    <button onclick="showTab('gallery',this)">Photo Gallery</button>
+  </div>
+</nav>
+
+<main>
+  <section id="tab-home" class="panel active">
+    <div class="specs-strip">
+      <div class="spec"><div class="lbl">Vessel Profile</div><div class="val">68.0 m · 1,608 GT</div></div>
+      <div class="spec"><div class="lbl">Draft &amp; Min Depth</div><div class="val">3.60 m (≥ 6.6 m UKC)</div></div>
+      <div class="spec"><div class="lbl">Cruise Speed</div><div class="val">12.5 kn · 15 Days · ~420 NM</div></div>
+      <div class="spec"><div class="lbl">Tenders</div><div class="val">21 &amp; 25 ft Castoldi Jet</div></div>
+      <div class="spec"><div class="lbl">Best Season</div><div class="val">May–Oct (Dry SE Trade-Wind Season)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Interactive Route Map (Water-Only Waypoints)</h3>
+      <div id="map"></div>
+      <div class="map-note">Blue line shows an advisory water-only route avoiding land. Click any boat icon to see stop details or jump to that day. Official charts, ECDIS, and Master's judgement prevail.</div>
+    </div>
+
+    <div class="card">
+      <h3>Seasonal Wind, Swell &amp; Cruising Windows</h3>
+      <table class="season">
+        <thead><tr><th>Season</th><th>Prevailing Wind</th><th>Typical Swell</th><th>Anchorage Guidance</th></tr></thead>
+        <tbody><tr><td><b>May–Oct (Dry SE Trades — Prime)</b></td><td>SE–ESE 12–20 kn</td><td>1.0–2.0 m SE trade swell in open passages; flat inside reef lagoons</td><td>Dry, sunny 24–28°C days; best visibility for reefs and manta rays (May–Oct at Drawaqa). Favour NW leeward anchorages (Waya, Navadra, Blue Lagoon, Viani Bay).</td></tr><tr><td><b>Nov–Apr (Wet / Cyclone Season)</b></td><td>Variable / NE–NW squalls</td><td>Higher humidity, heavy rain &amp; tropical cyclone risk</td><td>Off-season for outer-island cruising (Lau Group); higher rainfall on Taveuni.</td></tr></tbody>
+      </table>
+      <div class="warn-box"><b>Clearance &amp; Permits:</b> Fiji Customs, Immigration, Biosecurity &amp; Cruising Permit via Port Denarau / Lautoka (Port of Entry) with Fiji yacht agent (e.g., Baobab Marine). Traditional &#x27;Sevusevu&#x27; (kava root presentation) is essential etiquette before going ashore or diving at outer-island villages (Yasawas, Kioa, Lau Group) [VERIFY current Fiji cruising permit &amp; marine reserve fees with agent].</div>
+    </div>
+  </section>
+
+  <section id="tab-days" class="panel">
+    <div class="card">
+      <h3>Select a Day</h3>
+      <div class="cal-grid"><button class="cal-btn active" onclick="showDay(0)" id="cbtn-0"><span class="dnum">Day 1</span><span class="dstop">Waya Island (Yalobi &amp; NW Bay)</span></button><button class="cal-btn" onclick="showDay(1)" id="cbtn-1"><span class="dnum">Day 2</span><span class="dstop">Drawaqa (Manta Ray Channel)</span></button><button class="cal-btn" onclick="showDay(2)" id="cbtn-2"><span class="dnum">Day 3</span><span class="dstop">Nanuya Lailai (Blue Lagoon)</span></button><button class="cal-btn" onclick="showDay(3)" id="cbtn-3"><span class="dnum">Day 4</span><span class="dstop">Sawa-i-Lau Limestone Caves</span></button><button class="cal-btn" onclick="showDay(4)" id="cbtn-4"><span class="dnum">Day 5</span><span class="dstop">Rabi Island (Manta Cleaning Station)</span></button><button class="cal-btn" onclick="showDay(5)" id="cbtn-5"><span class="dnum">Day 6</span><span class="dstop">Viani Bay</span></button><button class="cal-btn" onclick="showDay(6)" id="cbtn-6"><span class="dnum">Day 7</span><span class="dstop">Viani Bay &amp; Taveuni (&#x27;The Garden Island&#x27;)</span></button><button class="cal-btn" onclick="showDay(7)" id="cbtn-7"><span class="dnum">Day 8</span><span class="dstop">Overnight to Vanua Balavu — Bay of Islands (Northern Lau)</span></button><button class="cal-btn" onclick="showDay(8)" id="cbtn-8"><span class="dnum">Day 9</span><span class="dstop">Overnight to Pacific Harbour</span></button><button class="cal-btn" onclick="showDay(9)" id="cbtn-9"><span class="dnum">Day 10</span><span class="dstop">Malolo Lailai</span></button><button class="cal-btn" onclick="showDay(10)" id="cbtn-10"><span class="dnum">Day 11</span><span class="dstop">Port Denarau Disembarkation</span></button></div>
+    </div>
+    <div class="card day-card active" id="day-0">
+  <div class="day-head">
+    <h3>Day 1: Port Denarau → Waya Island (Yalobi &amp; NW Bay)</h3>
+    <div><span class="pill">32 NM · ~2h 40m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Embark at Port Denarau (20 min from Nadi Airport, NAN) and cruise NW to Waya Island. Anchor in Yalobi Bay or NW Waya (Octopus Bay) in 12–18 m sand/mud — good SE trade-wind shelter with ample 68 m swing room.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to sandy beach at Yalobi village (present Sevusevu kava) or Octopus Bay. Watch coral heads near shore in low light.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Dramatic volcanic peaks rising straight from turquoise water, first tropical reef snorkel, sunset anchor under Waya&#x27;s spires.</p></div>
+</div><div class="card day-card" id="day-1">
+  <div class="day-head">
+    <h3>Day 2: Waya → Navadra Island → Drawaqa (Manta Ray Channel)</h3>
+    <div><span class="pill">20 NM · ~1h 35m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning stop at uninhabited Navadra Island (14–18 m sand, pristine amphitheatre bay), then hop north to Drawaqa Island (anchor on leeward NW side in 15–20 m sand, clear of coral).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Short Castoldi tender run into the Drawaqa–Nanuya Balavu tidal channel on incoming tide for manta-ray snorkelling (May–Oct season).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Uninhabited palm beach at Navadra, unforgettable drift snorkel alongside giant reef manta rays.</p></div>
+</div><div class="card day-card" id="day-2">
+  <div class="day-head">
+    <h3>Day 3: Drawaqa → Nanuya Lailai (Blue Lagoon)</h3>
+    <div><span class="pill">21 NM · ~1h 45m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Enter via the preferred southern approach to Blue Lagoon (see yacht pilot charts; verify 3.60 m draft clearance in bright sun). Anchor in 10–14 m white sand inside the sheltered lagoon.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Flat-water tender landing on Nanuya Lailai white-sand beach or Lo&#x27;s Tea House cove; easy swimming and toy deployment all day.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Filming location of The Blue Lagoon, glassy turquoise water for paddleboards &amp; Seabobs, sunset beach barbecue.</p></div>
+</div><div class="card day-card" id="day-3">
+  <div class="day-head">
+    <h3>Day 4: Nanuya Lailai → Sawa-i-Lau Limestone Caves</h3>
+    <div><span class="pill">13 NM · ~1h 05m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Short morning hop north to Sawa-i-Lau / Tamusua anchorage (14–18 m sand, well sheltered from SE trades). Stage here before the overnight passage east.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to Sawa-i-Lau cave landing steps (local village entry fee payable [VERIFY]); swim into the sunlit outer cathedral cavern and duck under the short underwater passage with local guide into the inner cave.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Swimming inside ancient salt-water limestone caves, village handicraft stalls, preparing for the eastern expedition leg.</p></div>
+</div><div class="card day-card" id="day-4">
+  <div class="day-head">
+    <h3>Day 5: Overnight Passage → Rabi Island (Manta Cleaning Station)</h3>
+    <div><span class="pill">140 NM · ~11h 30m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Overnight passage north of Vanua Levu to Rabi Island. Anchor on the sheltered leeward side / south bay in 15–22 m sand/mud (verify local reef approaches in high sun).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to the southern manta cleaning station for afternoon snorkelling, plus quiet bay exploration.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Remote, rarely visited outer island with a natural manta-ray cleaning station and pristine reef walls.</p></div>
+</div><div class="card day-card" id="day-5">
+  <div class="day-head">
+    <h3>Day 6: Rabi → Kioa Island → Viani Bay</h3>
+    <div><span class="pill">22 NM · ~1h 50m</span> <span class="pill">KMZ GPS pin</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Morning cultural stop off Salia village on the south end of Kioa Island (15–20 m), then short hop into deeply sheltered Viani Bay (12–18 m mud/sand — one of Fiji&#x27;s best all-weather anchorages).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Kioa village beach landing (bring Sevusevu kava &amp; modest dress); from Viani Bay, 10-min tender run out to Rainbow Reef dive sites.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Warm cultural welcome at Tuvaluan village of Salia on Kioa, afternoon dive on world-famous Rainbow Reef.</p></div>
+</div><div class="card day-card" id="day-6">
+  <div class="day-head">
+    <h3>Day 7: Viani Bay &amp; Taveuni (&#x27;The Garden Island&#x27;)</h3>
+    <div><span class="pill">12 NM · ~1h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Remain anchored in sheltered Viani Bay or shift across Somosomo Strait to Taveuni (Matei / Waitavala — open roadstead in 16–22 m; return to Viani Bay if SE swell builds).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Tender ashore to Taveuni for pre-arranged 4x4 island tour to Bouma National Heritage Park (Tavoro Waterfalls: 24 m, 15 m, and 10 m falls), the 5 km Lavena Coastal Walk, and a black-pearl farm.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Morning dive on the Great White Wall, rainforest waterfall swimming at Bouma Falls, and Taveuni pearl farm visit.</p></div>
+</div><div class="card day-card" id="day-7">
+  <div class="day-head">
+    <h3>Day 8: Overnight to Vanua Balavu — Bay of Islands (Northern Lau)</h3>
+    <div><span class="pill">70 NM · ~5h 45m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Overnight passage SE to Vanua Balavu (Northern Lau Group). Enter the barrier reef pass in high morning sun (≥ 10 m charted pass depth) and anchor off the iconic limestone mushroom islets of the Bay of Islands (14–20 m sand/mud; glassy calm).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Unforgettable Castoldi tender &amp; kayak labyrinth exploration through emerald mushroom-rock channels and hidden coves. Note: Sevusevu at Daliconi village required before exploring [VERIFY].</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Fiji&#x27;s crown jewel — dozens of undercut limestone islets rising from mirror-flat turquoise water, total remote serenity.</p></div>
+</div><div class="card day-card" id="day-8">
+  <div class="day-head">
+    <h3>Day 9: Vanua Balavu Lagoon &amp; Offshore Fishing → Overnight to Pacific Harbour</h3>
+    <div><span class="pill">120 NM · ~9h 45m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Spend the morning fishing outside the outer reef pass and exploring the vast Vanua Balavu lagoon by tender and toys; depart late afternoon for the overnight passage west to Viti Levu.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Sandbar picnic and drift snorkelling inside the barrier reef before securing tenders for the overnight run.</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Pelagic morning fishing, untouched Lau Group coral gardens, sunset departure west across the Koro Sea.</p></div>
+</div><div class="card day-card" id="day-9">
+  <div class="day-head">
+    <h3>Day 10: Pacific Harbour (Beqa Shark Dive) → Malolo Lailai</h3>
+    <div><span class="pill">75 NM · ~6h 00m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Early arrival off Pacific Harbour / Beqa Lagoon (15–22 m sand/mud; watch reef patches). After lunch, cruise 75 NM NW along Viti Levu&#x27;s coral coast to Malolo Lailai (Musket Cove).</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Morning pickup by licensed Beqa shark-dive operator at Pacific Harbour / Beqa Lagoon (pre-book weeks ahead [VERIFY]).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Bucket-list guided bull shark dive at Beqa Lagoon, scenic afternoon coastal cruise to the Mamanucas.</p></div>
+</div><div class="card day-card" id="day-10">
+  <div class="day-head">
+    <h3>Day 11: Malolo Lailai (Musket Cove) → Port Denarau Disembarkation</h3>
+    <div><span class="pill">13 NM · ~1h 05m</span> <span class="pill pill-approx">Pin approx.</span></div>
+  </div>
+  <div class="two-col">
+    <div class="subbox"><h4>Anchorage / Berth (68 m · 3.60 m draft)</h4><p>Anchor off Malolo Lailai / Musket Cove outer anchorage in 10–14 m sand (protected lagoon; inner marina channel is shallow for 3.60 m draft). Final 13 NM hop to Nadi Bay / Port Denarau.</p></div>
+    <div class="subbox"><h4>Guest Ashore &amp; Tender Landing</h4><p>Castoldi tender to Musket Cove resort jetty, Cloud 9 or Seventh Heaven floating bars (reserve ahead), Cloudbreak surf run (6 NM), or low-tide reef sandbank; final tender/berth disembarkation at Port Denarau (20 min to Nadi Airport, NAN).</p></div>
+  </div>
+  <div class="subbox" style="margin-top:12px"><h4>Day Highlights</h4><p>Surfing Cloudbreak, sunset drinks at Cloud 9 floating bar, low-tide sandbank reef-fish encounter, smooth Denarau departure.</p></div>
+</div>
+  </section>
+
+  <section id="tab-water" class="panel">
+    <div class="card">
+      <h3>Water Activities — Diving, Snorkelling, Fishing &amp; Toys</h3>
+      <div class="two-col"><div class="subbox"><h4>Snorkelling &amp; Manta Rays</h4><p>Swim with reef manta rays in the tidal channel at Drawaqa Island (May–Oct), explore the submerged Sawa-i-Lau limestone caves, snorkel the Rabi manta cleaning station, and drift over soft-coral gardens in the Blue Lagoon.</p></div><div class="subbox"><h4>Scuba Diving</h4><p>World-famous Rainbow Reef (Somosomo Strait / Great White Wall) from Viani Bay, and the renowned Beqa Lagoon bull shark dive out of Pacific Harbour with licensed local shark-dive operators.</p></div><div class="subbox"><h4>Surfing &amp; Floating Bars</h4><p>World-class reef breaks at Cloudbreak &amp; Namotu (6 NM from Malolo Lailai, best May–Oct with surf guide) plus sunset drinks at Cloud 9 and Seventh Heaven floating lagoon bars.</p></div><div class="subbox"><h4>Fishing</h4><p>Bluewater trolling outside the Vanua Balavu reef passes and Somosomo Strait for yellowfin tuna, wahoo, mahi-mahi, giant trevally, and Spanish mackerel. Respect village tabu (no-take) reef zones [VERIFY].</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-shore" class="panel">
+    <div class="card">
+      <h3>Shoreside — Beach Clubs, Dining, Resorts &amp; Excursions</h3>
+      <div class="two-col"><div class="subbox"><h4>Cultural Visits</h4><p>Traditional Fijian village welcome &amp; Sevusevu kava ceremony in the Yasawas and at Salia village on Kioa Island (home to a historic Tuvaluan community relocated after WWII).</p></div><div class="subbox"><h4>Rainforest &amp; Waterfalls</h4><p>Bouma National Heritage Park on Taveuni (&#x27;The Garden Island&#x27;): three-tiered Tavoro Waterfalls (24 m, 15 m, 10 m swimming pools), Lavena Coastal Walk (5 km white &amp; black sand beaches to waterfall), and a local black-pearl farm tour.</p></div><div class="subbox"><h4>Resorts &amp; Golf</h4><p>Port Denarau Marina &amp; resorts (easy 20 min from Nadi International Airport, NAN), Musket Cove Island Resort (Malolo Lailai), and remote beach barbecues on uninhabited sand cays.</p></div><div class="subbox"><h4>Helicopter Options</h4><p>Lady Christine&#x27;s helideck capability unlocks effortless transfers from Nadi/Denarau to the outer Yasawas or Vanua Balavu, plus scenic reef flightseeing [VERIFY Fiji CAA heli permits].</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-marine" class="panel">
+    <div class="card">
+      <h3>What's in the Water &amp; Guest Safety Brief</h3>
+      <div class="two-col">
+        <div class="subbox"><h4>Marine Life Normally Seen</h4><p>Reef manta rays (Drawaqa &amp; Rabi), dazzling soft corals (&#x27;Soft Coral Capital of the World&#x27; at Rainbow Reef), green &amp; hawksbill turtles, grey reef, whitetip &amp; bull sharks (Beqa), Napoleon wrasse, giant clams, and spinner dolphins.</p></div>
+        <div class="subbox"><h4>Shark History &amp; Realistic Risk</h4><p>Reef sharks (whitetip, blacktip, grey reef) are common on Fijian coral passes and are generally shy. Bull sharks are encountered ONLY on guided, structured dives at Beqa Lagoon (Pacific Harbour) — never spearfish or swim near fish-cleaning offal.</p></div>
+        <div class="subbox"><h4>Jellyfish &amp; Stinging Marine Life</h4><p>Uncommon in outer-island trade-wind waters; occasional small salps or sea lice during calm periods. Watch for venomous stonefish, crown-of-thorns starfish, and banded sea kraits (docile sea snakes — admire, never touch).</p></div>
+        <div class="subbox"><h4>Currents &amp; Tides</h4><p>Semi-diurnal tides (~1.2–1.6 m) drive strong currents (2–4 kn) through reef passes (Drawaqa manta channel, Somosomo Strait, Vanua Balavu passes). Time reef-pass transits for slack water and high sun (09:00–15:00) for eyeball pilotage.</p></div>
+      </div>
+      <div class="warn-box"><b>Guests' Primary Concern (Sea &amp; Land):</b> Sea: Coral-reef navigation — Fiji&#x27;s charts can have offset datums; ALWAYS enter reef passes in bright high sun with masthead/bow lookouts and local pilot/Baobab Marine guidance for 3.60 m draft. Land: Cultural modesty in villages (shoulders/knees covered, no hats, Sevusevu kava gift) and reef-cut hygiene.</div>
+    </div>
+  </section>
+
+  <section id="tab-gallery" class="panel">
+    <div class="card">
+      <h3>Real Location Photography (Credited Sources)</h3>
+      <div class="gallery-grid"><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Mamanuca_Islands" target="_blank" rel="noopener"><img src="../assets/fiji_mamanuca.svg" alt="Mamanuca Islands reef &amp; lagoon" loading="lazy"></a>
+  <div class="gal-cap"><b>Mamanuca Islands reef &amp; lagoon</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Mamanuca_Islands" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Savusavu" target="_blank" rel="noopener"><img src="../assets/fiji_lau.svg" alt="Vanua Balavu &amp; Lau Group archipelago" loading="lazy"></a>
+  <div class="gal-cap"><b>Vanua Balavu &amp; Lau Group archipelago</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Savusavu" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Beqa" target="_blank" rel="noopener"><img src="../assets/fiji_beqa.svg" alt="Beqa Lagoon &amp; Pacific Harbour" loading="lazy"></a>
+  <div class="gal-cap"><b>Beqa Lagoon &amp; Pacific Harbour</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Beqa" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div><div class="gal-item">
+  <a href="https://en.wikipedia.org/wiki/Nadi" target="_blank" rel="noopener"><img src="../assets/fiji_yasawa.svg" alt="Nanuya Lailai &amp; Blue Lagoon, Yasawa Islands" loading="lazy"></a>
+  <div class="gal-cap"><b>Nanuya Lailai &amp; Blue Lagoon, Yasawa Islands</b><small>Credit: <a href="https://en.wikipedia.org/wiki/Nadi" target="_blank" rel="noopener">Wikimedia Commons (CC / Wikimedia Commons)</a></small></div>
+</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Reference &amp; showcase itinerary adapted from M/Y Lady Christine archives (all private names removed). Navigation, anchorages, and seasonal notes are advisory only — verify current charts, depths, permits, and local regulations prior to passage.
+</footer>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id==='home' && window._map) setTimeout(()=>window._map.invalidateSize(), 120);
+}
+function showDay(idx){
+  document.querySelectorAll('.day-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.cal-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day-'+idx).classList.add('active');
+  document.getElementById('cbtn-'+idx).classList.add('active');
+}
+function jumpDay(idx){
+  const btns = document.querySelectorAll('nav.tabs button');
+  showTab('days', btns[1]);
+  showDay(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(typeof L !== 'undefined'){
+  const map = L.map('map').setView([-17.4, 178.45], 7);
+  window._map = map;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+  }).addTo(map);
+  const route = [[-17.7591, 177.4023], [-17.619, 177.3132], [-17.5104, 177.1882], [-17.4542, 177.0433], [-17.3127, 177.1209], [-17.2753, 177.0994], [-17.1691, 177.186], [-16.9587, 177.3654], [-16.8532, 177.4606], [-16.62, 178.3], [-16.45, 179.4], [-16.52, 179.96], [-16.7646, 179.9057], [-17.18, -179.02], [-18.26, 178.1], [-17.775, 177.195], [-17.7591, 177.4023]];
+  const poly = L.polyline(route, {color:'#0a7ea4', weight:3.5, opacity:0.9, dashArray:'7 5'}).addTo(map);
+  const stops = [{"day": 1, "title": "Port Denarau \u2192 Waya Island (Yalobi & NW Bay)", "leg": "32 NM \u00b7 ~2h 40m", "lat": -17.3127, "lon": 177.1209, "approx": false}, {"day": 2, "title": "Waya \u2192 Navadra Island \u2192 Drawaqa (Manta Ray Channel)", "leg": "20 NM \u00b7 ~1h 35m", "lat": -17.1691, "lon": 177.186, "approx": false}, {"day": 3, "title": "Drawaqa \u2192 Nanuya Lailai (Blue Lagoon)", "leg": "21 NM \u00b7 ~1h 45m", "lat": -16.9587, "lon": 177.3654, "approx": false}, {"day": 4, "title": "Nanuya Lailai \u2192 Sawa-i-Lau Limestone Caves", "leg": "13 NM \u00b7 ~1h 05m", "lat": -16.8532, "lon": 177.4606, "approx": false}, {"day": 5, "title": "Overnight Passage \u2192 Rabi Island (Manta Cleaning Station)", "leg": "140 NM \u00b7 ~11h 30m", "lat": -16.52, "lon": 179.96, "approx": true}, {"day": 6, "title": "Rabi \u2192 Kioa Island \u2192 Viani Bay", "leg": "22 NM \u00b7 ~1h 50m", "lat": -16.7646, "lon": 179.9057, "approx": false}, {"day": 7, "title": "Viani Bay & Taveuni ('The Garden Island')", "leg": "12 NM \u00b7 ~1h 00m", "lat": -16.82, "lon": -179.96, "approx": true}, {"day": 8, "title": "Overnight to Vanua Balavu \u2014 Bay of Islands (Northern Lau)", "leg": "70 NM \u00b7 ~5h 45m", "lat": -17.18, "lon": -179.02, "approx": true}, {"day": 9, "title": "Vanua Balavu Lagoon & Offshore Fishing \u2192 Overnight to Pacific Harbour", "leg": "120 NM \u00b7 ~9h 45m", "lat": -17.24, "lon": -178.95, "approx": true}, {"day": 10, "title": "Pacific Harbour (Beqa Shark Dive) \u2192 Malolo Lailai", "leg": "75 NM \u00b7 ~6h 00m", "lat": -18.26, "lon": 178.1, "approx": true}, {"day": 11, "title": "Malolo Lailai (Musket Cove) \u2192 Port Denarau Disembarkation", "leg": "13 NM \u00b7 ~1h 05m", "lat": -17.775, "lon": 177.195, "approx": true}];
+  const boatIcon = (day) => L.divIcon({
+    className: 'boat-pin',
+    html: '<div style="background:#0b2540;color:#fff;border:2px solid #c89d54;border-radius:99px;padding:3px 7px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)">⛵ D'+day+'</div>',
+    iconSize: [44, 24], iconAnchor: [22, 12]
+  });
+  stops.forEach((s, i) => {
+    L.marker([s.lat, s.lon], {icon: boatIcon(s.day)}).addTo(map)
+      .bindPopup('<b>Day '+s.day+': '+s.title+'</b><br>'+s.leg+(s.approx?' <i>(pin approx.)</i>':'')+'<br><a href="javascript:jumpDay('+i+')">Open day brief →</a>');
+  });
+  map.fitBounds(poly.getBounds().pad(0.12));
+}
+</script>
+</body>
+</html>
