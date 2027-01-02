@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>British Virgin Islands · 21-Day Guest Plan · M/Y Horizon</title>
+  <meta name="description" content="21-day BVI-only cruising itinerary for M/Y Horizon (60.5 m), 18 Jan – 7 Feb 2027 (extendable to mid-February), 6–8 guests max." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="British Virgin Islands · 21-Day Guest Plan · M/Y Horizon" />
+  <meta property="og:description" content="21 days across Tortola, Guana, Jost Van Dyke, Norman, Peter, Cooper, Salt Island, Virgin Gorda, North Sound, Anegada &amp; Scrub Island." />
+  <meta property="og:url" content="https://chilli07.github.io/horizon-caribbean-2026/bvi-jan-feb-2027/" />
+  <meta property="og:image" content="https://chilli07.github.io/horizon-caribbean-2026/bvi-jan-feb-2027/assets/horizon-hero.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/leaflet.css" />
+  <style>
+    :root {
+      --navy: #0c1b2a;
+      --navy-soft: #162b42;
+      --cream: #faf7f2;
+      --card: #ffffff;
+      --sand: #efe8dc;
+      --gold: #b88c46;
+      --gold-light: #d7b272;
+      --teal: #1b6b7a;
+      --ink: #1e293b;
+      --muted: #5a6778;
+      --border: #e6dfd3;
+      --warn-bg: #fff6e6;
+      --warn-border: #d99b38;
+      --danger-bg: #fff1f0;
+      --danger-border: #d9534f;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(12, 27, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 68vh;
+      max-height: 760px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      filter: brightness(0.78) saturate(1.06);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,27,42,0.22) 0%, rgba(12,27,42,0.28) 42%, rgba(12,27,42,0.92) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.03rem;
+      max-width: 780px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 22px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: #fff;
+    }
+    .stat-pill strong { color: var(--gold-light); }
+
+    /* Sticky Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(12, 27, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(215, 178, 114, 0.25);
+    }
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.86);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    /* Glossy Preview Strip */
+    .glossy-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .glossy-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .glossy-card:hover { transform: translateY(-3px); }
+    .glossy-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+    .glossy-card figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .glossy-card figcaption strong { display: block; color: var(--navy); line-height: 1.3; }
+    .glossy-card figcaption span { color: var(--muted); font-size: 10.5px; }
+
+    /* Route Map */
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .map-bar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .map-bar strong { color: var(--gold-light); }
+    #bvi-map { height: 460px; width: 100%; background: #0f2c44; }
+    .boat-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0c1b2a;
+      border: 2px solid #d7b272;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+    .boat-marker.warn { background: #9c3d18; border-color: #ffd166; }
+
+    /* Tab Panes */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Calendar Grid */
+    .ext-note {
+      background: linear-gradient(90deg, rgba(27,107,122,0.10), rgba(184,140,70,0.12));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 920px) {
+      .cal-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .cal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .cal-day {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cal-day:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .cal-day.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(12,27,42,0.22);
+    }
+    .cal-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--gold); }
+    .cal-day.active .cal-top { color: var(--gold-light); }
+    .cal-name { font-weight: 600; font-size: 13px; color: var(--navy); line-height: 1.25; }
+    .cal-day.active .cal-name { color: #fff; }
+    .cal-meta { font-size: 11px; color: var(--muted); }
+    .cal-day.active .cal-meta { color: rgba(255,255,255,0.75); }
+    .cal-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .badge-warn { background: #d9534f; color: #fff; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .badge-beach { background: var(--teal); color: #fff; font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+
+    /* Day Detail Panel */
+    .day-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .day-panel.active { display: block; }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .day-eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 4px; }
+    .day-head h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.65rem; color: var(--navy); margin-bottom: 8px; }
+    .day-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+    .day-pills span { background: var(--sand); padding: 4px 10px; border-radius: 999px; }
+    .day-nav-btns { display: flex; gap: 8px; }
+    .nav-step {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-step:hover { background: var(--teal); }
+    .warn-banner {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 5px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: #7a1c1a;
+    }
+    .day-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .day-grid { grid-template-columns: 1fr; } }
+    .day-photo-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .day-photo-card img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .photo-cap { padding: 10px 12px; background: var(--sand); font-size: 12px; }
+    .photo-cap strong { display: block; color: var(--navy); }
+    .photo-cap span { color: var(--muted); font-size: 11px; }
+    .day-details { display: flex; flex-direction: column; gap: 14px; }
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .info-box h4 { font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 8px; }
+    .info-box p { margin-bottom: 6px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .info-box ul { padding-left: 18px; }
+    .info-box li { margin-bottom: 5px; }
+    .beach-box { background: #eef7f8; border-color: #b7dde3; }
+    .hl-line { margin-bottom: 8px; }
+
+    /* Cards Grid for Content Tabs */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .card ul { padding-left: 18px; font-size: 14px; }
+    .card li { margin-bottom: 6px; }
+    .card p { font-size: 14px; margin-bottom: 8px; }
+    .card.alert-card { background: var(--warn-bg); border-color: var(--warn-border); }
+    .card.ban-card { background: var(--danger-bg); border-color: var(--danger-border); }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--navy); color: #fff; font-weight: 600; font-size: 12.5px; }
+    tr:last-child td { border-bottom: 0; }
+    .tag-ok { background: #e3f5ec; color: #15653d; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px; }
+    .tag-no { background: #fdeaea; color: #a61e1e; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px; }
+    .tag-warn { background: #fff3d6; color: #8c5a00; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px; }
+
+    /* Gallery */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .gal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .gal-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .gal-card figcaption { padding: 12px 14px; font-size: 13px; }
+    .gal-card figcaption strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    .gal-card figcaption span { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 6px; }
+    .gal-card figcaption a { font-size: 12px; }
+
+    /* Lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 16, 26, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lb.open { display: flex; }
+    .lb-box { max-width: 960px; width: 100%; text-align: center; color: #fff; }
+    .lb-box img { max-width: 100%; max-height: 78vh; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+    .lb-cap { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,0.9); }
+    .lb-cap a { color: var(--gold-light); margin-left: 10px; }
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 0;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.75);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    footer strong { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="./assets/horizon-hero.svg" alt="M/Y Horizon 60.5 m Explorer Yacht" />
+  <div class="hero-inner">
+    <div class="eyebrow">M/Y HORIZON · 60.5 M EXPLORER · BVI ONLY (NO USVI) · 6–8 GUESTS MAX</div>
+    <h1>British Virgin Islands — 21-Day Cruise</h1>
+    <p class="hero-sub">18 January – 7 February 2027 (extendable into mid-February). Leeward-favoured island-hopping across Tortola, Guana Island, Jost Van Dyke, Norman, Peter, Cooper, Salt Island, Virgin Gorda, North Sound, Anegada (weather/depth permitting) &amp; Scrub Island.</p>
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>21 Days</strong> · 109.0 NM total</div>
+      <div class="stat-pill"><strong>Draft 3.15 m</strong> · Min anchoring 6.15 m (3.0 m UKC)</div>
+      <div class="stat-pill"><strong>6–8 Guests</strong> · Basic beach setup (umbrellas + basic BBQ)</div>
+      <div class="stat-pill"><strong>Tender Dani</strong> · 9.01 m RIB</div>
+      <div class="stat-pill"><strong>10 kn Eco</strong> · 15–90 min daylight legs</div>
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <button class="tab-btn active" onclick="openTab('calendar', this)">21-Day Calendar &amp; Map</button>
+    <button class="tab-btn" onclick="openTab('water', this)">Water Activities</button>
+    <button class="tab-btn" onclick="openTab('shoreside', this)">Shoreside &amp; Beach</button>
+    <button class="tab-btn" onclick="openTab('safety', this)">Weather, Swell &amp; Safety</button>
+    <button class="tab-btn" onclick="openTab('ops', this)">Clearance, Berths &amp; Bookings</button>
+    <button class="tab-btn" onclick="openTab('gallery', this)">Photo Gallery (13)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: 21-DAY CALENDAR & MAP -->
+  <section id="tab-calendar" class="tab-pane active">
+    <h2 class="section-title">Upcoming Anchorages &amp; Beaches</h2>
+    <p class="section-lead">Real, credited photographs of M/Y Horizon's BVI stops. Click any photo to enlarge, or click any boat icon on the map to jump directly to that day's brief.</p>
+    <div class="glossy-strip"><figure class="glossy-card" onclick="openLb('./assets/bvi-virgingorda.svg','North Sound, Virgin Gorda — Gruepig · CC BY-SA 4.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg')">
+          <img src="./assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda" loading="lazy"/>
+          <figcaption><strong>North Sound, Virgin Gorda</strong><span>Gruepig · CC BY-SA 4.0 · Wikimedia Commons</span></figcaption>
+        </figure><figure class="glossy-card" onclick="openLb('./assets/bvi-baths.svg','The Baths, Virgin Gorda — Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg')">
+          <img src="./assets/bvi-baths.svg" alt="The Baths, Virgin Gorda" loading="lazy"/>
+          <figcaption><strong>The Baths, Virgin Gorda</strong><span>Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption>
+        </figure><figure class="glossy-card" onclick="openLb('./assets/bvi-jvd.svg','White Bay &amp; Great Harbour, Jost Van Dyke — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Jost_van_Dyke.jpg')">
+          <img src="./assets/bvi-jvd.svg" alt="White Bay &amp; Great Harbour, Jost Van Dyke" loading="lazy"/>
+          <figcaption><strong>White Bay &amp; Great Harbour, Jost Van Dyke</strong><span>Legis · Public Domain · Wikimedia Commons</span></figcaption>
+        </figure><figure class="glossy-card" onclick="openLb('./assets/bvi-norman.svg','Norman Island &amp; The Bight — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Norman_Island_01.jpg')">
+          <img src="./assets/bvi-norman.svg" alt="Norman Island &amp; The Bight" loading="lazy"/>
+          <figcaption><strong>Norman Island &amp; The Bight</strong><span>Legis · Public Domain · Wikimedia Commons</span></figcaption>
+        </figure><figure class="glossy-card" onclick="openLb('./assets/bvi-cooper.svg','Cooper Island, Salt Island &amp; Peter Island — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Cooper_Island_and_Salt_Island_%E2%80%93_Peter_Island_-_panoramio.jpg')">
+          <img src="./assets/bvi-cooper.svg" alt="Cooper Island, Salt Island &amp; Peter Island" loading="lazy"/>
+          <figcaption><strong>Cooper Island, Salt Island &amp; Peter Island</strong><span>giggel · CC BY 3.0 · Wikimedia Commons</span></figcaption>
+        </figure><figure class="glossy-card" onclick="openLb('./assets/bvi-anegada.svg','Anegada West End &amp; Horseshoe Reef — Walker Mangum · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Anegada_BVI.jpg')">
+          <img src="./assets/bvi-anegada.svg" alt="Anegada West End &amp; Horseshoe Reef" loading="lazy"/>
+          <figcaption><strong>Anegada West End &amp; Horseshoe Reef</strong><span>Walker Mangum · Public Domain · Wikimedia Commons</span></figcaption>
+        </figure></div>
+
+    <div class="map-card">
+      <div class="map-bar">
+        <div><strong>M/Y Horizon Water-Only Route Map</strong> · 21 Days · 109.0 NM · Anchoring pins from Capt. Chilli's Google Earth BVI KML (checked against 6.15 m min depth)</div>
+        <div>Click any boat marker to open that day</div>
+      </div>
+      <div id="bvi-map"></div>
+    </div>
+
+    <h2 class="section-title">21-Day Calendar (18 Jan – 7 Feb 2027)</h2>
+    <div class="ext-note">
+      <strong>Flexible Mid-February Extension:</strong> After Day 21 (Sun 7 Feb), Horizon can reprovision at Road Town (RiteWay / Bobby's Marketplace) and extend smoothly into mid-February — revisiting guest favourites in North Sound, Norman Island, Peter Island, or catching a settled weather window for Anegada.
+    </div>
+    <div class="cal-grid">
+        <button class="cal-day" data-day="1" onclick="selectDay(1)">
+          <div class="cal-top"><span class="cal-num">Day 1</span><span class="cal-date">Mon 18 Jan</span></div>
+          <div class="cal-name">Beef Island / Clearance</div>
+          <div class="cal-meta">0.0 NM · Arrival / Clearance</div>
+          <div class="cal-badges"></div>
+        </button>
+        <button class="cal-day" data-day="2" onclick="selectDay(2)">
+          <div class="cal-top"><span class="cal-num">Day 2</span><span class="cal-date">Tue 19 Jan</span></div>
+          <div class="cal-name">Guana Island</div>
+          <div class="cal-meta">3.2 NM · ~20 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="3" onclick="selectDay(3)">
+          <div class="cal-top"><span class="cal-num">Day 3</span><span class="cal-date">Wed 20 Jan</span></div>
+          <div class="cal-name">Brewers Bay</div>
+          <div class="cal-meta">5.0 NM · ~30 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="4" onclick="selectDay(4)">
+          <div class="cal-top"><span class="cal-num">Day 4</span><span class="cal-date">Thu 21 Jan</span></div>
+          <div class="cal-name">Cane Garden &amp; Long Bay</div>
+          <div class="cal-meta">3.5 NM · ~25 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="5" onclick="selectDay(5)">
+          <div class="cal-top"><span class="cal-num">Day 5</span><span class="cal-date">Fri 22 Jan</span></div>
+          <div class="cal-name">Sandy Spit &amp; Little JVD</div>
+          <div class="cal-meta">6.5 NM · ~40 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="6" onclick="selectDay(6)">
+          <div class="cal-top"><span class="cal-num">Day 6</span><span class="cal-date">Sat 23 Jan</span></div>
+          <div class="cal-name">White Bay, JVD</div>
+          <div class="cal-meta">3.2 NM · ~20 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="7" onclick="selectDay(7)">
+          <div class="cal-top"><span class="cal-num">Day 7</span><span class="cal-date">Sun 24 Jan</span></div>
+          <div class="cal-name">Norman Island</div>
+          <div class="cal-meta">11.0 NM · ~1h 05m @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="8" onclick="selectDay(8)">
+          <div class="cal-top"><span class="cal-num">Day 8</span><span class="cal-date">Mon 25 Jan</span></div>
+          <div class="cal-name">Norman Watersports</div>
+          <div class="cal-meta">2.0 NM · ~15 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="9" onclick="selectDay(9)">
+          <div class="cal-top"><span class="cal-num">Day 9</span><span class="cal-date">Tue 26 Jan</span></div>
+          <div class="cal-name">Peter Island</div>
+          <div class="cal-meta">4.0 NM · ~25 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="10" onclick="selectDay(10)">
+          <div class="cal-top"><span class="cal-num">Day 10</span><span class="cal-date">Wed 27 Jan</span></div>
+          <div class="cal-name">Little Harbour &amp; Dead Chest</div>
+          <div class="cal-meta">2.0 NM · ~15 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="11" onclick="selectDay(11)">
+          <div class="cal-top"><span class="cal-num">Day 11</span><span class="cal-date">Thu 28 Jan</span></div>
+          <div class="cal-name">Road Town / Rest &amp; Stores</div>
+          <div class="cal-meta">4.5 NM · ~30 min @ 10 kn</div>
+          <div class="cal-badges"></div>
+        </button>
+        <button class="cal-day" data-day="12" onclick="selectDay(12)">
+          <div class="cal-top"><span class="cal-num">Day 12</span><span class="cal-date">Fri 29 Jan</span></div>
+          <div class="cal-name">Salt &amp; Cooper Island</div>
+          <div class="cal-meta">6.0 NM · ~35 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="13" onclick="selectDay(13)">
+          <div class="cal-top"><span class="cal-num">Day 13</span><span class="cal-date">Sat 30 Jan</span></div>
+          <div class="cal-name">The Baths, VG</div>
+          <div class="cal-meta">6.5 NM · ~40 min @ 10 kn</div>
+          <div class="cal-badges"></div>
+        </button>
+        <button class="cal-day" data-day="14" onclick="selectDay(14)">
+          <div class="cal-top"><span class="cal-num">Day 14</span><span class="cal-date">Sun 31 Jan</span></div>
+          <div class="cal-name">Savannah &amp; Little Dix</div>
+          <div class="cal-meta">3.5 NM · ~20 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="15" onclick="selectDay(15)">
+          <div class="cal-top"><span class="cal-num">Day 15</span><span class="cal-date">Mon 1 Feb</span></div>
+          <div class="cal-name">North Sound, VG</div>
+          <div class="cal-meta">5.5 NM · ~35 min @ 10 kn</div>
+          <div class="cal-badges"></div>
+        </button>
+        <button class="cal-day" data-day="16" onclick="selectDay(16)">
+          <div class="cal-top"><span class="cal-num">Day 16</span><span class="cal-date">Tue 2 Feb</span></div>
+          <div class="cal-name">Oil Nut Bay &amp; Bitter End</div>
+          <div class="cal-meta">1.5 NM · ~10 min / Tender</div>
+          <div class="cal-badges"><span class="badge-warn">DEPTH / WEATHER</span><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="17" onclick="selectDay(17)">
+          <div class="cal-top"><span class="cal-num">Day 17</span><span class="cal-date">Wed 3 Feb</span></div>
+          <div class="cal-name">Anegada (Weather/Depth)</div>
+          <div class="cal-meta">14.5 NM · ~1h 30m @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-warn">DEPTH / WEATHER</span><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="18" onclick="selectDay(18)">
+          <div class="cal-top"><span class="cal-num">Day 18</span><span class="cal-date">Thu 4 Feb</span></div>
+          <div class="cal-name">Long Bay VG &amp; Moskito</div>
+          <div class="cal-meta">14.0 NM · ~1h 25m @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="19" onclick="selectDay(19)">
+          <div class="cal-top"><span class="cal-num">Day 19</span><span class="cal-date">Fri 5 Feb</span></div>
+          <div class="cal-name">The Dogs &amp; Great Camanoe</div>
+          <div class="cal-meta">7.0 NM · ~45 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="20" onclick="selectDay(20)">
+          <div class="cal-top"><span class="cal-num">Day 20</span><span class="cal-date">Sat 6 Feb</span></div>
+          <div class="cal-name">Scrub &amp; Marina Cay</div>
+          <div class="cal-meta">3.6 NM · ~25 min @ 10 kn</div>
+          <div class="cal-badges"><span class="badge-beach">BASIC BEACH</span></div>
+        </button>
+        <button class="cal-day" data-day="21" onclick="selectDay(21)">
+          <div class="cal-top"><span class="cal-num">Day 21</span><span class="cal-date">Sun 7 Feb</span></div>
+          <div class="cal-name">Beef Island / Extension</div>
+          <div class="cal-meta">2.0 NM · ~15 min @ 10 kn</div>
+          <div class="cal-badges"></div>
+        </button></div>
+    <div id="day-panels-wrap">
+        <article class="day-panel" id="day-panel-1" data-day="1">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 1 OF 21 · MON 18 JAN · TORTOLA EAST</div>
+              <h3>Arrival, BVI Clearance &amp; Embarkation — Beef Island (Trellis Bay)</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 0.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> Arrival / Clearance</span>
+                <span><strong>Pin:</strong> 18.45065°N, 64.53118°W (Chilli KML (Day 1 Pick up point))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><span></span><button class="nav-step" onclick="selectDay(2)">Day 2 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-tortola.svg','Sir Francis Drake Channel &amp; Tortola — Henry A-W · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Roadtown,_Tortola.jpg')">
+              <img src="./assets/bvi-tortola.svg" alt="Sir Francis Drake Channel &amp; Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Sir Francis Drake Channel &amp; Tortola</strong><span>Henry A-W · CC BY-SA 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand outside Trellis Bay mooring field (6.15 m min met with ample margin). Swing room good outside the inner shoals.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good shelter in E–SE trades; moderate chop in brisk NE Christmas Winds. Well sheltered from N groundswell by Beef Island &amp; Great Camanoe.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> No NPT no-anchor zone at outer Trellis Bay; stay clear of ferry/airport approach channel and inner mooring balls.</p>
+                <p><strong>Daylight Arrival:</strong> Clear Customs &amp; Immigration at Road Town (08:30–19:00 AST) before guest embarkation at Beef Island.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Trellis Bay public dock (5 min taxi from EIS Terrance B. Lettsome Airport). Coordinate dock slot with BVI agent; Dani (9.01 m RIB) approaches in ~2 m water.</li><li>2. Alternative: Road Town Customs/Port Authority dock for official clearance formalities (captain/agent only until cleared).</li><li>Fallback: Scrub Island Marina dinghy dock (call ahead for permission) if Trellis Bay is congested.</li></ul>
+              </div>
+              
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Smooth BVI Port of Entry clearance, 5-minute airport-to-tender embarkation for 6–8 guests, welcome cocktails on deck.</p>
+                <ul><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">The Loose Mongoose (Trellis Bay)</a> — Casual beachfront welcome drinks &amp; lunch right by the dock</li><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Aragorn&#x27;s Studio (Trellis Bay)</a> — Local Caribbean pottery &amp; fire-ball art gallery steps from the jetty</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-2" data-day="2">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 2 OF 21 · TUE 19 JAN · GUANA ISLAND</div>
+              <h3>Guana Island — White Bay &amp; Monkey Point</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 3.2 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~20 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.46983°N, 64.57849°W (Chilli KML (Day 1 Guana Is))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(1)">&larr; Day 1</button><button class="nav-step" onclick="selectDay(3)">Day 3 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-tortola.svg','Sir Francis Drake Channel &amp; Tortola — Henry A-W · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Roadtown,_Tortola.jpg')">
+              <img src="./assets/bvi-tortola.svg" alt="Sir Francis Drake Channel &amp; Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Sir Francis Drake Channel &amp; Tortola</strong><span>Henry A-W · CC BY-SA 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand off White Bay (Chilli pin checked; well above 6.15 m min). Keep clear of fringing reef on N &amp; S edges; generous swing room.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Leeward (west) side of Guana — good shelter from E–SE trades, but OPEN to N/NW winter groundswell. If N swell &gt; 1.2 m, shift to Monkey Point (south end) or Great Harbour, Peter Island.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Monkey Point (18.4642, -64.5662) is a BVI National Parks Trust site — NO ANCHORING on reef; Dani uses NPT daytime mooring balls (90 min max). Guana Island is a private resort island (above high-water mark is private).</p>
+                <p><strong>Daylight Arrival:</strong> Mid-morning hop; arrive in bright overhead light to read coral heads off White Bay.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: White Bay sandy beach landing (below high-water mark is public; watch shorebreak if any N swell is running).</li><li>2. Snorkel stop: Monkey Point NPT day mooring for Dani — jump directly into clear reef water with turtles &amp; tarpon.</li><li>Fallback: Lee Bay, Great Camanoe or Trellis Bay if N swell makes White Bay beach landing wet.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Basic setup possible on public White Bay sand below high-water mark ONLY if settled swell (2 umbrellas; NO open fires/BBQ — private wildlife sanctuary island; serve chilled lunch from Horizon galley).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> First full BVI snorkel at Monkey Point (hawksbill turtles, schooling silversides), uncrowded turquoise water off White Bay.</p>
+                <ul><li><a href="https://www.guana.com/" target="_blank" rel="noopener">Onboard Chef Lunch &amp; Sunset Dinner</a> — Guana Island Club is private/resort-guests-only unless pre-approved [VERIFY]</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-3" data-day="3">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 3 OF 21 · WED 20 JAN · TORTOLA NORTH</div>
+              <h3>Brewers Bay, NW Tortola</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 5.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~30 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.44602°N, 64.65552°W (Chilli KML (Day 2 Brewers Bay))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(2)">&larr; Day 2</button><button class="nav-step" onclick="selectDay(4)">Day 4 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-canegarden.svg','Cane Garden Bay, Tortola — Banja-Frans Mulder · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg')">
+              <img src="./assets/bvi-canegarden.svg" alt="Cane Garden Bay, Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Cane Garden Bay, Tortola</strong><span>Banja-Frans Mulder · CC BY 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand outside the inner reef (well above 6.15 m min). Ample swing room for 60 m; good sand holding.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good shelter from E–SE trades, but EXPOSED to N/NW winter groundswell. Roll risk is high during N swell events — fallback immediately to Soper&#x27;s Hole / Norman Island if N swell &gt; 1.0 m.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Respect coral reefs on east and west flanks of the bay; no anchoring on coral.</p>
+                <p><strong>Daylight Arrival:</strong> Morning coastal run along Tortola&#x27;s north shore; daylight arrival essential to eyeball outer reef pass.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Central/western sandy beach landing inside the reef gap via Dani (calm days only; crew bow-line landing).</li><li>2. Alternative: Cane Garden Bay public dinghy dock (10 min tender run W).</li><li>Fallback: Soper&#x27;s Hole Marina pontoon dock (West End, completely sheltered).</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Good candidate for a BASIC beach setup (2 umbrellas + light portable BBQ, 6–8 guests max) under sea-grape shade ONLY when N swell is flat. Confirm local beach BBQ permission [VERIFY].</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Quiet local bay away from charter crowds, reef snorkelling off Brewers Bay Pinnacles (Chilli KML: 18.4457, -64.6610), relaxed sunset.</p>
+                <ul><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Nicole&#x27;s Beach Bar (Brewers Bay)</a> — Laid-back local beach bar right on the sand; call ahead for hours [VERIFY]</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-4" data-day="4">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 4 OF 21 · THU 21 JAN · TORTOLA WEST</div>
+              <h3>Cane Garden Bay &amp; Long Bay / Smuggler&#x27;s Cove, West End Tortola</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 3.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~25 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.40126°N, 64.69012°W (Chilli KML (Day 2 Long Bay))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(3)">&larr; Day 3</button><button class="nav-step" onclick="selectDay(5)">Day 5 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-sopershole.svg','Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Sopers_Hole_%E2%80%93_Frenchmans_Cay_-_panoramio.jpg')">
+              <img src="./assets/bvi-sopershole.svg" alt="Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola</strong><span>giggel · CC BY 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 8–12 m sand off Cane Garden Bay (outside mooring field); 10–14 m sand off Long Bay West End. Both exceed 6.15 m min with good swing room.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good in E–SE trades; BOTH bays open to N/NW winter swell. If N swell builds, anchor in Sir Francis Drake Channel off West End / Norman Island.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Stay strictly outside swim buoys and mooring fields at Cane Garden Bay. Coral heads line Smuggler&#x27;s Cove reef.</p>
+                <p><strong>Daylight Arrival:</strong> Morning stop off Cane Garden Bay, afternoon 2 NM hop to Long Bay / Smuggler&#x27;s Cove.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Cane Garden Bay): Public dinghy dock (watch swim-zone buoys; easy step-off for guests).</li><li>2. Best (West End): Soper&#x27;s Hole Wharf &amp; Marina dinghy dock — fully sheltered pontoon, 5 min taxi to Long Bay &amp; Smuggler&#x27;s Cove.</li><li>Fallback: Beach landing at Long Bay ONLY in dead-calm swell; always prefer Soper&#x27;s Hole pontoon when any surf is present.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Smuggler&#x27;s Cove (Lower Belmont Bay, Chilli KML: 18.3950, -64.7043) has palm shade and calm water when N swell is absent — ideal for 2 umbrellas &amp; chilled picnic (check local BBQ rules [VERIFY]).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Callwood Rum Distillery tasting, iconic palm-fringed Cane Garden Bay, secluded snorkelling at Smuggler&#x27;s Cove.</p>
+                <ul><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Callwood Rum Distillery (Cane Garden Bay)</a> — Historic working rum distillery — quick ashore tasting</li><li><a href="https://www.quitosbvi.com/" target="_blank" rel="noopener">Myett&#x27;s / Quito&#x27;s Gazebo (Cane Garden Bay)</a> — Beachfront lunch &amp; live music on the crescent beach</li><li><a href="https://www.longbay.com/" target="_blank" rel="noopener">1748 Restaurant at Long Bay Beach Resort</a> — Upscale beachfront dining inside a historic sugar mill</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-5" data-day="5">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 5 OF 21 · FRI 22 JAN · JOST VAN DYKE EAST</div>
+              <h3>Little Jost Van Dyke, Sandy Spit &amp; Green Cay</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 6.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~40 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.44486°N, 64.71590°W (Chilli KML (Day 3 Little JVD Sandy Spit))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(4)">&larr; Day 4</button><button class="nav-step" onclick="selectDay(6)">Day 6 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-jvd.svg','White Bay &amp; Great Harbour, Jost Van Dyke — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Jost_van_Dyke.jpg')">
+              <img src="./assets/bvi-jvd.svg" alt="White Bay &amp; Great Harbour, Jost Van Dyke" loading="lazy"/>
+              <div class="photo-cap"><strong>White Bay &amp; Great Harbour, Jost Van Dyke</strong><span>Legis · Public Domain · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand SW of Sandy Spit / Manchioneal Bay (well above 6.15 m min). Watch charted shoals around Green Cay and the reef between Little JVD and Sandy Spit.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good shelter from NE–E trades; some wrap-around swell in strong N groundswell. Overnight calmest in Manchioneal Bay or shift 3 NM W to Great Harbour JVD.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Nearby Sandy Cay (2 NM SW) is a BVI National Parks Trust island — NO ANCHORING on reef, NO OPEN FIRES / BBQ. Sandy Spit is tiny; keep anchor clear of coral.</p>
+                <p><strong>Daylight Arrival:</strong> Morning crossing north of Tortola to Little JVD; arrive by 10:00 AST for calmest morning water.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Sandy Spit): Gentle leeward (SW) sand-spit beach landing by Dani (watch shallow sandbar &amp; swimmers).</li><li>2. Best (Little JVD): Diamond Cay / B-Line Beach Bar dinghy dock (sheltered, easy access to Bubbly Pool trail).</li><li>Fallback: Great Harbour JVD public dock if swell wraps around Sandy Spit.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Signature BASIC beach day (6–8 guests max): 2 umbrellas on Sandy Spit (zero natural shade!) + onboard-prepared gourmet picnic. NO open fires/BBQ on Sandy Cay (NPT ban); check Sandy Spit fire rules [VERIFY] — safest to grill on Horizon&#x27;s deck and tender lunch ashore.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Postcard deserted sandbar at Sandy Spit, snorkel Green Cay &amp; Nine Fingers (Chilli KML: 18.4395, -64.7103), hike to the Bubbly Pool (check N swell — strongest when N swell runs).</p>
+                <ul><li><a href="https://foxysbar.com/" target="_blank" rel="noopener">Foxy&#x27;s Taboo (Diamond Cay, Little JVD)</a> — Casual harbourfront lunch; short walk to the Bubbly Pool</li><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">B-Line Beach Bar (Little JVD)</a> — Relaxed beachfront drinks on the sand</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-6" data-day="6">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 6 OF 21 · SAT 23 JAN · JOST VAN DYKE</div>
+              <h3>White Bay &amp; Great Harbour, Jost Van Dyke</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 3.2 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~20 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.43952°N, 64.76454°W (Chilli KML (Day 3 White Bay JVD))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(5)">&larr; Day 5</button><button class="nav-step" onclick="selectDay(7)">Day 7 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-jvd.svg','White Bay &amp; Great Harbour, Jost Van Dyke — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Jost_van_Dyke.jpg')">
+              <img src="./assets/bvi-jvd.svg" alt="White Bay &amp; Great Harbour, Jost Van Dyke" loading="lazy"/>
+              <div class="photo-cap"><strong>White Bay &amp; Great Harbour, Jost Van Dyke</strong><span>Legis · Public Domain · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand OUTSIDE the White Bay barrier reef (well above 6.15 m min). Horizon CANNOT enter the shallow inner White Bay lagoon (~2–3 m). Plenty of swing room offshore.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> South (leeward) side of JVD — well protected from NE–E trades and most N groundswell; watch for occasional S wrap.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Respect the White Bay swim-line buoys and inner reef pass. Great Harbour is a BVI Port of Entry.</p>
+                <p><strong>Daylight Arrival:</strong> Short leeward morning hop along JVD&#x27;s south coast; arrive early to pick a deep outer spot.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Dry landing): Great Harbour public dinghy dock (10 min tender run E) + 5-min open-air taxi over the hill to White Bay.</li><li>2. Wet landing (White Bay): Dani enters via the marked western reef cut (careful of coral &amp; swimmers) and drops guests at the stern/bow in knee-deep water outside the swim buoys.</li><li>Fallback: Great Harbour dock is always the safest dry landing for guests with mobility concerns or at night.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>No yacht setup needed — full beach-bar strip ashore (Soggy Dollar, Hendo&#x27;s). Keep Horizon&#x27;s basic umbrellas for quieter bays.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> White Bay turquoise lagoon, Painkillers at Soggy Dollar, upscale beach lunch at Hendo&#x27;s Hideout, sunset at Great Harbour.</p>
+                <ul><li><a href="https://www.hendoshideout.com/" target="_blank" rel="noopener">Hendo&#x27;s Hideout (White Bay)</a> — Best upscale-casual lunch &amp; cocktails on White Bay — reserve ahead</li><li><a href="https://www.soggydollar.com/" target="_blank" rel="noopener">Soggy Dollar Bar (White Bay)</a> — Home of the original Painkiller; iconic barefoot stop</li><li><a href="https://foxysbar.com/" target="_blank" rel="noopener">Foxy&#x27;s Tamarind Bar (Great Harbour)</a> — Legendary BVI beach BBQ &amp; live calypso music</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-7" data-day="7">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 7 OF 21 · SUN 24 JAN · NORMAN ISLAND</div>
+              <h3>The Indians, The Caves &amp; The Bight, Norman Island</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 11.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~1h 05m @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.31745°N, 64.61892°W (Chilli KML (Day 4 The Bight Bay))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(6)">&larr; Day 6</button><button class="nav-step" onclick="selectDay(8)">Day 8 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-norman.svg','Norman Island &amp; The Bight — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Norman_Island_01.jpg')">
+              <img src="./assets/bvi-norman.svg" alt="Norman Island &amp; The Bight" loading="lazy"/>
+              <div class="photo-cap"><strong>Norman Island &amp; The Bight</strong><span>Legis · Public Domain · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 12–18 m sand/mud in outer The Bight (well above 6.15 m min; stay outside the inner BoatyBall mooring field). Good swing room for 60 m.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Superb all-round leeward protection from NE–E trades and winter N groundswell — one of the calmest overnight anchorages in the BVI.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> The Indians (18.3319, -64.6277) and Treasure Point / The Caves (18.3175, -64.6251) are BVI NPT Marine Parks — STRICT NO-ANCHORING, NO FISHING; Dani picks up NPT daytime mooring balls (90 min limit, weekly permit covers up to 8 guests).</p>
+                <p><strong>Daylight Arrival:</strong> Morning crossing south across Sir Francis Drake Channel; arrive The Indians by 10:00 AST before day-boat rush.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Pirates Bight dinghy dock — sheltered wooden pontoon right at the beach restaurant.</li><li>2. Alternative: Willy T floating bar dinghy tie-up (watch wake &amp; crowded cleats).</li><li>Fallback: Beach landing at east end of The Bight (calm, zero surf).</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Pirates Bight has restaurant loungers; save Horizon&#x27;s basic beach setup for Day 8 or Day 9.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Two of the BVI&#x27;s top snorkel sites (The Indians pinnacles &amp; The Caves grottos), calm overnight anchorage, sunset cocktails.</p>
+                <ul><li><a href="https://www.normanislandbvi.com/" target="_blank" rel="noopener">Pirates Bight Restaurant &amp; Bar</a> — Upscale beachfront lunch &amp; dinner right in The Bight — book ahead</li><li><a href="https://www.willy-t.com/" target="_blank" rel="noopener">Willy T (Floating Bar &amp; Restaurant)</a> — Famous floating schooner bar anchored in The Bight</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-8" data-day="8">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 8 OF 21 · MON 25 JAN · NORMAN ISLAND</div>
+              <h3>Norman Island — Privateer Bay, Benures Bay &amp; Deep-Water Toys Day</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 2.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~15 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.31280°N, 64.62724°W (Chilli KML (LC Privateer Bay - Treasure Point))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(7)">&larr; Day 7</button><button class="nav-step" onclick="selectDay(9)">Day 9 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-norman.svg','Norman Island &amp; The Bight — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Norman_Island_01.jpg')">
+              <img src="./assets/bvi-norman.svg" alt="Norman Island &amp; The Bight" loading="lazy"/>
+              <div class="photo-cap"><strong>Norman Island &amp; The Bight</strong><span>Legis · Public Domain · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 12–16 m sand in Privateer Bay / outer Benures Bay (well above 6.15 m min). Generous swing room; check holding on sand patches.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Well sheltered from NE–E trades and N groundswell; flat morning water ideal for launching Horizon&#x27;s full legal toy locker (no jet skis — BVI ban).</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Keep clear of Treasure Point / The Caves NPT no-anchor zone just north of Privateer Bay.</p>
+                <p><strong>Daylight Arrival:</strong> Short morning reposition to Privateer Bay / Benures Bay for a full unhurried watersports &amp; dive day.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Pirates Bight dinghy dock (5 min tender run around Treasure Point) for Norman Island ridge hike.</li><li>2. Alternative: Benures Bay quiet sandy pocket beach (calm leeward landing).</li><li>Fallback: The Bight main dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Optional quiet BASIC beach setup at Benures Bay (2 umbrellas + onboard-prepared picnic, 6–8 guests max; NO open fire without permit [VERIFY]).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Dedicated watersports day: Seabobs, paddleboards, kayaks, e-foils, water-skiing outside mooring fields, scuba at Angelfish Reef &amp; Santa Monica Rock (Chilli KML: 18.3047, -64.6328).</p>
+                <ul><li><a href="https://motoryachthorizon.com/" target="_blank" rel="noopener">Onboard Gourmet BBQ &amp; Sunset Dinner</a> — Chef&#x27;s grill on Horizon&#x27;s aft deck after a full toy day</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-9" data-day="9">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 9 OF 21 · TUE 26 JAN · PETER ISLAND</div>
+              <h3>Peter Island — Great Harbour &amp; Deadman&#x27;s Bay</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 4.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~25 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.35829°N, 64.58700°W (Chilli KML (Day 5 Great Harbour))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(8)">&larr; Day 8</button><button class="nav-step" onclick="selectDay(10)">Day 10 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-peter.svg','Peter Island — Great Harbour &amp; Deadman&#x27;s Bay — Wikimedia Commons · Public Domain','https://commons.wikimedia.org/wiki/File:Peter_Island,_BVI.jpg')">
+              <img src="./assets/bvi-peter.svg" alt="Peter Island — Great Harbour &amp; Deadman&#x27;s Bay" loading="lazy"/>
+              <div class="photo-cap"><strong>Peter Island — Great Harbour &amp; Deadman&#x27;s Bay</strong><span>Wikimedia Commons · Public Domain</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 12–18 m sand/mud in Great Harbour (well above 6.15 m min; Chilli&#x27;s KML even has a &#x27;Great Harbour tight&#x27; 71-pt swing track). Peter Island Resort Yacht Club (Sprat Bay) publishes 61 m max LOA — right at Horizon&#x27;s 60.5 m; [VERIFY] exact slip depth &amp; 12.8 m beam before booking a berth.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Excellent shelter from NE–E trades and N groundswell in Great Harbour. Deadman&#x27;s Bay has good trade-wind shelter with occasional mild NE wrap.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Respect moorings and resort swim zones in Deadman&#x27;s Bay and Sprat Bay.</p>
+                <p><strong>Daylight Arrival:</strong> Easy 25-minute morning hop across to Peter Island&#x27;s sheltered north bays.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Peter Island Resort Yacht Club marina dock (Sprat Bay — call ahead on VHF / reserve for spa or dining guests).</li><li>2. Best (Beach): Deadman&#x27;s Bay western palm-shaded sandy beach landing via Dani (calm leeward water).</li><li>Fallback: Great Harbour inner dinghy dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Ideal BASIC beach day at Little Deadman&#x27;s / western Deadman&#x27;s Bay (Chilli KML: 18.3549, -64.5694) — lush palm shade, gentle sand landing, 2 umbrellas; confirm BBQ permission with Peter Island Resort [VERIFY] (or serve chef picnic from Horizon).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> One of the Caribbean&#x27;s most scenic palm-lined crescents (Deadman&#x27;s Bay), Peter Island Spa afternoon, Sunset Loop hike.</p>
+                <ul><li><a href="https://www.peterisland.com/" target="_blank" rel="noopener">The Drake Steakhouse &amp; Drunken Pelican (Peter Island Resort)</a> — Newly reopened luxury resort dining &amp; world-class spa — reserve well ahead</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-10" data-day="10">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 10 OF 21 · WED 27 JAN · PETER ISLAND</div>
+              <h3>Little Harbour, Peter Island &amp; Dead Chest Island</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 2.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~15 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.35623°N, 64.60559°W (Chilli KML (Little Harbour Peter Island))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(9)">&larr; Day 9</button><button class="nav-step" onclick="selectDay(11)">Day 11 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-peter.svg','Peter Island — Great Harbour &amp; Deadman&#x27;s Bay — Wikimedia Commons · Public Domain','https://commons.wikimedia.org/wiki/File:Peter_Island,_BVI.jpg')">
+              <img src="./assets/bvi-peter.svg" alt="Peter Island — Great Harbour &amp; Deadman&#x27;s Bay" loading="lazy"/>
+              <div class="photo-cap"><strong>Peter Island — Great Harbour &amp; Deadman&#x27;s Bay</strong><span>Wikimedia Commons · Public Domain</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand/mud in outer Little Harbour (6.15 m min comfortably met; stay clear of inner 3–4 m shoal). Good holding.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Ultra-sheltered, glassy fjord-like cove — protected from NE–E trades and winter N swells. Prime overnight calm.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Dead Chest Island (2.5 NM E; Chilli KML: 18.3658, -64.5626) is an NPT dive site (Painted Wall &amp; Blonde Rock) — NO ANCHORING on coral; use NPT day moorings for Dani.</p>
+                <p><strong>Daylight Arrival:</strong> Short hop west around the headland to tranquil Little Harbour.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Little Harbour quiet pocket beach (calm tender landing for shoreline walk).</li><li>2. Alternative: Peter Island Resort Yacht Club dock (10 min tender run E) for spa/dining.</li><li>Fallback: Great Harbour dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Quiet onboard relaxation day; no ashore BBQ needed (optional 2 umbrellas on pocket beach).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Scuba/snorkel Blonde Rock &amp; Painted Wall off Dead Chest Island (Chilli KML pins), sea turtles in Little Harbour, peaceful overnight.</p>
+                <ul><li><a href="https://motoryachthorizon.com/" target="_blank" rel="noopener">Onboard Tasting Menu</a> — Zero shore noise — starlit dining in glassy Little Harbour</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-11" data-day="11">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 11 OF 21 · THU 28 JAN · TORTOLA SOUTH</div>
+              <h3>Road Town &amp; Nanny Cay — Rest, Provisioning, Stores &amp; Tortola Island Tour</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 4.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~30 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.41600°N, 64.61400°W (Approximate pin (Outer Road Harbour deep anchorage))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(10)">&larr; Day 10</button><button class="nav-step" onclick="selectDay(12)">Day 12 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-roadtown.svg','Road Town Harbour, Tortola — superde1uxe · CC BY 2.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Road_Town,_Tortola_BVI_-2_(4641251900).jpg')">
+              <img src="./assets/bvi-roadtown.svg" alt="Road Town Harbour, Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Road Town Harbour, Tortola</strong><span>superde1uxe · CC BY 2.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand/mud in outer Road Harbour (well above 6.15 m min). NOTE: Village Cay Marina (55 m max) and Nanny Cay Marina (46 m max) are TOO SMALL for Horizon (60.5 m) — anchor outside and tender in, or [VERIFY] commercial berth / bunker barge with BVI Ports Authority &amp; agent.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> South (leeward) side of Tortola — good protection from NE–E trades and N groundswell; watch ferry &amp; cruise-ship wake near Tortola Pier Park.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Keep strictly clear of the commercial cruise pier and ferry channel approaches.</p>
+                <p><strong>Daylight Arrival:</strong> Morning crossing to outer Road Harbour; full day for provisioning, laundry, bunkering coordination &amp; optional Tortola land tour.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Provisions/Town): Village Cay Marina dinghy dock or Road Town ferry/customs dinghy jetty (call marina office for permission).</li><li>2. Best (Chandlery): Nanny Cay Marina dinghy dock (10 min tender run W) for Nanny Cay Chandlery &amp; Budget Marine agent.</li><li>Fallback: Fort Burt Marina dinghy dock.</li></ul>
+              </div>
+              
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Mid-cruise fresh provisioning (RiteWay &amp; Bobby&#x27;s Marketplace), deck/eng stores (Nanny Cay Chandlery), optional guests&#x27; tour to Sage Mountain National Park rainforest &amp; J.R. O&#x27;Neal Botanic Gardens.</p>
+                <ul><li><a href="https://www.brandywineestate.com/" target="_blank" rel="noopener">Brandywine Estate Restaurant (Tortola)</a> — Long-standing fine Mediterranean-Caribbean dining overlooking Drake Channel — book ahead</li><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Capriccio di Mare (Road Town)</a> — Authentic Italian café &amp; lunch in town</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-12" data-day="12">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 12 OF 21 · FRI 29 JAN · SALT &AMP; COOPER ISLANDS</div>
+              <h3>Salt Island (RMS Rhone Marine Park) &amp; Manchioneel Bay, Cooper Island</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 6.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~35 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.37813°N, 64.51873°W (Chilli KML (Day 6 Cooper Island))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(11)">&larr; Day 11</button><button class="nav-step" onclick="selectDay(13)">Day 13 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-cooper.svg','Cooper Island, Salt Island &amp; Peter Island — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Cooper_Island_and_Salt_Island_%E2%80%93_Peter_Island_-_panoramio.jpg')">
+              <img src="./assets/bvi-cooper.svg" alt="Cooper Island, Salt Island &amp; Peter Island" loading="lazy"/>
+              <div class="photo-cap"><strong>Cooper Island, Salt Island &amp; Peter Island</strong><span>giggel · CC BY 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand outside Manchioneel Bay mooring field (well above 6.15 m min; stay clear of inner BoatyBall moorings &amp; Cistern Point reef).</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good leeward shelter from NE–E trades and N swells; occasional slight channel chop in strong E winds.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> RMS Rhone Marine Park (Salt Island, Chilli KML: 18.3669, -64.5286) is a STRICT BVI NPT Marine Park — NO ANCHORING, NO FISHING, NO SPEARFISHING. Dani uses NPT day moorings (90 min limit).</p>
+                <p><strong>Daylight Arrival:</strong> Morning run to Salt Island for RMS Rhone dive/snorkel, then 1 NM hop to Cooper Island.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Cooper Island Beach Club dinghy dock (well-maintained jetty right at the eco-resort &amp; rum bar).</li><li>2. Salt Island: Lee Bay pocket beach (calm days) for historic salt-pond walk.</li><li>Fallback: Beach landing south of Cooper Island Beach Club dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Cooper Island Beach Club offers a stylish rum bar, microbrewery &amp; coffee shop right on the sand — no yacht beach setup needed.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> World-famous wreck dive/snorkel on the 1867 RMS Rhone, Cistern Point reef (Chilli KML: 18.3785, -64.5164), sunset rum tasting at Cooper Island Beach Club.</p>
+                <ul><li><a href="https://www.cooperislandbeachclub.com/" target="_blank" rel="noopener">Cooper Island Beach Club</a> — Eco-luxury beachfront dining, craft microbrewery &amp; 280+ rum bar — reserve ahead!</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-13" data-day="13">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 13 OF 21 · SAT 30 JAN · VIRGIN GORDA SOUTH</div>
+              <h3>The Baths, Devil&#x27;s Bay &amp; Spanish Town, Virgin Gorda</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 6.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~40 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.43155°N, 64.44941°W (Chilli KML (Day 7 The Baths - Devil&#x27;s marbles))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(12)">&larr; Day 12</button><button class="nav-step" onclick="selectDay(14)">Day 14 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-baths.svg','The Baths, Virgin Gorda — Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg')">
+              <img src="./assets/bvi-baths.svg" alt="The Baths, Virgin Gorda" loading="lazy"/>
+              <div class="photo-cap"><strong>The Baths, Virgin Gorda</strong><span>Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–16 m sand WELL OFFSHORE SW of The Baths outside the NPT no-anchor boundary (6.15 m min met). NOTE: Virgin Gorda Yacht Harbour (Spanish Town) max is 43 m LOA / 2.7 m draft — TOO SMALL &amp; SHALLOW for Horizon.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Leeward (west) side of Virgin Gorda — good in E–SE trades, but ROLLY in N/NW groundswell! If N swell is running, visit by tender from Spanish Town / Savannah Bay or overnight in North Sound.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> The Baths, Devil&#x27;s Bay &amp; Spring Bay are BVI National Parks Trust parks — STRICT NO-ANCHORING inside park buoys, NO BEACH BBQs / OPEN FIRES. Note: NPT entry fee rose Nov 2026 to $10 adult / $5 child, but is INCLUDED in Horizon&#x27;s weekly NPT permit (up to 8 guests).</p>
+                <p><strong>Daylight Arrival:</strong> Early morning arrival (08:30 AST) to explore The Baths boulders before cruise/ferry day-trippers arrive.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Dry &amp; Safe): Spanish Town / Virgin Gorda Yacht Harbour dinghy dock (10 min tender run N) + 5-min taxi to Top of The Baths (safest whenever ANY swell is present).</li><li>2. Wet landing (Calm days ONLY): Dani ties to an NPT day mooring ball off The Baths / Devil&#x27;s Bay and guests swim 50 m ashore (NO dinghies allowed inside swim buoys).</li><li>Fallback: Always use Spanish Town dinghy dock + taxi if N swell creates surf at The Baths.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>NO yacht beach setup or BBQ — strict BVI National Parks Trust protected land.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Iconic giant granite boulders &amp; sea pools of The Baths and Devil&#x27;s Bay, historic Copper Mine Ruins, sunset dinner at CocoMaya.</p>
+                <ul><li><a href="https://www.cocomayabvi.com/" target="_blank" rel="noopener">CocoMaya Restaurant (Spanish Town)</a> — Chic Asian-Latin beachfront fine dining &amp; sunset firepits — book ahead!</li><li><a href="https://www.topofthebaths.com/" target="_blank" rel="noopener">Top of The Baths Restaurant</a> — Panoramic cliffside lunch &amp; pool overlooking the granite boulders</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-14" data-day="14">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 14 OF 21 · SUN 31 JAN · VIRGIN GORDA WEST</div>
+              <h3>Savannah Bay, Pond Bay &amp; Little Dix Bay, Virgin Gorda</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 3.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~20 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.47464°N, 64.42550°W (Chilli KML (LC Savannah Bay))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(13)">&larr; Day 13</button><button class="nav-step" onclick="selectDay(15)">Day 15 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-baths.svg','The Baths, Virgin Gorda — Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg')">
+              <img src="./assets/bvi-baths.svg" alt="The Baths, Virgin Gorda" loading="lazy"/>
+              <div class="photo-cap"><strong>The Baths, Virgin Gorda</strong><span>Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 9–13 m sand outside the Savannah Bay / Pond Bay fringing reef (6.15 m min met with ample swing room). Stay well west of the shallow reef heads!</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Leeward west coast — well sheltered from NE–E trades; monitor for N/NW swell wrap.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Stay clear of coral reefs fronting Pond Bay and Little Dix Bay. Rosewood Little Dix Bay beach above high-water mark is private resort property.</p>
+                <p><strong>Daylight Arrival:</strong> Short scenic morning hop north along Virgin Gorda&#x27;s leeward west coast.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Beach): Savannah Bay sandy central beach landing via Dani through the clear sand gap (calm days).</li><li>2. Best (Resort): Rosewood Little Dix Bay jetty (prior reservation required for dining or Sense Spa).</li><li>Fallback: Spanish Town Yacht Harbour dinghy dock (10 min tender run S).</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Top BASIC beach day spot (6–8 guests max): Savannah Bay&#x27;s long powdery white sand with natural sea-grape shade — 2 umbrellas + basic portable BBQ (confirm non-NPT fire permission [VERIFY], or grill onboard &amp; tender hot lunch ashore).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Empty mile-long white sand at Savannah Bay, snorkelling Pond Bay (Chilli KML: 18.4705, -64.4180), afternoon spa or fine dining at Rosewood Little Dix Bay.</p>
+                <ul><li><a href="https://www.rosewoodhotels.com/en/little-dix-bay-virgin-gorda" target="_blank" rel="noopener">Reef House &amp; Sugar Mill (Rosewood Little Dix Bay)</a> — Ultra-luxury 5-star resort dining &amp; Sense Spa — reserve 2+ weeks ahead</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-15" data-day="15">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 15 OF 21 · MON 1 FEB · NORTH SOUND, VG</div>
+              <h3>North Sound (Gorda Sound) — Saba Rock &amp; Prickly Pear</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 5.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~35 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.50099°N, 64.37658°W (Chilli KML (Day 7 Gorda Sound))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(14)">&larr; Day 14</button><button class="nav-step" onclick="selectDay(16)">Day 16 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-virgingorda.svg','North Sound, Virgin Gorda — Gruepig · CC BY-SA 4.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg')">
+              <img src="./assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda" loading="lazy"/>
+              <div class="photo-cap"><strong>North Sound, Virgin Gorda</strong><span>Gruepig · CC BY-SA 4.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–15 m sand/mud inside Gorda Sound (well above 6.15 m min; generous swing room). SUPERYACHT BERTH OPTION: YCCS Marina Virgin Gorda publishes 91 m max LOA / 9.1 m draft ([VERIFY] 2027 operational berth availability with marina/agent).</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Superb 360° reef-protected lagoon — THE best hurricane-hole-grade shelter in the BVI against both NE–E Christmas Winds and winter N groundswells.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Prickly Pear Island (18.5056, -64.3671) is a BVI National Parks Trust park — NO ANCHORING on reef, NO OPEN FIRES / BBQs on Prickly Pear beach.</p>
+                <p><strong>Daylight Arrival:</strong> Midday arrival for best sun angle entering the deep main North Sound channel between Mosquito Island and Colquhoun Reef.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Saba Rock marina dinghy dock — deep, well-lit, easy step-off right into the iconic island bar &amp; restaurant.</li><li>2. Best: YCCS Marina / Leverick Bay dinghy docks (sheltered, taxi access to Gorda Peak).</li><li>Fallback: Bitter End Yacht Club dinghy dock (sheltered).</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>NO BBQ on Prickly Pear (NPT park); relax at Sandbox Beach Bar (Prickly Pear) or Saba Rock instead.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Cruising into the superyacht playground of North Sound, sunset tarpon feeding &amp; dinner at Saba Rock, glassy flat-water toys inside the Sound.</p>
+                <ul><li><a href="https://www.sabarock.com/" target="_blank" rel="noopener">Saba Rock Resort &amp; Restaurant</a> — Iconic rebuilt private-island restaurant, tarpon feeding &amp; sunset lounge — book ahead</li><li><a href="https://www.leverickbaymarina.com/" target="_blank" rel="noopener">The Restaurant at Leverick Bay</a> — Classic North Sound dining &amp; provisioning market</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-16" data-day="16">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 16 OF 21 · TUE 2 FEB · NORTH SOUND, VG</div>
+              <h3>North Sound — Oil Nut Bay, Bitter End &amp; Eustatia Sound</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 1.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~10 min / Tender</span>
+                <span><strong>Pin:</strong> 18.51091°N, 64.35821°W (Chilli KML (Eustatia Island))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(15)">&larr; Day 15</button><button class="nav-step" onclick="selectDay(17)">Day 17 &rarr;</button></div>
+          </div>
+          
+            <div class="warn-banner">
+              <strong>Operational Depth / Weather Flag:</strong> Review draft &amp; swell limits carefully against M/Y Horizon's 3.15 m draft (6.15 m minimum anchoring depth) before committing.
+            </div>
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-virgingorda.svg','North Sound, Virgin Gorda — Gruepig · CC BY-SA 4.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg')">
+              <img src="./assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda" loading="lazy"/>
+              <div class="photo-cap"><strong>North Sound, Virgin Gorda</strong><span>Gruepig · CC BY-SA 4.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m inside Gorda Sound (6.15 m min met). NOTE: Bitter End Yacht Club publishes 73 m max LOA but 10 ft+ (3.05 m+) slips — MARGINAL for Horizon&#x27;s 3.15 m draft; [VERIFY] exact slip depth at MLW before berthing! Oil Nut Bay Marina mooring buoys max 37 m — anchor outside and tender in.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Completely sheltered inside North Sound from both trades and N groundswell.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Stay clear of shallow Eustatia Reef &amp; Necker Island private waters (do not land on Necker without prior permission).</p>
+                <p><strong>Daylight Arrival:</strong> Stay anchored in Gorda Sound (or shift slightly E) and explore the Sound&#x27;s resorts and reefs by Dani.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Marina Village at Oil Nut Bay dinghy dock — deep, sheltered, direct access to Nova overwater restaurant (reserve ahead).</li><li>2. Best: Bitter End Yacht Club dinghy dock — easy step-off for watersports &amp; The Clubhouse.</li><li>Fallback: Saba Rock dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Enjoy Oil Nut Bay Beach Club (with dining/day reservation) or Bitter End — no yacht beach setup required.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Overwater lunch at Nova (Oil Nut Bay), paddleboarding &amp; snorkelling Eustatia Reef, Gorda Peak National Park hike for 360° BVI views.</p>
+                <ul><li><a href="https://www.oilnutbay.com/dining/nova/" target="_blank" rel="noopener">Nova at Oil Nut Bay</a> — Stunning overwater restaurant &amp; suspended pool at Marina Village — book well ahead!</li><li><a href="https://beyc.com/" target="_blank" rel="noopener">Bitter End Yacht Club (The Clubhouse)</a> — Rebuilt sailing institution with waterfront dining &amp; bakery</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-17" data-day="17">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 17 OF 21 · WED 3 FEB · ANEGADA</div>
+              <h3>Anegada — Offshore Deep Anchorage (Weather &amp; Depth Permitting)</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 14.5 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~1h 30m @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.66759°N, 64.34294°W (Chilli KML (Anegada Island offshore deep pin))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(16)">&larr; Day 16</button><button class="nav-step" onclick="selectDay(18)">Day 18 &rarr;</button></div>
+          </div>
+          
+            <div class="warn-banner">
+              <strong>Operational Depth / Weather Flag:</strong> Review draft &amp; swell limits carefully against M/Y Horizon's 3.15 m draft (6.15 m minimum anchoring depth) before committing.
+            </div>
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-anegada.svg','Anegada West End &amp; Horseshoe Reef — Walker Mangum · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Anegada_BVI.jpg')">
+              <img src="./assets/bvi-anegada.svg" alt="Anegada West End &amp; Horseshoe Reef" loading="lazy"/>
+              <div class="photo-cap"><strong>Anegada West End &amp; Horseshoe Reef</strong><span>Walker Mangum · Public Domain · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> CRITICAL DEPTH FLAG: Setting Point inner channel &amp; anchorage is ONLY 2.4–3.5 m — Horizon (3.15 m draft, 6.15 m min) CANNOT enter Setting Point! Horizon MUST anchor well offshore in 8–12 m sand near Chilli&#x27;s deep SW pin (verify exact charted depth &amp; coral heads on ECDIS [VERIFY]) with wide swing room clear of 18 NM Horseshoe Reef.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> OPEN offshore anchorage — exposed to E–NE wind chop and any N/NW swell wrap. ONLY attempt in settled weather (&lt; 15–18 kn, swell &lt; 1.0 m). FALLBACK: Stay in sheltered North Sound or Long Bay VG.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Horseshoe Reef is a strictly protected Fisheries Protected Area — NO ANCHORING on reef, NO FISHING/CONCH/LOBSTER harvesting by visitors.</p>
+                <p><strong>Daylight Arrival:</strong> Early morning departure (07:30 AST) for high-sun visual approach; return to North Sound if N swell &gt; 1.2 m or wind &gt; 18 kn.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: ~20–25 min tender run by Dani (9.01 m RIB, watch shallow 2.4 m marked channel markers!) to Setting Point public / Anegada Reef Hotel dinghy dock.</li><li>2. Onshore transfer: Pre-booked open-air safari taxi from Setting Point to Loblolly Bay, Cow Wreck Beach &amp; Flamingo Pond.</li><li>Fallback: Abort Anegada and enjoy a calm day in North Sound / Eustatia if the tender run is wet or bumpy.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>No yacht beach setup — dine at Anegada&#x27;s famous lobster shacks &amp; beach bars instead.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> BVI&#x27;s only coral atoll, wild pink flamingos at Flamingo Pond (Chilli KML: 18.7264, -64.3640), Conch Island mounds, legendary grilled Anegada spiny lobster.</p>
+                <ul><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Wonky Dog (Setting Point)</a> — Top-rated fresh Anegada spiny lobster — pre-order lobster by morning!</li><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Cow Wreck Beach Bar / Big Bamboo (Loblolly Bay)</a> — Miles of empty coral sand &amp; reef snorkelling on Anegada&#x27;s north shore</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-18" data-day="18">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 18 OF 21 · THU 4 FEB · VIRGIN GORDA NW</div>
+              <h3>Long Bay (Mountain Trunk) &amp; Moskito Island, NW Virgin Gorda</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 14.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~1h 25m @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.49872°N, 64.41656°W (Chilli KML (LC Long Bay Virgin Gorda))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(17)">&larr; Day 17</button><button class="nav-step" onclick="selectDay(19)">Day 19 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-virgingorda.svg','North Sound, Virgin Gorda — Gruepig · CC BY-SA 4.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg')">
+              <img src="./assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda" loading="lazy"/>
+              <div class="photo-cap"><strong>North Sound, Virgin Gorda</strong><span>Gruepig · CC BY-SA 4.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand off Long Bay / Mountain Trunk Bay (well above 6.15 m min). Watch charted coral heads close inshore.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good shelter from E–SE trades; monitor for N groundswell wrap (if rolly, duck 3 NM E back into North Sound).</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Moskito Island (Chilli KML: 18.5104, -64.3886) is a private resort island — stay below high-water mark unless invited/booked.</p>
+                <p><strong>Daylight Arrival:</strong> Relaxed morning return south from Anegada back to Virgin Gorda&#x27;s sheltered leeward NW coast.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Leverick Bay Marina dinghy dock (10 min tender run E into North Sound) + taxi up to Hog Heaven.</li><li>2. Calm-day beach landing: Long Bay VG sandy beach via Dani (clear water, watch shorebreak).</li><li>Fallback: Saba Rock or YCCS dock inside North Sound.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Calm-day BASIC beach option on Long Bay VG (2 umbrellas + chilled onboard picnic; confirm BBQ rules [VERIFY]).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Snorkel Paulo&#x27;s Grotto (Chilli KML: 18.5027, -64.4175), panoramic hilltop lunch at Hog Heaven, quiet leeward sunset.</p>
+                <ul><li><a href="https://www.bvitourism.com/" target="_blank" rel="noopener">Hog Heaven (Virgin Gorda Ridge)</a> — Famous hilltop BBQ ribs &amp; panoramic views over North Sound &amp; Necker Island</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-19" data-day="19">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 19 OF 21 · FRI 5 FEB · THE DOGS &AMP; GREAT CAMANOE</div>
+              <h3>The Dog Islands (Day Stop) → Cam Bay &amp; Lee Bay, Great Camanoe</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 7.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~45 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.47398°N, 64.52075°W (Chilli KML (Day 8 Great Camanoe))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(18)">&larr; Day 18</button><button class="nav-step" onclick="selectDay(20)">Day 20 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-cooper.svg','Cooper Island, Salt Island &amp; Peter Island — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Cooper_Island_and_Salt_Island_%E2%80%93_Peter_Island_-_panoramio.jpg')">
+              <img src="./assets/bvi-cooper.svg" alt="Cooper Island, Salt Island &amp; Peter Island" loading="lazy"/>
+              <div class="photo-cap"><strong>Cooper Island, Salt Island &amp; Peter Island</strong><span>giggel · CC BY 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 12–16 m sand off Great Dog (day stop outside NPT buoys) and 10–14 m sand off Cam Bay / Lee Bay, Great Camanoe (well above 6.15 m min). Good swing room.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good shelter from E–SE trades; Cam Bay &amp; Lee Bay face N/NE so check N groundswell — if rolly, shift 2 NM S to Marina Cay / Scrub Island leeward anchorage.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> The Dog Islands (Chilli KML: 18.4875, -64.4658) are a BVI NPT Marine Park — NO ANCHORING on reef; Dani uses NPT daytime mooring balls (90 min limit) at Coral Gardens, The Chimney &amp; Airplane Wreck.</p>
+                <p><strong>Daylight Arrival:</strong> Morning dive/snorkel stop at Great Dog &amp; George Dog, afternoon 3.5 NM hop to Great Camanoe.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best (Great Camanoe): Lee Bay calm sandy pocket beach (Chilli KML: 18.4780, -64.5398) for shoreline swim &amp; snorkel.</li><li>2. Alternative: Scrub Island Marina dinghy dock (8 min tender run S, call ahead).</li><li>Fallback: Marina Cay dinghy dock.</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Lee Bay offers a tranquil BASIC beach afternoon (2 umbrellas + onboard galley lunch; NO open fire without permit [VERIFY]).</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Prime BVI scuba &amp; snorkelling at The Dogs — Coral Gardens, Airplane Wreck (Chilli KML: 18.4789, -64.4574) &amp; The Chimney — followed by untouched Great Camanoe.</p>
+                <ul><li><a href="https://motoryachthorizon.com/" target="_blank" rel="noopener">Onboard Chef&#x27;s Seafood Dinner</a> — Private anchor-out evening beneath the stars off Great Camanoe</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-20" data-day="20">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 20 OF 21 · SAT 6 FEB · SCRUB ISLAND</div>
+              <h3>Marina Cay &amp; Scrub Island Resort</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 3.6 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~25 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.46400°N, 64.51800°W (Approximate pin (Scrub Island deep anchorage))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(19)">&larr; Day 19</button><button class="nav-step" onclick="selectDay(21)">Day 21 &rarr;</button></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-tortola.svg','Sir Francis Drake Channel &amp; Tortola — Henry A-W · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Roadtown,_Tortola.jpg')">
+              <img src="./assets/bvi-tortola.svg" alt="Sir Francis Drake Channel &amp; Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Sir Francis Drake Channel &amp; Tortola</strong><span>Henry A-W · CC BY-SA 3.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand off Scrub Island / Marina Cay (well above 6.15 m min). NOTE: Scrub Island Resort Marina max is 49 m LOA — TOO SMALL for Horizon (60.5 m); anchor outside and tender in.</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Well sheltered from NE–E trades and N groundswell in the lee of Scrub Island &amp; Great Camanoe.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Watch charted reefs between Marina Cay and Scrub Island; stay outside mooring fields.</p>
+                <p><strong>Daylight Arrival:</strong> Easy morning reposition around Great Camanoe to Scrub Island &amp; Marina Cay.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Scrub Island Resort Marina dinghy dock (call marina on VHF / reserve Ixora Spa or Cardamom &amp; Co. dinner for complimentary tender docking).</li><li>2. Best: Marina Cay dinghy dock (steps from Pusser&#x27;s Marina Cay beach bar).</li><li>Fallback: Trellis Bay public dock (5 min tender run S).</li></ul>
+              </div>
+              
+            <div class="info-box beach-box">
+              <h4>Basic Beach Setup (6–8 Guests Max)</h4>
+              <p>Relax at Scrub Island Resort&#x27;s Pavilion Beach or North Beach (with resort dining/spa booking) — no yacht beach setup needed.</p>
+            </div>
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Ixora Spa cliffside treatments overlooking the channel, afternoon Painkillers on Marina Cay, elegant farewell dinner at Scrub Island Resort.</p>
+                <ul><li><a href="https://www.scrubisland.com/" target="_blank" rel="noopener">Cardamom &amp; Co. (Scrub Island Resort)</a> — Upscale Caribbean-inspired farewell dinner — book ahead!</li><li><a href="https://www.scrubisland.com/" target="_blank" rel="noopener">Pusser&#x27;s Marina Cay</a> — Casual afternoon drinks on the tiny 8-acre cay</li></ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="day-panel" id="day-panel-21" data-day="21">
+          <div class="day-head">
+            <div>
+              <div class="day-eyebrow">DAY 21 OF 21 · SUN 7 FEB · TORTOLA EAST</div>
+              <h3>Beef Island (Trellis Bay) — Disembarkation, Turnaround or Mid-Feb Extension</h3>
+              <div class="day-pills">
+                <span><strong>Leg:</strong> 2.0 NM</span>
+                <span><strong>ETA @ 10 kn:</strong> ~15 min @ 10 kn</span>
+                <span><strong>Pin:</strong> 18.45065°N, 64.53118°W (Chilli KML (Day 1 Pick up point))</span>
+              </div>
+            </div>
+            <div class="day-nav-btns"><button class="nav-step" onclick="selectDay(20)">&larr; Day 20</button><span></span></div>
+          </div>
+          
+          <div class="day-grid">
+            <div class="day-photo-card" onclick="openLb('./assets/bvi-roadtown.svg','Road Town Harbour, Tortola — superde1uxe · CC BY 2.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Road_Town,_Tortola_BVI_-2_(4641251900).jpg')">
+              <img src="./assets/bvi-roadtown.svg" alt="Road Town Harbour, Tortola" loading="lazy"/>
+              <div class="photo-cap"><strong>Road Town Harbour, Tortola</strong><span>superde1uxe · CC BY 2.0 · Wikimedia Commons</span></div>
+            </div>
+            <div class="day-details">
+              <div class="info-box">
+                <h4>Anchorage, Depth &amp; Shelter</h4>
+                <p><strong>Depth &amp; Swing (6.15 m min):</strong> 10–14 m sand off outer Trellis Bay (well above 6.15 m min).</p>
+                <p><strong>Jan–Feb Wind &amp; N-Swell Shelter:</strong> Good E–SE trade-wind shelter; protected from N swells.</p>
+                <p><strong>NPT / No-Anchor Rules:</strong> Outbound BVI Customs &amp; Immigration clearance required at Road Town or West End ONLY if departing BVI waters; if extending to mid-February, renew weekly NPT permit &amp; check cruising permit validity [VERIFY].</p>
+                <p><strong>Daylight Arrival:</strong> Short 15-minute morning hop back to Beef Island anchorage for EIS airport departures or mid-February turnaround.</p>
+              </div>
+              <div class="info-box">
+                <h4>Guest-Ashore Brief (Tender Dani · 9.01 m RIB)</h4>
+                <ul><li>1. Best: Trellis Bay dock (5 min taxi to EIS Beef Island International Airport).</li><li>2. Provisioning turnaround: Road Town (Village Cay / RiteWay) for fresh stores before extending into mid-February.</li><li>Fallback: Scrub Island Marina dock.</li></ul>
+              </div>
+              
+              <div class="info-box">
+                <h4>Dining, Beach Clubs &amp; Highlights</h4>
+                <p class="hl-line"><strong>Highlights:</strong> Seamless 5-minute airport disembarkation, OR reprovision at Road Town and extend into mid-February (revisiting favourites like North Sound, Norman Island, or weather-window Anegada).</p>
+                <ul><li><a href="https://motoryachthorizon.com/" target="_blank" rel="noopener">Onboard Farewell Breakfast</a> — Unhurried breakfast on deck before airport transfer or mid-Feb continuation</li></ul>
+              </div>
+            </div>
+          </div>
+        </article></div>
+  </section>
+
+  <!-- TAB 2: WATER ACTIVITIES -->
+  <section id="tab-water" class="tab-pane">
+    <h2 class="section-title">Water Activities &amp; BVI Marine Rules</h2>
+    <p class="section-lead">Tailored for 6–8 guests aboard M/Y Horizon with tender Dani (9.01 m RIB). All BVI National Parks Trust marine parks are strictly no-anchor and no-fishing; Horizon's weekly NPT permit ($160/week for up to 8 guests) covers daytime mooring balls (90-minute limit) and Baths entry.</p>
+
+    <div class="cards-2">
+      <div class="card ban-card">
+        <h3>Jet Skis / Personal Watercraft — BANNED in BVI</h3>
+        <p><strong>Zero PWC operations permitted.</strong> Jet skis and all personal watercraft are prohibited in BVI territorial waters under External Trade legislation (in force since the late 1980s and reaffirmed in the House of Assembly in March 2024). Horizon <strong>cannot launch jet skis anywhere in the BVI</strong>, even as a private yacht. Use Seabobs, e-foils, paddleboards, kayaks, and water-skiing outside mooring fields instead.</p>
+      </div>
+      <div class="card alert-card">
+        <h3>Fishing — Two Permits Required (Non-Belongers)</h3>
+        <ul>
+          <li><strong>Vessel Fishing Permit + Personal License:</strong> Both the yacht and each angler require a BVI pleasure fishing license (~US$45 per angler, passport details + photo, apply <strong>2–3 weeks ahead</strong> via BVI Department of Agriculture &amp; Fisheries / agent) [VERIFY current 2027 fee].</li>
+          <li><strong>Strict Prohibitions:</strong> Spearfishing is <strong>banned for everyone</strong>. Spiny lobster and queen conch are <strong>off-limits</strong> to visiting anglers.</li>
+          <li><strong>No-Fishing Zones:</strong> 14 protected areas including RMS Rhone Marine Park, The Baths, The Indians, The Dogs, Monkey Point &amp; Horseshoe Reef.</li>
+          <li><strong>Jan–Feb Target Species:</strong> Offshore trolling north of Tortola / Virgin Gorda drop-off for wahoo, mahi-mahi (dorado), blackfin &amp; yellowfin tuna, and kingfish.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Scuba Diving (Chilli's KML Dive Pins)</h3>
+        <ul>
+          <li><strong>RMS Rhone Marine Park (Day 12, Salt Island):</strong> 1867 Royal Mail steamer wreck, 6–25 m — BVI's signature dive. NPT mooring only.</li>
+          <li><strong>The Dog Islands (Day 19):</strong> Coral Gardens, The Chimney, Airplane Wreck &amp; Bronco Billy's — dramatic arches &amp; reefs.</li>
+          <li><strong>Dead Chest &amp; Peter Island (Days 9–10):</strong> Blonde Rock, Painted Wall &amp; Fearless Wreck.</li>
+          <li><strong>Norman Island (Days 7–8):</strong> Angelfish Reef, Santa Monica Rock &amp; Spyglass Wall.</li>
+          <li><em>Note:</em> Book a licensed BVI dive guide/rendezvous boat ahead if guests need resort courses or guided tanks [VERIFY].</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Snorkelling &amp; Swimming</h3>
+        <ul>
+          <li><strong>The Indians &amp; The Caves (Day 7, Norman):</strong> Dramatic pinnacles &amp; swim-through grottos teeming with yellowtail snapper &amp; parrotfish.</li>
+          <li><strong>Monkey Point (Day 2, Guana):</strong> Hawksbill turtles, schooling silversides &amp; tarpon right off the NPT mooring.</li>
+          <li><strong>Cistern Point (Day 12, Cooper):</strong> Clear, calm reef gardens steps from the anchorage.</li>
+          <li><strong>The Baths &amp; Devil's Bay (Day 13, VG):</strong> Sea pools inside giant granite boulders (swim in only on calm days; otherwise taxi from Spanish Town).</li>
+          <li><strong>Eustatia Reef (Day 16, North Sound):</strong> Protected barrier-reef coral gardens inside the Sound.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Seabobs, Paddleboards &amp; Kayaks</h3>
+        <ul>
+          <li><strong>Best Flat-Water Bays:</strong> Little Harbour (Peter Island), The Bight &amp; Privateer Bay (Norman Island), North Sound / Eustatia (Virgin Gorda), and Lee Bay (Great Camanoe).</li>
+          <li><strong>Launch Rule:</strong> Stay clear of crowded mooring fields and ferry tracks; always deploy a surface watcher from Dani when guests are in the water.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Water-Skiing, Wakeboarding &amp; E-Foils</h3>
+        <ul>
+          <li><strong>Best Open Sheltered Runs:</strong> Outer Privateer Bay / Benures Bay (Day 8), inner North Sound east of Prickly Pear (Days 15–16), and leeward Sir Francis Drake Channel off Peter Island in morning calm.</li>
+          <li><strong>Safety:</strong> Strictly outside all NPT marine parks, swim buoys, and mooring fields.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SHORESIDE & BASIC BEACH SETUP -->
+  <section id="tab-shoreside" class="tab-pane">
+    <h2 class="section-title">Shoreside: Resorts, Dining, Hikes &amp; Basic Beach Days</h2>
+    <p class="section-lead">Curated for 6–8 guests. Beach days use Horizon's <strong>basic beach setup only</strong> (a couple of umbrellas + basic portable BBQ where permitted — no resort-style cabanas or full beach-club gear).</p>
+
+    <div class="cards-2">
+      <div class="card alert-card">
+        <h3>Basic Beach Setup Policy (6–8 Guests Max)</h3>
+        <ul>
+          <li><strong>Equipment On Board:</strong> 2–3 beach umbrellas, light chairs/towels, cooler, and a basic portable BBQ only (full beach-club equipment is not on board yet).</li>
+          <li><strong>NO FIRES / NO BBQ on BVI National Parks Trust Land:</strong> Open fires and beach BBQs are prohibited on NPT beaches — including <strong>The Baths, Devil's Bay, Spring Bay, Sandy Cay, and Prickly Pear</strong>.</li>
+          <li><strong>Best Basic Beach Spots:</strong> <strong>Savannah Bay (Day 14)</strong>, <strong>Deadman's Bay / Little Deadman's (Day 9)</strong>, <strong>Sandy Spit (Day 5 — umbrellas + onboard picnic)</strong>, <strong>Smuggler's Cove (Day 4 — calm days only)</strong>, and <strong>Brewers Bay (Day 3 — calm days only)</strong>.</li>
+          <li><strong>Fire / BBQ Verification:</strong> Always confirm local non-NPT beach BBQ permission with BVI agent / Conservation &amp; Fisheries [VERIFY]; Horizon's aft-deck galley BBQ + hot tender delivery is the zero-hassle fallback.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Top High-End Resorts &amp; Spas</h3>
+        <ul>
+          <li><a href="https://www.rosewoodhotels.com/en/little-dix-bay-virgin-gorda" target="_blank" rel="noopener">Rosewood Little Dix Bay (Virgin Gorda)</a> — 5-star Sense Spa &amp; Reef House dining (Day 14).</li>
+          <li><a href="https://www.oilnutbay.com/dining/nova/" target="_blank" rel="noopener">Oil Nut Bay &amp; Nova (North Sound)</a> — Overwater fine dining &amp; suspended pool (Day 16).</li>
+          <li><a href="https://www.peterisland.com/" target="_blank" rel="noopener">Peter Island Resort &amp; Spa</a> — Reopened luxury spa &amp; The Drake Steakhouse (Day 9).</li>
+          <li><a href="https://www.scrubisland.com/" target="_blank" rel="noopener">Scrub Island Resort &amp; Ixora Spa</a> — Cliffside spa &amp; Cardamom &amp; Co. (Day 20).</li>
+          <li><a href="https://www.sabarock.com/" target="_blank" rel="noopener">Saba Rock Resort (North Sound)</a> — Iconic private-island dining &amp; sunset lounge (Day 15).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Best Restaurants &amp; Beach Bars</h3>
+        <ul>
+          <li><strong>Virgin Gorda:</strong> <a href="https://www.cocomayabvi.com/" target="_blank" rel="noopener">CocoMaya</a> (Spanish Town), <a href="https://www.sabarock.com/" target="_blank" rel="noopener">Saba Rock</a>, <a href="https://www.oilnutbay.com/dining/nova/" target="_blank" rel="noopener">Nova at Oil Nut Bay</a>, <a href="https://beyc.com/" target="_blank" rel="noopener">Bitter End Yacht Club</a>, Hog Heaven (hilltop BBQ).</li>
+          <li><strong>Jost Van Dyke:</strong> <a href="https://www.hendoshideout.com/" target="_blank" rel="noopener">Hendo's Hideout</a>, <a href="https://www.soggydollar.com/" target="_blank" rel="noopener">Soggy Dollar Bar</a> (White Bay), <a href="https://foxysbar.com/" target="_blank" rel="noopener">Foxy's</a> (Great Harbour).</li>
+          <li><strong>Southern Cays:</strong> <a href="https://www.cooperislandbeachclub.com/" target="_blank" rel="noopener">Cooper Island Beach Club</a>, <a href="https://www.normanislandbvi.com/" target="_blank" rel="noopener">Pirates Bight</a> &amp; <a href="https://www.willy-t.com/" target="_blank" rel="noopener">Willy T</a> (Norman).</li>
+          <li><strong>Tortola:</strong> <a href="https://www.brandywineestate.com/" target="_blank" rel="noopener">Brandywine Estate</a>, <a href="https://www.longbay.com/" target="_blank" rel="noopener">1748 at Long Bay</a>.</li>
+          <li><strong>Anegada (Day 17):</strong> Wonky Dog, Cow Wreck Beach Bar, Big Bamboo (fresh Anegada spiny lobster).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hikes, Culture &amp; Island Tours</h3>
+        <ul>
+          <li><strong>The Baths Boulder Trail (Day 13):</strong> Short scramble through giant granite sea caves to Devil's Bay (water shoes essential).</li>
+          <li><strong>Sage Mountain National Park (Day 11, Tortola):</strong> Highest peak in the BVI (523 m), cool mahogany rainforest trails.</li>
+          <li><strong>Gorda Peak National Park (Day 15/16, VG):</strong> 20-min shaded climb to an observation tower overlooking North Sound &amp; Anegada.</li>
+          <li><strong>Copper Mine National Park (Day 13, VG):</strong> 19th-century Cornish stone ruins on Virgin Gorda's dramatic windward cliffs.</li>
+          <li><strong>Callwood Rum Distillery (Day 4, Tortola):</strong> Historic working cane-rum distillery in Cane Garden Bay.</li>
+          <li><strong>Anegada Flamingo Pond &amp; Conch Island (Day 17):</strong> Safari-taxi island tour across the flat coral atoll.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: WEATHER, SWELL & WATER SAFETY -->
+  <section id="tab-safety" class="tab-pane">
+    <h2 class="section-title">Seasonal Weather, Swell &amp; Guest Water Safety</h2>
+    <p class="section-lead">Because departure is 2+ weeks out, this brief uses <strong>January–February BVI seasonal climatology</strong>. A live <strong>PredictWind Professional GRIB</strong> forecast (ECMWF / GFS / SPIRE) will replace this 3–5 days before 18 January 2027.</p>
+
+    <div class="cards-2">
+      <div class="card alert-card">
+        <h3>Jan–Feb Climatology — Trades &amp; Winter N Swell</h3>
+        <ul>
+          <li><strong>Air &amp; Sea Temp:</strong> Air 26–29°C (79–84°F); sea 26–27°C (79–81°F). Dry, bright peak winter season.</li>
+          <li><strong>Wind ("Christmas Winds"):</strong> Well-established NE–E trade winds, typically <strong>15–22 kn</strong>, occasionally gusting 25 kn in passing squalls.</li>
+          <li><strong>Primary Operational Hazard — Winter N/NW Groundswell:</strong> North Atlantic winter lows send long-period (10–14 s) N/NW groundswells into the BVI. North-facing bays (<strong>Brewers Bay, Cane Garden Bay, Long Bay Tortola, Guana White Bay, Cam Bay, and offshore Anegada</strong>) can become uncomfortably rolly with steep beach surf.</li>
+          <li><strong>Route Strategy:</strong> Every north-shore stop has an immediate leeward fallback inside Sir Francis Drake Channel (Norman Island, Peter Island, Road Harbour, or North Sound).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Marine Life &amp; Shark History (Guests' #1 Water Question)</h3>
+        <ul>
+          <li><strong>Shark History:</strong> The entire BVI territory is a protected <strong>Shark Sanctuary</strong>. According to the SharkSider database (updated Dec 2026), the BVI has <strong>0 fatal shark attacks</strong> on record (the single 2007 entry involved post-mortem bites on a diver).</li>
+          <li><strong>Sharks Seen While Snorkelling/Diving:</strong> Docile nurse sharks resting under ledges and occasional Caribbean reef sharks or juvenile lemon sharks on shallow flats — non-aggressive when given space.</li>
+          <li><strong>Common Marine Life:</strong> Hawksbill &amp; green sea turtles, spotted eagle rays, southern stingrays, schooling tarpon (Saba Rock &amp; Monkey Point), parrotfish, blue tangs, and yellowtail snapper.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Jellyfish &amp; Real Underwater Hazards</h3>
+        <ul>
+          <li><strong>Guests' Primary Real Risks:</strong> Sunburn/dehydration, <strong>dinghy propellers</strong> in busy mooring fields, <strong>long-spined black sea urchins</strong> (especially in granite crevices at The Baths &amp; The Indians — wear water shoes/fins!), and <strong>fire coral</strong> (do not touch reefs).</li>
+          <li><strong>Jellyfish:</strong> Uncommon in Jan–Feb peak winter compared to spring/summer; occasional harmless moon jellies or upside-down jellies in seagrass beds, and rare Portuguese man-o'-war blown in after strong NE onshore winds (crew checks water before guests swim).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Currents &amp; Tides at Key Swim / Snorkel Spots</h3>
+        <ul>
+          <li><strong>Tidal Range:</strong> Micro-tidal (~0.3–0.5 m diurnal), so tidal heights are small, but wind-driven and channel currents can run 1–2 kn through narrow cuts.</li>
+          <li><strong>The Indians &amp; The Caves (Day 7):</strong> Mild to moderate E→W current around the pinnacles; swim up-current first and drift back to Dani.</li>
+          <li><strong>RMS Rhone (Day 12):</strong> Generally gentle inside Lee Bay, stronger on the exposed outer bow section; follow dive guide brief.</li>
+          <li><strong>The Baths (Day 13):</strong> Surge through granite passages whenever ANY N/NW swell is running — do not swim ashore in surf; take Spanish Town taxi instead.</li>
+          <li><strong>The Dogs (Day 19) &amp; Eustatia Reef (Day 16):</strong> Watch reef-edge surge and channel current; Dani stays on standby with surface marker buoy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: OPS — CLEARANCE, BERTHS, PROVISIONING & BOOKINGS -->
+  <section id="tab-ops" class="tab-pane">
+    <h2 class="section-title">Bridge Ops: Clearance, 60 m Berths, Provisioning &amp; Bookings</h2>
+    <p class="section-lead">Prepared for <strong>M/Y Horizon</strong> (60.5 m LOA, 12.8 m beam, 3.15 m draft, Marshall Islands flag, private yacht, 6–8 guests). All unverified fees or operational statuses are marked <strong>[VERIFY]</strong> with the relevant authority.</p>
+
+    <div class="cards-2">
+      <div class="card">
+        <h3>BVI Entry &amp; Clearance (Marshall Islands Private Yacht)</h3>
+        <ul>
+          <li><strong>Official Ports of Entry:</strong> Road Town (Tortola), West End / Soper's Hole (Tortola), Great Harbour (Jost Van Dyke), and St. Thomas Bay / Spanish Town (Virgin Gorda, 08:30–19:00 daily). <em>Recommended for Horizon:</em> <strong>Road Town</strong> (deep outer anchorage + full agent access).</li>
+          <li><strong>Three Authorities:</strong> His Majesty's Customs, BVI Immigration (online ED Card), and BVI Ports Authority. Nobody except the captain/agent goes ashore until clearance is granted.</li>
+          <li><strong>Pre-Arrival Filing:</strong> File via <strong>SailClear</strong> and engage a local BVI superyacht port agent (e.g. N&amp;A Yachting Caribbean / local BVI agent) 7–14 days prior.</li>
+          <li><strong>Private vs. Charter Cruising Permit:</strong> Commercial foreign-based charter boats pay US$16/person/day (post-2025 amendment). As a <strong>private non-charter yacht</strong>, confirm private-vessel cruising permit / BVI Ports Authority tonnage &amp; clearance fee schedule for 60.5 m / ~1,750 GT directly with <strong>BVI Customs &amp; BVI Ports Authority [VERIFY]</strong>.</li>
+          <li><strong>BVI National Parks Trust (NPT) Weekly Permit:</strong> <strong>US$160/week</strong> for up to 8 guests (covers 90-min daytime marine park moorings AND includes The Baths / Devil's Bay park entry, which otherwise rose to $10 adult / $5 child on 1 Nov 2026). Renew weekly for a 3-week stay <strong>[VERIFY 2027 weekly rate with BVI NPT]</strong>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Provisioning, Stores &amp; Specialist Bot Scout Flags</h3>
+        <ul>
+          <li><strong>Vetted BVI Provisioner (from ProvisionBot):</strong> <a href="https://riteway.vg/" target="_blank" rel="noopener">RiteWay Food Markets</a> (9 stores on Tortola &amp; Virgin Gorda; live USD pricing at riteway.vg; order by 14:00 for next-business-day dockside delivery; <code>provisionrtw@rtwbvi.com</code> / +1 284-347-1188). Note: island alcohol prices are high (e.g. Veuve Clicquot $99.99).</li>
+          <li><strong>Local Secondary Grocer:</strong> Bobby's Marketplace (Road Town) for fresh produce, meats &amp; dry goods.</li>
+          <li><strong>Deck / Engineering Chandlery:</strong> <a href="https://nannycay.com/yacht-services/chandlery" target="_blank" rel="noopener">Nanny Cay Chandlery</a> (Tortola) &amp; Budget Marine independent BVI agent (no full Budget Marine corporate store in BVI — major spares come from St. Maarten).</li>
+          <li><strong>Hub Scout Flags:</strong> No dedicated BVI port file exists yet in <code>/workspace/horizon/provisioning/</code>, <code>/workspace/horizon/stores/</code>, or <code>/workspace/horizon/people-profiles/</code>. <strong>Flag ProvisionBot &amp; StoresBot</strong> to scout a dedicated BVI port brief (wine/specialty luxury provisioning, fuel barge &amp; local superyacht agent contacts) before 18 Jan!</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin:18px 0 10px;">60.5 m Superyacht Berth Assessment (Draft 3.15 m · Beam 12.8 m)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Marina</th><th>Location</th><th>Published Max LOA</th><th>Published Max Draft</th><th>Fit for Horizon (60.5 m / 3.15 m)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>YCCS Marina Virgin Gorda</strong></td><td>North Sound, VG</td><td>91 m / 300 ft</td><td>9.1 m / 30 ft</td><td><span class="tag-ok">FITS</span> · 2015 factsheet; <strong>[VERIFY]</strong> 2027 operational slip availability</td></tr>
+          <tr><td><strong>Bitter End Yacht Club</strong></td><td>North Sound, VG</td><td>73 m / 240 ft</td><td>10 ft+ (3.05 m+)</td><td><span class="tag-warn">MARGINAL DRAFT</span> · <strong>[VERIFY]</strong> exact slip depth at MLW</td></tr>
+          <tr><td><strong>Peter Island Resort Yacht Club</strong></td><td>Sprat Bay, Peter Is.</td><td>61 m / 200 ft</td><td>Not published</td><td><span class="tag-warn">TIGHT LOA</span> · <strong>[VERIFY]</strong> exact berth depth &amp; 12.8 m beam</td></tr>
+          <tr><td>Village Cay Marina</td><td>Road Town, Tortola</td><td>55 m / 180 ft</td><td>3.4 m / 11 ft</td><td><span class="tag-no">TOO SMALL</span> · Anchor outside Road Harbour &amp; tender in</td></tr>
+          <tr><td>Soper's Hole Wharf &amp; Marina</td><td>West End, Tortola</td><td>55 m / 180 ft</td><td>Not published</td><td><span class="tag-no">TOO SMALL</span> · Tender dock only</td></tr>
+          <tr><td>Scrub Island Resort Marina</td><td>Scrub Island</td><td>49 m / 160 ft</td><td>Not published</td><td><span class="tag-no">TOO SMALL</span> · Anchor outside &amp; tender in</td></tr>
+          <tr><td>Nanny Cay Marina</td><td>Nanny Cay, Tortola</td><td>46 m / 150 ft</td><td>Not published</td><td><span class="tag-no">TOO SMALL</span> · Tender in for chandlery</td></tr>
+          <tr><td>Virgin Gorda Yacht Harbour</td><td>Spanish Town, VG</td><td>43 m / 140 ft</td><td>2.7 m / 9 ft</td><td><span class="tag-no">TOO SMALL &amp; SHALLOW</span> · Tender dock only</td></tr>
+          <tr><td>Marina Village at Oil Nut Bay</td><td>North Sound, VG</td><td>37 m (moorings)</td><td>Not published</td><td><span class="tag-no">ANCHOR OUTSIDE</span> · Tender in for Nova dining</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Booking-Ahead Checklist (Needs Capt. Chilli's OK Before Any Booking)</h3>
+      <ul>
+        <li><strong>2–3 Weeks Ahead (Now):</strong> BVI vessel fishing permit &amp; non-belonger personal fishing licenses (~$45/angler) if guests plan to fish; BVI superyacht clearance agent appointment (Road Town); confirm YCCS / Peter Island slip availability if berthing is wanted.</li>
+        <li><strong>1–2 Weeks Ahead:</strong> Weekly BVI National Parks Trust mooring permit ($160/wk, up to 8 guests — renew for Weeks 2 &amp; 3); Rosewood Little Dix Bay (Reef House / Sense Spa); Nova at Oil Nut Bay; Saba Rock; CocoMaya; Cooper Island Beach Club; Peter Island Resort (The Drake / Spa); Cardamom &amp; Co. &amp; Ixora Spa (Scrub Island); Brandywine Estate.</li>
+        <li><strong>2–3 Days Ahead:</strong> RiteWay provisioning order (by 14:00 for next-day Road Town dockside delivery); Hendo's Hideout &amp; Pirates Bight tables; Anegada safari taxi + Wonky Dog lobster pre-order (only once Day 17 weather window is confirmed).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 6: GALLERY -->
+  <section id="tab-gallery" class="tab-pane">
+    <h2 class="section-title">BVI &amp; M/Y Horizon Photo Gallery</h2>
+    <p class="section-lead">13 verified, real, credited photographs. Click any image to view full screen, or follow the source link.</p>
+    <div class="gal-grid"><figure class="gal-card" onclick="openLb('./assets/horizon-hero.svg','M/Y Horizon — 60.5 m Explorer Yacht — M/Y Horizon Media Archive','https://motoryachthorizon.com/')">
+          <img src="./assets/horizon-hero.svg" alt="M/Y Horizon — 60.5 m Explorer Yacht" loading="lazy"/>
+          <figcaption>
+            <strong>M/Y Horizon — 60.5 m Explorer Yacht</strong>
+            <span>M/Y Horizon Media Archive</span>
+            <a href="https://motoryachthorizon.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-virgingorda.svg','North Sound, Virgin Gorda — Gruepig · CC BY-SA 4.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg')">
+          <img src="./assets/bvi-virgingorda.svg" alt="North Sound, Virgin Gorda" loading="lazy"/>
+          <figcaption>
+            <strong>North Sound, Virgin Gorda</strong>
+            <span>Gruepig · CC BY-SA 4.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Virgin_Gorda_North_Sound_2010.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-baths.svg','The Baths, Virgin Gorda — Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg')">
+          <img src="./assets/bvi-baths.svg" alt="The Baths, Virgin Gorda" loading="lazy"/>
+          <figcaption>
+            <strong>The Baths, Virgin Gorda</strong>
+            <span>Jaro Nemcok · CC BY-SA 3.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:TheBaths_VirginGorda_BVI.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-norman.svg','Norman Island &amp; The Bight — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Norman_Island_01.jpg')">
+          <img src="./assets/bvi-norman.svg" alt="Norman Island &amp; The Bight" loading="lazy"/>
+          <figcaption>
+            <strong>Norman Island &amp; The Bight</strong>
+            <span>Legis · Public Domain · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Norman_Island_01.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-jvd.svg','White Bay &amp; Great Harbour, Jost Van Dyke — Legis · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Jost_van_Dyke.jpg')">
+          <img src="./assets/bvi-jvd.svg" alt="White Bay &amp; Great Harbour, Jost Van Dyke" loading="lazy"/>
+          <figcaption>
+            <strong>White Bay &amp; Great Harbour, Jost Van Dyke</strong>
+            <span>Legis · Public Domain · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Jost_van_Dyke.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-tortola.svg','Sir Francis Drake Channel &amp; Tortola — Henry A-W · CC BY-SA 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Roadtown,_Tortola.jpg')">
+          <img src="./assets/bvi-tortola.svg" alt="Sir Francis Drake Channel &amp; Tortola" loading="lazy"/>
+          <figcaption>
+            <strong>Sir Francis Drake Channel &amp; Tortola</strong>
+            <span>Henry A-W · CC BY-SA 3.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Roadtown,_Tortola.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-anegada.svg','Anegada West End &amp; Horseshoe Reef — Walker Mangum · Public Domain · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Anegada_BVI.jpg')">
+          <img src="./assets/bvi-anegada.svg" alt="Anegada West End &amp; Horseshoe Reef" loading="lazy"/>
+          <figcaption>
+            <strong>Anegada West End &amp; Horseshoe Reef</strong>
+            <span>Walker Mangum · Public Domain · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Anegada_BVI.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-peter.svg','Peter Island — Great Harbour &amp; Deadman&#x27;s Bay — Wikimedia Commons · Public Domain','https://commons.wikimedia.org/wiki/File:Peter_Island,_BVI.jpg')">
+          <img src="./assets/bvi-peter.svg" alt="Peter Island — Great Harbour &amp; Deadman&#x27;s Bay" loading="lazy"/>
+          <figcaption>
+            <strong>Peter Island — Great Harbour &amp; Deadman&#x27;s Bay</strong>
+            <span>Wikimedia Commons · Public Domain</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Peter_Island,_BVI.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-canegarden.svg','Cane Garden Bay, Tortola — Banja-Frans Mulder · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg')">
+          <img src="./assets/bvi-canegarden.svg" alt="Cane Garden Bay, Tortola" loading="lazy"/>
+          <figcaption>
+            <strong>Cane Garden Bay, Tortola</strong>
+            <span>Banja-Frans Mulder · CC BY 3.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Virgin_Islands_-_Tortola,_Cane_Garden_Bay_-_panoramio.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-roadtown.svg','Road Town Harbour, Tortola — superde1uxe · CC BY 2.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Road_Town,_Tortola_BVI_-2_(4641251900).jpg')">
+          <img src="./assets/bvi-roadtown.svg" alt="Road Town Harbour, Tortola" loading="lazy"/>
+          <figcaption>
+            <strong>Road Town Harbour, Tortola</strong>
+            <span>superde1uxe · CC BY 2.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Road_Town,_Tortola_BVI_-2_(4641251900).jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-sopershole.svg','Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Sopers_Hole_%E2%80%93_Frenchmans_Cay_-_panoramio.jpg')">
+          <img src="./assets/bvi-sopershole.svg" alt="Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola" loading="lazy"/>
+          <figcaption>
+            <strong>Soper&#x27;s Hole &amp; Frenchman&#x27;s Cay, West End Tortola</strong>
+            <span>giggel · CC BY 3.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Sopers_Hole_%E2%80%93_Frenchmans_Cay_-_panoramio.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-cooper.svg','Cooper Island, Salt Island &amp; Peter Island — giggel · CC BY 3.0 · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Cooper_Island_and_Salt_Island_%E2%80%93_Peter_Island_-_panoramio.jpg')">
+          <img src="./assets/bvi-cooper.svg" alt="Cooper Island, Salt Island &amp; Peter Island" loading="lazy"/>
+          <figcaption>
+            <strong>Cooper Island, Salt Island &amp; Peter Island</strong>
+            <span>giggel · CC BY 3.0 · Wikimedia Commons</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Karibik_-_Brit._Jungferninseln_-_Cooper_Island_and_Salt_Island_%E2%80%93_Peter_Island_-_panoramio.jpg" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure><figure class="gal-card" onclick="openLb('./assets/bvi-salt.svg','Salt Island &amp; RMS Rhone Marine Park — Wikimedia Commons · Public Domain','https://commons.wikimedia.org/wiki/File:Salt_Island,_BVI.JPG')">
+          <img src="./assets/bvi-salt.svg" alt="Salt Island &amp; RMS Rhone Marine Park" loading="lazy"/>
+          <figcaption>
+            <strong>Salt Island &amp; RMS Rhone Marine Park</strong>
+            <span>Wikimedia Commons · Public Domain</span>
+            <a href="https://commons.wikimedia.org/wiki/File:Salt_Island,_BVI.JPG" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open source &nearr;</a>
+          </figcaption>
+        </figure></div>
+  </section>
+</main>
+
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-close" onclick="closeLb()" aria-label="Close">&times;</button>
+  <div class="lb-box" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-cap"><span id="lb-txt"></span><a id="lb-link" href="#" target="_blank" rel="noopener">Source &nearr;</a></div>
+  </div>
+</div>
+
+<footer>
+  <strong>M/Y Horizon</strong> · 60.5 m Explorer · Marshall Islands Flag · BVI 21-Day Guest Plan (18 Jan – 7 Feb 2027)<br />
+  Navigation is advisory only — official ECDIS charts, live PredictWind GRIBs, and the Master's judgement prevail.
+</footer>
+
+<script src="./assets/leaflet.js"></script>
+<script>
+const DAYS_DATA = [{"day": 1, "date": "Mon 18 Jan", "short": "Beef Island / Clearance", "title": "Arrival, BVI Clearance & Embarkation \u2014 Beef Island (Trellis Bay)", "lat": 18.450652, "lon": -64.531185, "leg_nm": 0.0, "eta": "Arrival / Clearance", "marginal": false}, {"day": 2, "date": "Tue 19 Jan", "short": "Guana Island", "title": "Guana Island \u2014 White Bay & Monkey Point", "lat": 18.469835, "lon": -64.578491, "leg_nm": 3.2, "eta": "~20 min @ 10 kn", "marginal": false}, {"day": 3, "date": "Wed 20 Jan", "short": "Brewers Bay", "title": "Brewers Bay, NW Tortola", "lat": 18.44602, "lon": -64.655516, "leg_nm": 5.0, "eta": "~30 min @ 10 kn", "marginal": false}, {"day": 4, "date": "Thu 21 Jan", "short": "Cane Garden & Long Bay", "title": "Cane Garden Bay & Long Bay / Smuggler's Cove, West End Tortola", "lat": 18.401263, "lon": -64.690117, "leg_nm": 3.5, "eta": "~25 min @ 10 kn", "marginal": false}, {"day": 5, "date": "Fri 22 Jan", "short": "Sandy Spit & Little JVD", "title": "Little Jost Van Dyke, Sandy Spit & Green Cay", "lat": 18.44486, "lon": -64.715895, "leg_nm": 6.5, "eta": "~40 min @ 10 kn", "marginal": false}, {"day": 6, "date": "Sat 23 Jan", "short": "White Bay, JVD", "title": "White Bay & Great Harbour, Jost Van Dyke", "lat": 18.439517, "lon": -64.764537, "leg_nm": 3.2, "eta": "~20 min @ 10 kn", "marginal": false}, {"day": 7, "date": "Sun 24 Jan", "short": "Norman Island", "title": "The Indians, The Caves & The Bight, Norman Island", "lat": 18.317447, "lon": -64.618918, "leg_nm": 11.0, "eta": "~1h 05m @ 10 kn", "marginal": false}, {"day": 8, "date": "Mon 25 Jan", "short": "Norman Watersports", "title": "Norman Island \u2014 Privateer Bay, Benures Bay & Deep-Water Toys Day", "lat": 18.312795, "lon": -64.627237, "leg_nm": 2.0, "eta": "~15 min @ 10 kn", "marginal": false}, {"day": 9, "date": "Tue 26 Jan", "short": "Peter Island", "title": "Peter Island \u2014 Great Harbour & Deadman's Bay", "lat": 18.358293, "lon": -64.587003, "leg_nm": 4.0, "eta": "~25 min @ 10 kn", "marginal": false}, {"day": 10, "date": "Wed 27 Jan", "short": "Little Harbour & Dead Chest", "title": "Little Harbour, Peter Island & Dead Chest Island", "lat": 18.356231, "lon": -64.605587, "leg_nm": 2.0, "eta": "~15 min @ 10 kn", "marginal": false}, {"day": 11, "date": "Thu 28 Jan", "short": "Road Town / Rest & Stores", "title": "Road Town & Nanny Cay \u2014 Rest, Provisioning, Stores & Tortola Island Tour", "lat": 18.416, "lon": -64.614, "leg_nm": 4.5, "eta": "~30 min @ 10 kn", "marginal": false}, {"day": 12, "date": "Fri 29 Jan", "short": "Salt & Cooper Island", "title": "Salt Island (RMS Rhone Marine Park) & Manchioneel Bay, Cooper Island", "lat": 18.378132, "lon": -64.518733, "leg_nm": 6.0, "eta": "~35 min @ 10 kn", "marginal": false}, {"day": 13, "date": "Sat 30 Jan", "short": "The Baths, VG", "title": "The Baths, Devil's Bay & Spanish Town, Virgin Gorda", "lat": 18.431551, "lon": -64.449411, "leg_nm": 6.5, "eta": "~40 min @ 10 kn", "marginal": false}, {"day": 14, "date": "Sun 31 Jan", "short": "Savannah & Little Dix", "title": "Savannah Bay, Pond Bay & Little Dix Bay, Virgin Gorda", "lat": 18.474644, "lon": -64.425502, "leg_nm": 3.5, "eta": "~20 min @ 10 kn", "marginal": false}, {"day": 15, "date": "Mon 1 Feb", "short": "North Sound, VG", "title": "North Sound (Gorda Sound) \u2014 Saba Rock & Prickly Pear", "lat": 18.500993, "lon": -64.376584, "leg_nm": 5.5, "eta": "~35 min @ 10 kn", "marginal": false}, {"day": 16, "date": "Tue 2 Feb", "short": "Oil Nut Bay & Bitter End", "title": "North Sound \u2014 Oil Nut Bay, Bitter End & Eustatia Sound", "lat": 18.510912, "lon": -64.358213, "leg_nm": 1.5, "eta": "~10 min / Tender", "marginal": true}, {"day": 17, "date": "Wed 3 Feb", "short": "Anegada (Weather/Depth)", "title": "Anegada \u2014 Offshore Deep Anchorage (Weather & Depth Permitting)", "lat": 18.66759, "lon": -64.34294, "leg_nm": 14.5, "eta": "~1h 30m @ 10 kn", "marginal": true}, {"day": 18, "date": "Thu 4 Feb", "short": "Long Bay VG & Moskito", "title": "Long Bay (Mountain Trunk) & Moskito Island, NW Virgin Gorda", "lat": 18.49872, "lon": -64.416562, "leg_nm": 14.0, "eta": "~1h 25m @ 10 kn", "marginal": false}, {"day": 19, "date": "Fri 5 Feb", "short": "The Dogs & Great Camanoe", "title": "The Dog Islands (Day Stop) \u2192 Cam Bay & Lee Bay, Great Camanoe", "lat": 18.473985, "lon": -64.520748, "leg_nm": 7.0, "eta": "~45 min @ 10 kn", "marginal": false}, {"day": 20, "date": "Sat 6 Feb", "short": "Scrub & Marina Cay", "title": "Marina Cay & Scrub Island Resort", "lat": 18.464, "lon": -64.518, "leg_nm": 3.6, "eta": "~25 min @ 10 kn", "marginal": false}, {"day": 21, "date": "Sun 7 Feb", "short": "Beef Island / Extension", "title": "Beef Island (Trellis Bay) \u2014 Disembarkation, Turnaround or Mid-Feb Extension", "lat": 18.450652, "lon": -64.531185, "leg_nm": 2.0, "eta": "~15 min @ 10 kn", "marginal": false}];
+const WATER_ROUTE = [[18.4507, -64.5312], [18.455, -64.552], [18.462, -64.568], [18.4698, -64.5785], [18.465, -64.615], [18.452, -64.648], [18.446, -64.6555], [18.436, -64.672], [18.415, -64.685], [18.4013, -64.6901], [18.412, -64.712], [18.435, -64.716], [18.4449, -64.7159], [18.434, -64.738], [18.4395, -64.7645], [18.42, -64.76], [18.38, -64.72], [18.34, -64.66], [18.3174, -64.6189], [18.3128, -64.6272], [18.338, -64.612], [18.3583, -64.587], [18.362, -64.598], [18.3562, -64.6056], [18.385, -64.61], [18.416, -64.614], [18.395, -64.575], [18.372, -64.535], [18.3781, -64.5187], [18.402, -64.485], [18.4316, -64.4494], [18.455, -64.442], [18.4746, -64.4255], [18.505, -64.42], [18.522, -64.395], [18.501, -64.3766], [18.5109, -64.3582], [18.522, -64.39], [18.59, -64.365], [18.6676, -64.3429], [18.58, -64.39], [18.4987, -64.4166], [18.492, -64.445], [18.4875, -64.4658], [18.482, -64.498], [18.474, -64.5207], [18.464, -64.518], [18.456, -64.524], [18.4507, -64.5312]];
+
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'calendar' && window._bviMap) {
+    setTimeout(() => window._bviMap.invalidateSize(), 60);
+  }
+}
+
+function selectDay(dayNum) {
+  document.querySelectorAll('.cal-day').forEach(el => el.classList.toggle('active', Number(el.dataset.day) === dayNum));
+  document.querySelectorAll('.day-panel').forEach(el => el.classList.toggle('active', Number(el.dataset.day) === dayNum));
+  const panel = document.getElementById('day-panel-' + dayNum);
+  if (panel && window._inited) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  const d = DAYS_DATA.find(x => x.day === dayNum);
+  if (d && window._bviMap) {
+    window._bviMap.panTo([d.lat, d.lon], { animate: true });
+  }
+}
+
+function openLb(src, cap, link) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-txt').textContent = cap;
+  const a = document.getElementById('lb-link');
+  a.href = link || '#';
+  a.style.display = link ? 'inline' : 'none';
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+window.addEventListener('DOMContentLoaded', () => {
+  selectDay(1);
+  window._inited = true;
+  if (typeof L !== 'undefined') {
+    const map = L.map('bvi-map', { scrollWheelZoom: false }).setView([18.46, -64.52], 11);
+    window._bviMap = map;
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 18
+    }).addTo(map);
+
+    L.polyline(WATER_ROUTE, {
+      color: '#1b6b7a',
+      weight: 3,
+      opacity: 0.9,
+      dashArray: '7, 6'
+    }).addTo(map);
+
+    const bounds = [];
+    DAYS_DATA.forEach(d => {
+      bounds.push([d.lat, d.lon]);
+      const icon = L.divIcon({
+        className: '',
+        html: '<div class="boat-marker' + (d.marginal ? ' warn' : '') + '" title="Day ' + d.day + ': ' + d.short + '">&#9973;' + d.day + '</div>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+      });
+      const m = L.marker([d.lat, d.lon], { icon }).addTo(map);
+      m.bindPopup('<strong>Day ' + d.day + ' (' + d.date + ')</strong><br/>' + d.short + '<br/>' + d.leg_nm.toFixed(1) + ' NM · ' + d.eta);
+      m.on('click', () => selectDay(d.day));
+    });
+    if (bounds.length) map.fitBounds(bounds, { padding: [26, 26] });
+  }
+});
+</script>
+</body>
+</html>
